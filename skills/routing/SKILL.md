@@ -23,7 +23,7 @@ If a skip line fits, do the plain version, even though the request names this pa
 4. **Give each class its own brief,** holding only what that class needs. Simple classes can go to a cheaper model (`model: haiku` on the Agent tool).
 5. **Do what was asked, no more.** Asked to sort, hand back the sorted items with their briefs and replies: fixing what an item reports is a separate job. Asked to handle them, take the urgent ones first.
 
-**Stop rule:** if more than 1 in 5 land in `unclear`, the classes are wrong. Redraw them once, then ask the user.
+**Stop rule:** if 3 or more items, and more than 1 in 5, land in `unclear`, the classes are wrong. Redraw them once, then ask the user.
 
 **Proof:** a table: item, class, deciding words, what happens next.
 
