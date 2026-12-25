@@ -7,18 +7,18 @@ disable-model-invocation: true
 
 # Orchestrator and workers
 
-One agent splits the work, others each do a part in a small context, and the first puts it together. The room costs tokens: Anthropic measured about 15 times a chat for multi-agent systems, against about 4 for one agent.
+One agent splits the work, others each do a part in a small context, and the first puts it together. That costs tokens: Anthropic measured about 15 times a chat for multi-agent systems, against about 4 for one agent.
 
 **Use it when** the job is too big for one context, and you can't list the parts until you have looked.
 
-**Skip it when** the parts are known in advance (`parallelization`), or it all fits in one context (do it yourself). That is most coding jobs, and always a change to one file.
+**Skip it when** you can already list the parts (`parallelization`), or it all fits in one context (do it yourself). That is most coding jobs, and always a change to one file.
 
 If a skip line fits, do the plain version, even though the request names this pattern. Start the final answer with one sentence saying that you left it out and why. Run it anyway only when the user wants it knowing the reason.
 
 ## Run it
 
 1. **Look first,** just enough to split the work.
-2. **Split by what can be owned.** Each worker gets its own files or its own question, and no two write the same thing. Give each worker that writes `isolation: "worktree"`.
+2. **Split by what can be owned.** Each worker gets its own files or its own question, and no two write the same file. Then they can share this folder. `isolation: "worktree"` keeps them further apart, but it needs git and starts from the remote's default branch, without your unpushed or uncommitted work.
 3. **Write each brief so it stands alone:** the goal, what is already known, what the worker owns, what to leave alone, how it checks its own work, and an answer of at most 200 words. Start at most 4 at once, in one message.
 4. **Read what comes back,** and open the source for any claim the result rests on. New parts that turned up go into a second round.
 5. **Join the parts and run the whole check yourself.** Changes made in a worktree are not in your folder until you bring them over. Parts that pass alone can fail together.

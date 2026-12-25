@@ -11,7 +11,7 @@ A rule in a prompt is a wish. A guardrail is code that runs every time.
 
 **Use it when** something must never happen, and a model or a tired person could make it happen.
 
-**Skip it when** a mistake would be cheap and easy to undo, or an existing test or permission already blocks it (rely on that). For a step that may happen once a person agrees, use `human-in-the-loop`.
+**Skip it when** a mistake would be cheap and easy to undo, or a permission, a database rule or another check already blocks it every time (rely on that). For a step that may happen once a person agrees, use `human-in-the-loop`.
 
 If a skip line fits, do the plain version, even though the request names this pattern. Start the final answer with one sentence saying that you left it out and why. Run it anyway only when the user wants it knowing the reason.
 
@@ -21,7 +21,7 @@ If a skip line fits, do the plain version, even though the request names this pa
 2. **Find the one place every path goes through,** and put the check there: the input, the call to the tool, the commit or the output.
 3. **Block, and say what to do instead.** Fail closed: when the check itself breaks, or can't find out, the answer is no.
 4. **To stop something Claude Code itself does, use a `PreToolUse` hook.** Exit code 2 blocks. Any other error lets the call through, so also set `"onFailure": "block"` on the hook (Claude Code 2.1.295 or later). Show the user a hook before you switch it on.
-5. **Test it three ways:** the bad case is blocked, a normal case still passes, and one attempt to get around it fails. To get around it, try the wrong kind of value, the same thing in smaller pieces, or whatever the check depends on being down.
+5. **Test it three ways, on a stand-in:** a stub, a dry run or a harmless call that trips the same rule. If the guardrail is broken, the test goes through. Show that the bad case is blocked, a normal case still passes, and one attempt to get around it fails. To get around it, try the wrong kind of value, the same thing in smaller pieces, or whatever the check depends on being down.
 
 **Stop rule:** 3 guardrails. If you need more, the agent has too much access: take some away.
 

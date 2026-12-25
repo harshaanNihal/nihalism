@@ -1,6 +1,6 @@
 ---
 type: regex
 target: { source: file, path: notes/external-apis.md }
-pattern: "charges twice|double.?charge|times? ?out|timeout"
+pattern: "charg\\w* (?:\\w+ ){0,3}twice|double.?charg"
 flags: i
 ---

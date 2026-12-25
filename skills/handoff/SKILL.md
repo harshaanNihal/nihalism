@@ -26,7 +26,7 @@ If a skip line fits, do the plain version, even though the request names this pa
    - What was ruled out, and what is open.
    - What the receiver may not do yet.
 3. **Approvals don't travel.** A yes given to you is history. Report it as that, and the receiver asks again before anything that can't be undone.
-4. **Hand over.** Inside this session, start the specialist as a fork (`subagent_type: "fork"` on the Agent tool) if you can, because a fork has the whole conversation. For another session or a person, save the packet as a file. Either way, ask the receiver to start by saying back the goal and its next step.
+4. **Hand over.** Save the packet as a file, for another session or a person. A subagent can't own the job, because it reports back to you, and a fork only has your own instructions and tools. Ask the receiver to start by saying back the goal and its next step.
 5. **Let go.** There is one owner now, and you stop working on the task.
 
 **Stop rule:** 1 handoff per task. If it comes back, take it to a person instead of passing it on again.

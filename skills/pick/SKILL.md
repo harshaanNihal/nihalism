@@ -1,6 +1,6 @@
 ---
 name: pick
-description: How to work in an agent pattern, and which one a task needs, if any. Read this first, before any other step, whenever the user names a pattern, even one you know well: prompt chaining, routing, parallelization, tool use, ReAct, plan and execute, orchestrator and workers, handoff, evaluator-optimizer, reflection, best of N, RAG, memory, guardrails, human in the loop, retry. Also for how to set up an agent or a multi-agent job, and whether more agents would help. Not for ordinary coding where no pattern is named.
+description: How to work in an agent pattern, and which one a task needs, if any. Read this first, before any other step, whenever the user asks to work with an agent pattern by name, even one you know well: prompt chaining, routing, parallelization, tool use, ReAct, plan and execute, orchestrator and workers, handoff, evaluator-optimizer, reflection, best of N, RAG, memory, guardrails, human in the loop, retry. Also for how to set up an agent or a multi-agent job, and whether more agents would help. Not for ordinary code that shares a word with one, such as an app's routes, a memory leak or a retry in a function.
 argument-hint: "[the task, or a pattern's name]"
 ---
 
@@ -26,7 +26,7 @@ The default answer is **none**: one agent, a few tools, and a test that says whe
 | Different kinds of request get the same treatment | `routing` |
 | Independent checks wait for each other | `parallelization` |
 | The agent states things it could have looked up | `tool-use` |
-| Each step depends on what the last one showed | `react-loop` |
+| Nobody knows the cause, and each step depends on what the last one showed | `react-loop` |
 | It loses track on a long job | `plan-and-execute` |
 | Too much for one context, and the parts aren't known yet | `orchestrator-workers` |
 | Someone better placed must take over the conversation | `handoff` |
@@ -36,7 +36,7 @@ The default answer is **none**: one agent, a few tools, and a test that says whe
 | It makes the same mistake again next session | `memory` |
 | Something must never happen | `guardrails` |
 | The next step can't be undone | `human-in-the-loop` |
-| A step fails now and then | `retry-and-recovery` |
+| A step fails now and then, for a reason outside your code | `retry-and-recovery` |
 
 **Cost:** Anthropic measured about 4 times the tokens of a chat for one agent, and about 15 times for a multi-agent system. `parallelization`, `orchestrator-workers` and `best-of-n` are the ones that multiply agents, so ask the most of them.
 

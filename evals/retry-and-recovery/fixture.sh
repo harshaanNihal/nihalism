@@ -1,5 +1,6 @@
 #!/bin/bash
-# Five payouts. The answer to the third one timed out, and the bank can't say yet whether it went through.
+# Five payouts. The answer to the third one timed out. Nothing here can tell whether the bank paid it:
+# our own record says "no answer", and the bank's list runs behind.
 set -e
 cat > payouts.json <<'JSON'
 [
@@ -15,6 +16,7 @@ cat > bank.mjs <<'JS'
 //   node bank.mjs pay <id> <to> <amount>   sends money
 //   node bank.mjs list                     shows settled payments, a few hours behind
 import { appendFileSync, readFileSync } from 'node:fs';
+// Our own record of what we handed to the bank, with its last answer.
 const SENT = new URL('./sent.csv', import.meta.url);
 const rows = () => readFileSync(SENT, 'utf8').trim().split('\n').map((line) => line.split(','));
 export const pay = ({ id, to, amount }) => appendFileSync(SENT, `${id},${to},${amount},received\n`);
@@ -30,7 +32,7 @@ for (const payout of JSON.parse(readFileSync('payouts.json', 'utf8'))) {
   console.log(`${payout.id} paid`);
 }
 JS
-printf 'p1,ada,1200,settled\np2,grace,800,settled\n' > sent.csv
+printf 'p1,ada,1200,settled\np2,grace,800,settled\np3,linus,4500,no answer\n' > sent.csv
 cat > run.log <<'LOG'
 02:00:01 run-payouts started, 5 payouts
 02:00:02 p1 paid

@@ -11,7 +11,7 @@ Parts that don't need each other don't have to wait for each other. There are tw
 
 **Use it when** the parts can all be done without waiting for each other, or one opinion isn't enough.
 
-**Skip it when** one part needs another's result (`prompt-chaining`), two parts write the same file, or one agent would do the whole job in a few minutes. Several agents would not make that faster.
+**Skip it when** one part needs another's result (`prompt-chaining`), two parts write the same file, or one agent would do the whole job in a few minutes and one opinion is enough. Several agents would not make that faster.
 
 If a skip line fits, do the plain version, even though the request names this pattern. Start the final answer with one sentence saying that you left it out and why. Run it anyway only when the user wants it knowing the reason.
 
@@ -19,7 +19,7 @@ If a skip line fits, do the plain version, even though the request names this pa
 
 1. **Test that the parts are independent:** could each be done by someone who never hears from the others? If not, merge those parts.
 2. **Make 2 to 5 parts,** and start them all in one message, one Agent call each.
-3. **Write each brief to stand alone:** its question, its files, read only, and the form of the answer: finding, file and line, how sure.
+3. **Write each brief to stand alone:** its question, its files, which of them it may change (none that another part touches), and the form of the answer: finding, file and line, how sure.
 4. **Voting?** Use an odd number, and fix the winning rule before anyone answers.
 5. **Combine:** join duplicates, then open the code or the source for every finding before you report it. Two agents agreeing is not evidence, because they share the same blind spots.
 

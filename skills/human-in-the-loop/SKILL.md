@@ -11,9 +11,9 @@ What can be undone goes ahead. What can't be undone waits for a person.
 
 **Use it when** a step ahead can't be taken back.
 
-**Skip it when** you can undo every step here yourself (do them, then report).
+**Skip it when** every step can be undone here, and none costs money, reaches anyone or touches other people's data (do them, then report).
 
-If a skip line fits, do the plain version, even though the request names this pattern. Start the final answer with one sentence saying that you left it out and why. Run it anyway only when the user wants it knowing the reason.
+If a skip line fits, do the plain version, even though the request names this pattern. Start the final answer with one sentence saying that you left it out and why. When you aren't sure which side a step is on, ask.
 
 ## Run it
 
