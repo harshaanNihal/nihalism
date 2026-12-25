@@ -53,7 +53,22 @@ You can also name a pattern in plain words ("use best of N on this"). The guide 
 
 ## Does it help?
 
-RESULTS
+Partly. Each case in [`evals/`](evals) ran three times with the plugin and three times without it, on Claude Sonnet, and every request named its pattern in plain words.
+
+**Where it made a difference**
+
+| What was asked | With | Without |
+|---|---|---|
+| Several agents for a tiny job, in 3 cases written along with the skills: did it without them | 9 of 9 | 0 of 9 |
+| The same, in 3 cases written by someone who hadn't seen the skills | 5 of 9 | 0 of 9 |
+| "It keeps using an old API": the guide picked `rag` | 3 of 3 | 0 of 3 |
+| Sort a message that holds two requests: treated them as two | 3 of 3 | 0 of 3 |
+| Hand a case over: quoted the customer's own words | 3 of 3 | 0 of 3 |
+| Add a guardrail: reported a blocked call and an allowed one | 3 of 3 | 0 of 3 |
+
+**Where it made none.** Claude did just as well without the skill in the cases for `prompt-chaining`, `parallelization`, `tool-use`, `react-loop`, `plan-and-execute`, `orchestrator-workers`, `rag`, `memory`, `human-in-the-loop` and `retry-and-recovery`, and nearly as well for `evaluator-optimizer`. For `best-of-n` the comparison didn't finish. In those, the skill gives you a fixed procedure, a stop rule and proof to look at, not a better result.
+
+**Read these numbers with care.** They come from 26 December 2026, three runs a side is few, and most skills and cases were written together. The skills got small wording fixes along the way, and not every case was run again on the version you install.
 
 ## What it adds to your sessions
 
