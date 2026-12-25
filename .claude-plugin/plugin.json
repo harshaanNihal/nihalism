@@ -1,0 +1,14 @@
+{
+  "name": "nihalism",
+  "displayName": "nihalism",
+  "version": "1.0.0",
+  "description": "Fifteen AI agent patterns as fifteen commands, and a guide that will usually tell you that you need none of them.",
+  "author": {
+    "name": "Harshaan Nihal Khan",
+    "url": "https://github.com/harshaanNihal"
+  },
+  "homepage": "https://github.com/harshaanNihal/nihalism",
+  "repository": "https://github.com/harshaanNihal/nihalism",
+  "license": "MIT",
+  "keywords": ["agent-patterns", "agents", "workflow", "routing", "guardrails", "evaluator-optimizer", "best-of-n"]
+}

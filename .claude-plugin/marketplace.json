@@ -1,0 +1,14 @@
+{
+  "name": "nihalism",
+  "owner": {
+    "name": "Harshaan Nihal Khan"
+  },
+  "description": "Fifteen AI agent patterns as fifteen commands, and a guide that will usually tell you that you need none of them.",
+  "plugins": [
+    {
+      "name": "nihalism",
+      "source": "./",
+      "description": "Fifteen AI agent patterns as fifteen commands, and a guide that will usually tell you that you need none of them."
+    }
+  ]
+}

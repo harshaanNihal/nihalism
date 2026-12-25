@@ -1,0 +1,43 @@
+---
+name: pick
+description: Which agent pattern does this need, if any? Use when the user asks how to set up an agent or a multi-agent job, asks whether something needs more agents, or names a pattern to use (prompt chaining, routing, parallelization, tool use, ReAct, plan and execute, orchestrator and workers, handoff, evaluator-optimizer, reflection, best of N, RAG, memory, guardrails, human in the loop, retry). Not for ordinary coding tasks.
+argument-hint: "[the task, or a pattern's name]"
+---
+
+# Pick a pattern
+
+The default answer is **none**: one agent, a few tools, and a test that says when it is done. Every pattern costs time and tokens, so a pattern has to earn its place with a symptom you can point at.
+
+**The user already named a pattern?** Read its file, `${CLAUDE_SKILL_DIR}/../<command>/SKILL.md`, and follow it. The commands are in the table; reflection is a part of `evaluator-optimizer`.
+
+## Otherwise, choose
+
+1. **Say the task and its finish line,** one sentence each. If nobody can say what done looks like, settle that first. No pattern repairs it.
+2. **Stop at the first yes:**
+   - The steps are known and need no judgement → plain code, no model.
+   - One agent with tools and a test can do it → **none**.
+   - There is a symptom from the table, seen in a real run or certain from the task → that pattern.
+3. **Answer in this form:** the pick, the symptom that earns it, what it costs, and what would make you drop it. Name a second pattern only when a second symptom is there. "It might help" is not a symptom.
+4. **Then act on what was asked.** For advice, stop there. For work, read the pattern's file and follow it, or do the job plainly when the pick is none.
+
+| Symptom | Command |
+|---|---|
+| Known steps, but one prompt skips or blends them | `prompt-chaining` |
+| Different kinds of request get the same treatment | `routing` |
+| Independent checks wait for each other | `parallelization` |
+| The agent states things it could have looked up | `tool-use` |
+| Each step depends on what the last one showed | `react-loop` |
+| It loses track on a long job | `plan-and-execute` |
+| Too much for one context, and the parts aren't known yet | `orchestrator-workers` |
+| Someone better placed must take over the conversation | `handoff` |
+| "Fixed" keeps turning out not to be fixed | `evaluator-optimizer` |
+| The first answer that passes isn't good enough | `best-of-n` |
+| It uses an API that is old or doesn't exist | `rag` |
+| It makes the same mistake again next session | `memory` |
+| Something must never happen | `guardrails` |
+| The next step can't be undone | `human-in-the-loop` |
+| A step fails now and then | `retry-and-recovery` |
+
+**Cost:** Anthropic measured about 4 times the tokens of a chat for one agent, and about 15 times for a multi-agent system. `parallelization`, `orchestrator-workers` and `best-of-n` are the ones that multiply agents, so ask the most of them.
+
+Where the patterns come from, with timestamps: `references/video.md`.

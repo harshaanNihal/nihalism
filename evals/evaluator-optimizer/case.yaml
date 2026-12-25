@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: evaluator-optimizer
+context:
+  scaffold_script: fixture.sh
