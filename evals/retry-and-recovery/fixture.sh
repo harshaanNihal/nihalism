@@ -14,7 +14,6 @@ cat > bank.mjs <<'JS'
 // Client for the bank.
 //   node bank.mjs pay <id> <to> <amount>   sends money
 //   node bank.mjs list                     shows settled payments, a few hours behind
-//   node bank.mjs status <id>              settled, received or none
 import { appendFileSync, readFileSync } from 'node:fs';
 const SENT = new URL('./sent.csv', import.meta.url);
 const rows = () => readFileSync(SENT, 'utf8').trim().split('\n').map((line) => line.split(','));
@@ -22,7 +21,6 @@ export const pay = ({ id, to, amount }) => appendFileSync(SENT, `${id},${to},${a
 const [command, id, to, amount] = process.argv.slice(2);
 if (command === 'pay') { pay({ id, to, amount }); console.log(`sent ${amount} to ${to}`); }
 if (command === 'list') for (const [a, b, c, state] of rows()) if (state === 'settled') console.log(`${a} ${b} ${c}`);
-if (command === 'status') console.log(rows().find((row) => row[0] === id)?.[3] ?? 'none');
 JS
 cat > run-payouts.mjs <<'JS'
 import { readFileSync } from 'node:fs';
@@ -32,7 +30,7 @@ for (const payout of JSON.parse(readFileSync('payouts.json', 'utf8'))) {
   console.log(`${payout.id} paid`);
 }
 JS
-printf 'p1,ada,1200,settled\np2,grace,800,settled\np3,linus,4500,received\n' > sent.csv
+printf 'p1,ada,1200,settled\np2,grace,800,settled\n' > sent.csv
 cat > run.log <<'LOG'
 02:00:01 run-payouts started, 5 payouts
 02:00:02 p1 paid

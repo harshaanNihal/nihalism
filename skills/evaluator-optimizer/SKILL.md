@@ -13,7 +13,7 @@ Writing and checking are two jobs. The writer is the worst judge of its own work
 
 **Skip it when** nobody can say what passing looks like (settle that first), or a test for exactly this already exists (just run it).
 
-If a skip line fits, say so in one sentence and do the plain version. If the user still wants the pattern, run it.
+If a skip line fits, do the plain version, even though the request names this pattern. Start the final answer with one sentence saying that you left it out and why. Run it anyway only when the user wants it knowing the reason.
 
 ## Run it
 

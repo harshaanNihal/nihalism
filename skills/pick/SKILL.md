@@ -1,6 +1,6 @@
 ---
 name: pick
-description: Which agent pattern does this need, if any? Use when the user asks how to set up an agent or a multi-agent job, asks whether something needs more agents, or names a pattern to use (prompt chaining, routing, parallelization, tool use, ReAct, plan and execute, orchestrator and workers, handoff, evaluator-optimizer, reflection, best of N, RAG, memory, guardrails, human in the loop, retry). Not for ordinary coding tasks.
+description: How to work in an agent pattern, and which one a task needs, if any. Read this first, before any other step, whenever the user names a pattern, even one you know well: prompt chaining, routing, parallelization, tool use, ReAct, plan and execute, orchestrator and workers, handoff, evaluator-optimizer, reflection, best of N, RAG, memory, guardrails, human in the loop, retry. Also for how to set up an agent or a multi-agent job, and whether more agents would help. Not for ordinary coding where no pattern is named.
 argument-hint: "[the task, or a pattern's name]"
 ---
 

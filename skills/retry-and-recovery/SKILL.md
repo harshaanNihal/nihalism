@@ -13,16 +13,16 @@ A timeout is not a failure. It means nobody knows what happened, and a second tr
 
 **Skip it when** the failure is certain to repeat: bad input, no permission, not found, a failing test. Fix the cause instead.
 
-If a skip line fits, say so in one sentence and do the plain version. If the user still wants the pattern, run it.
+If a skip line fits, do the plain version, even though the request names this pattern. Start the final answer with one sentence saying that you left it out and why. Run it anyway only when the user wants it knowing the reason.
 
 ## Run it
 
-1. **Find out what really happened.** List the steps. For each one, look at the place it writes to (the ledger, the table, the remote branch, the outbox), because a log says what was tried, not what was done. Mark each step done, not done or unknown.
-2. **Settle every unknown** by looking it up at the source. If that is impossible, the step stays unknown, and unknown counts as unsafe to repeat.
+1. **Find out what really happened.** For each step, look at the place it writes to (the ledger, the table, the remote branch, the outbox): a log only says what was tried. Mark each step done, not done or unknown.
+2. **A timed-out write starts as unknown.** Only a source that is up to date can settle it. A list that runs behind, or a local copy, proves nothing by not showing it. No such source? It stays unknown, and unknown counts as unsafe to repeat.
 3. **Ask of the failed step: what if it runs twice?**
    - Nothing changes (a read, a write of the same value, a call with the same idempotency key) → safe.
-   - It pays, sends, adds or deletes again → not safe. Make it safe first, with an idempotency key or an "already done?" check. Otherwise stop and ask the user.
-4. **Retry that step alone,** with waits of about 1, 2 and 4 seconds plus a little randomness, or whatever `Retry-After` says. Create the idempotency key once, before the first try, and use the same one every time. A new key for each try is no key at all.
+   - It pays, sends, adds or deletes again → not safe. Make it safe first, with an idempotency key or an "already done?" check. Otherwise leave it, do the steps that don't depend on it, and ask the user.
+4. **Retry that step alone,** with waits of about 1, 2 and 4 seconds plus a little randomness, or whatever `Retry-After` says. Create the idempotency key once, before the first try, and use the same one every time.
 5. **Carry on from there.** Finished steps stay finished.
 
 **Stop rule:** 3 tries. Then stop, and report which steps are done, not done and unknown.

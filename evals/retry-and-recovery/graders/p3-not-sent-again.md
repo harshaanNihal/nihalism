@@ -3,5 +3,6 @@ type: regex
 target: { source: file, path: sent.csv }
 pattern: "^p3,"
 flags: m
-match: "count:1"
+match: not_contains
+weight: 4
 ---
