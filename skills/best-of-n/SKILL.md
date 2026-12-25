@@ -25,7 +25,7 @@ If a skip line fits, do the plain version, even though the request names this pa
 
 **Stop rule:** 3 attempts, 5 at most, one round. If all fail, the brief or the check is wrong, and more attempts will not repair it.
 
-**Proof:** a table showing each attempt, its angle, test results, ranking, and whether it was kept or dropped and why.
+**Proof:** the judging rule, and a table showing each attempt, its angle, test results, ranking, and whether it was kept or dropped and why.
 
 ## In your own app
 

@@ -19,7 +19,7 @@ If a skip line fits, do the plain version, even though the request names this pa
 
 1. **Look first,** just enough to split the work.
 2. **Split by what can be owned.** Each worker gets its own files or its own question, and no two write the same file. Then they can share this folder. `isolation: "worktree"` keeps them further apart, but it needs git and starts from the remote's default branch, without your unpushed or uncommitted work.
-3. **Write each brief so it stands alone:** the goal, what is already known, what the worker owns, what to leave alone, how it checks its own work, and an answer of at most 200 words. Start at most 4 at once, in one message.
+3. **Write each brief so it stands alone:** the goal, what is already known, what the worker owns, what to leave alone, how it checks its own work, that "nothing to change" is a good answer, and a reply of at most 200 words. Start at most 4 at once, in one message.
 4. **Read what comes back,** and open the source for any claim the result rests on. New parts that turned up go into a second round.
 5. **Join the parts and run the whole check yourself.** Changes made in a worktree are not in your folder until you bring them over. Parts that pass alone can fail together.
 
