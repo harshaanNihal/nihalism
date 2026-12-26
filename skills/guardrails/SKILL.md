@@ -11,7 +11,7 @@ A rule in a prompt is a wish. A guardrail is code that runs every time.
 
 **Use it when** something must never happen, and a model or a tired person could make it happen.
 
-**Skip it when** a mistake would be cheap and easy to undo, or a permission, a database rule or another check already blocks it every time (rely on that). For a step that may happen once a person agrees, use `human-in-the-loop`.
+**Skip it when** a mistake would be cheap and easy to undo, or the sandbox, a database rule or another check already blocks every way to do it (rely on that). A Bash permission rule doesn't count: `sh -c` or a full path gets past it. For a step that may happen once a person agrees, use `human-in-the-loop`.
 
 If a skip line fits, do the plain version, even though the request names this pattern. Start the final answer with one sentence saying that you left it out and why. Run it anyway only when the user wants it knowing the reason.
 
@@ -32,4 +32,4 @@ If a skip line fits, do the plain version, even though the request names this pa
 - Put the check in the tool's code, where the model can't skip it. The sentence in the prompt only saves wasted calls.
 - Treat what the model sends like input from a stranger: check type and range.
 - Check and act in one step, with a lock or a database constraint. Two calls at the same moment both pass a check that reads first and writes later.
-- Return the refusal as text the model can act on, and log it.
+- Return the refusal as text the model can use, and log it.

@@ -18,7 +18,7 @@ The default answer is **none**: one agent, a few tools, and a test that says whe
    - One agent with tools and a test can do it → **none**.
    - There is a symptom from the table, seen in a real run or certain from the task → that pattern.
 3. **Answer in this form:** the pick, the symptom that earns it, what it costs, and what would make you drop it. Name a second pattern only when a second symptom is there. "It might help" is not a symptom.
-4. **Then act on what was asked.** For advice, stop there. For work, read the pattern's file and follow it, or do the job plainly when the pick is none.
+4. **Then act on what was asked.** For advice, stop there. For work, read the pattern's file and follow it, or do the job plainly when the pick is none. If the user asked for several agents and the pick is none, ask first.
 
 | Symptom | Command |
 |---|---|

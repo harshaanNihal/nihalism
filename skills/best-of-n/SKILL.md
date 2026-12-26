@@ -13,7 +13,7 @@ One attempt settles on the first idea that works. A few independent ones, compar
 
 **Skip it when** the first answer that passes the test is good enough, or there is only one sensible answer, such as a typo or a one-line fix (just do it once).
 
-If a skip line fits, do the plain version, even though the request names this pattern. Start the final answer with one sentence saying that you left it out and why. Run it anyway only when the user wants it knowing the reason.
+If a skip line fits, ask before you start any agent or change anything, even though the request names this pattern: one question, with the reason, and the plain version as your advice. If the session says nobody can answer, do the plain version and start the final answer with one sentence saying you left the pattern out and why.
 
 ## Run it
 
@@ -31,5 +31,4 @@ If a skip line fits, do the plain version, even though the request names this pa
 
 - Run the pass/fail gate before ranking. A clean design that fails a check is still out.
 - Give each attempt a distinct approach or seed; identical prompts cluster on the same answer.
-- Rank with code metrics first, and a short ordered rubric when judgement is needed.
-- Remove temporary branches or sandboxes as soon as the winner is merged.
+- Rank with code metrics first, then a short ordered rubric.

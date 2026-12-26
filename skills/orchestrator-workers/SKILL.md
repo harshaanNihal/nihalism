@@ -13,7 +13,7 @@ One agent splits the work, others each do a part in a small context, and the fir
 
 **Skip it when** you can already list the parts (`parallelization`), or it all fits in one context (do it yourself). That is most coding jobs, and always a change to one file.
 
-If a skip line fits, do the plain version, even though the request names this pattern. Start the final answer with one sentence saying that you left it out and why. Run it anyway only when the user wants it knowing the reason.
+If a skip line fits, ask before you start any agent or change anything, even though the request names this pattern: one question, with the reason, and the plain version as your advice. If the session says nobody can answer, do the plain version and start the final answer with one sentence saying you left the pattern out and why.
 
 ## Run it
 
@@ -32,5 +32,5 @@ If a skip line fits, do the plain version, even though the request names this pa
 - Have workers return data in a fixed shape, so joining them takes no guessing.
 - Give each worker only the tools its part needs.
 - Put the limits on workers, rounds and tokens in code, not in the prompt.
-- Log every brief and answer. When a worker goes wrong, read its brief first.
+- Log every brief. When a worker goes wrong, read its brief first.
 - Expect a worker to fail, and be able to run that one part again (see `retry-and-recovery`).

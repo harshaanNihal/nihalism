@@ -13,7 +13,7 @@ Parts that don't need each other don't have to wait for each other. There are tw
 
 **Skip it when** one part needs another's result (`prompt-chaining`), two parts write the same file, or one agent would do the whole job in a few minutes and one opinion is enough. Several agents would not make that faster.
 
-If a skip line fits, do the plain version, even though the request names this pattern. Start the final answer with one sentence saying that you left it out and why. Run it anyway only when the user wants it knowing the reason.
+If a skip line fits, ask before you start any agent or change anything, even though the request names this pattern: one question, with the reason, and the plain version as your advice. If the session says nobody can answer, do the plain version and start the final answer with one sentence saying you left the pattern out and why.
 
 ## Run it
 

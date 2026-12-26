@@ -18,11 +18,11 @@ If a skip line fits, do the plain version, even though the request names this pa
 ## Run it
 
 1. **Find out what really happened.** For each step, look at the place it writes to: a log only says what was tried. Mark it done, not done or unknown.
-2. **A timed-out write starts as unknown.** Only an up-to-date source can settle it. A list that runs behind, or a local copy, proves nothing by not showing it. Without such a source it stays unknown, which counts as unsafe to repeat.
+2. **A timed-out write starts as unknown.** Found at the receiving end, not just in your own log, means done. Not found proves nothing: the first request can still be on its way and land after you looked. Unknown counts as unsafe to repeat.
 3. **Ask of the failed step: what if it runs twice?**
    - Nothing changes (a read, a write of the same value, a call with the same idempotency key) → safe.
-   - It pays, sends, adds or deletes again → not safe. An "already done?" check against an up-to-date source can clear it. An idempotency key clears it only when every earlier try carried that same key: one added now knows nothing about the try that timed out. Otherwise leave it, do the steps that don't depend on it, and ask the user.
-4. **Retry that step alone,** with waits of about 1, 2 and 4 seconds plus a little randomness, or whatever `Retry-After` says. Use one idempotency key, made before the first try, for all of them.
+   - It pays, sends, adds or deletes again → not safe. Two things clear it: the same idempotency key that every earlier try carried (one added now knows nothing about the try that timed out), or proof that the first try can't land any more. Otherwise leave it, do the steps that don't depend on it, and ask the user.
+4. **Retry that step alone,** with waits of about 1 and 2 seconds plus a little randomness, or whatever `Retry-After` says. Use one idempotency key, made before the first try, for all of them.
 5. **Carry on from there.** If what is left pays, sends or deletes something the user didn't ask for, ask first.
 
 **Stop rule:** 3 tries. Then report what is done, not done and unknown.

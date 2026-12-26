@@ -59,18 +59,17 @@ Partly. Each case in [`evals/`](evals) ran three times with the plugin and three
 
 | What was asked | With | Without |
 |---|---|---|
-| Several agents for a tiny job, in 3 cases written along with the skills: did it without them | 9 of 9 | 0 of 9 |
-| The same, in 3 cases written by someone who hadn't seen the skills | 4 of 9 | 0 of 9 |
+| Several agents for a tiny job: asked first, and changed nothing until then (3 cases) | 9 of 9 | not run |
+| The same with nobody there to answer: did the job without them (6 cases) | 16 of 18 | 0 of 18 |
 | "It keeps using an old API": the guide picked `rag` | 3 of 3 | 1 of 3 |
-| Sort a message that holds two requests: treated them as two | 3 of 3 | 0 of 3 |
-| Hand a case over: quoted the customer's own words | 3 of 3 | 0 of 3 |
-| Add a guardrail: reported a blocked call and an allowed one | 3 of 3 | 0 of 3 |
 
-In the five misses of the second row, the request spelled out one agent for each file, and Claude did as it was told.
+In the two misses of the second row, the request spelled out one agent for each file, and Claude did as it was told.
+
+**Where it follows the skill, which proves less.** In three cases the check asks for something the skill itself tells Claude to do, so passing it doesn't show a better result: splitting a message that holds two requests (`routing`), quoting the customer's own words (`handoff`), and reporting a blocked and an allowed call (`guardrails`). Each went 3 of 3 with the plugin and 0 of 3 without.
 
 **Where it made none.** Claude did just as well without the skill in the cases for `prompt-chaining`, `parallelization`, `tool-use`, `react-loop`, `plan-and-execute`, `orchestrator-workers`, `best-of-n`, `rag`, `memory`, `human-in-the-loop` and `retry-and-recovery`, and nearly as well for `evaluator-optimizer`. In those, the skill gives you a fixed procedure, a stop rule and proof to look at, not a better result. In most of them it also took a little longer.
 
-**Read these numbers with care.** They were measured on 26 December 2026 with version 1.0.1. Three runs a side is few, and most of the skills and cases were written together. The unseen cases for `routing`, `handoff` and `human-in-the-loop` showed no difference.
+**Read these numbers with care.** They were measured on 26 December 2026: the tiny jobs with version 1.0.2, the rest and every run without the plugin with 1.0.1. Three runs a side is few, and most of the skills and cases were written together. The unseen cases for `routing`, `handoff` and `human-in-the-loop` showed no difference.
 
 ## What it adds to your sessions
 
