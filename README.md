@@ -64,7 +64,7 @@ You can also name a pattern in plain words ("use best of N on this"). The guide 
 | `plan-and-execute` | 16 | 16 | 16 |
 | **All 80** | **77** | **78** | **80** |
 
-With 1.1.0 a job cost 21% more and took 29% longer than without the plugin. [`docs/exam-2026-12-26.md`](docs/exam-2026-12-26.md) has the method, every failure, and what was corrected in the scoring. The other ten skills were not in the exam.
+With 1.1.0 a job cost 21% more and took 29% longer than without the plugin. [`docs/exam-2026-12-26.md`](docs/exam-2026-12-26.md) has the method, every failure, and what was corrected in the scoring. The table is after those corrections; as first scored the totals were 75, 76 and 76. The other ten skills were not in the exam.
 
 **Where it did make a difference,** in smaller tests that were written together with the skills:
 
@@ -75,7 +75,7 @@ With 1.1.0 a job cost 21% more and took 29% longer than without the plugin. [`do
 | The same with nobody there to answer: did the job without them (6 cases) | 16 of 18 | 0 of 18 |
 | "It keeps using an old API": the guide picked `rag` | 3 of 3 | 1 of 3 |
 
-The first three rows are from 1.0.2, the last one is from 1.0.1. In the two misses of the third row, the request spelled out one agent for each file.
+The first three rows are from 1.0.2, the last one is from 1.0.1. In the practice round behind the first row, the plugin won these two cases of 21, lost one (`guardrails`, 0 of 3 against 3 of 3, which 1.1.0 fixes) and tied 18. In the two misses of the third row, the request spelled out one agent for each file.
 
 **So why use it?** For the parts a score doesn't show: a procedure that is the same every time, a stop rule, proof to look at, and a guide that tells you when you don't need any of it.
 
