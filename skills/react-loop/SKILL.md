@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # ReAct loop
 
-Claude Code already works in this loop. This adds what gets lost under pressure: one guess at a time, and a result that could prove it wrong.
+Guess, test, look at the result: Claude Code already works in this loop. This adds what gets lost under pressure: one guess at a time, and a result that could prove it wrong.
 
 **Use it when** the cause is unknown and each step depends on what the last one showed.
 
@@ -28,6 +28,6 @@ If a skip line fits, do the plain version, even though the request names this pa
 
 **Stop rule:** 8 turns, or 3 in a row that rule nothing out. Then report what is ruled out and what you would need to go on.
 
-**Proof:** the list of tests with their results, and the problem switched on and off.
+**Proof:** every turn's guess, test and result, and the problem switched on and off.
 
 **Building this into an app's code?** Read `references/your-app.md` too.

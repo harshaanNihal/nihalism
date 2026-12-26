@@ -34,3 +34,4 @@ The list follows the closing picture at 9:46, which shows fifteen tiles. The num
 - **The cost of many agents.** The video says a multi-agent setup often costs about 15 times a plain agent. Anthropic's figure is about 15 times a **chat**, with a single agent at about 4 times. Divided out, that is nearer 4 times one agent.
 - **Skip lines, stop rules and proof** are added here. The video explains what each pattern is. A command also has to know when to refuse, when to stop and what to show.
 - **An unknown result counts as unsafe.** The video says to retry only what is safe to retry. The step of looking up what happened after a timeout is added here.
+- **No voting.** Anthropic's article gives parallelization a second form: ask the same question several times and vote. It is left out here since 1.1.0, because agents that agree share the same blind spots. Asking for several opinions still works, and each finding is then checked.

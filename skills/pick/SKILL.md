@@ -8,7 +8,7 @@ argument-hint: "[the task, or a pattern's name]"
 
 The default answer is **none**: one agent, a few tools, and a test that says when it is done. Every pattern costs time and tokens, so a pattern has to earn its place with a symptom you can point at.
 
-**The user already named a pattern?** Read its file, `${CLAUDE_SKILL_DIR}/../<command>/SKILL.md`, and follow it. The commands are in the table; reflection is a part of `evaluator-optimizer`.
+**The user already named a pattern?** Read its file, `${CLAUDE_SKILL_DIR}/../<command>/SKILL.md`, and follow it. A path inside that file starts from that file's own folder, such as `${CLAUDE_SKILL_DIR}/../<command>/references/your-app.md`. The commands are in the table; reflection is a part of `evaluator-optimizer`.
 
 ## Otherwise, choose
 
@@ -38,6 +38,6 @@ The default answer is **none**: one agent, a few tools, and a test that says whe
 | The next step can't be undone | `human-in-the-loop` |
 | A step fails now and then, for a reason outside your code | `retry-and-recovery` |
 
-**Cost:** Anthropic measured about 4 times the tokens of a chat for one agent, and about 15 times for a multi-agent system. In [one study](https://arxiv.org/abs/2610.10263), Claude Code with parallel agents solved 59 of 100 normal coding tasks instead of 83, at twice the tokens. On 28 very long tasks it solved 6 instead of 2. Each task ran once. `parallelization`, `orchestrator-workers` and `best-of-n` are the ones that multiply agents, so ask the most of them.
+**Cost:** Anthropic measured about 4 times the tokens of a chat for one agent, and about 15 times for a multi-agent system. In [one study](https://arxiv.org/abs/2610.10263), Claude Code with parallel agents solved 59 of 100 normal coding tasks against 83 for one agent, at twice the tokens. On 254 long tasks it solved 63 against 81, although it won on the 28 longest, 6 against 2. Each task ran once. `parallelization`, `orchestrator-workers` and `best-of-n` are the ones that multiply agents, so ask the most of them.
 
 Where the patterns come from, with timestamps: `references/video.md`.
