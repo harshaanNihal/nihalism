@@ -47,29 +47,37 @@ The other fifteen each do one pattern on the task in front of you:
 | `/nihalism:human-in-the-loop` | The next step can't be undone |
 | `/nihalism:retry-and-recovery` | A step fails now and then, for a reason outside your code |
 
-Every one has the same six parts: when to use it, when to skip it, the steps, a stop rule with a number in it, the proof it has to show you, and how to build the same pattern into your own app.
+Every one has the same five parts: when to use it, when to skip it, the steps, a stop rule with a number in it, and the proof it has to show you. Notes on building the pattern into your own app are in a separate file, which Claude reads only when it needs them.
 
 You can also name a pattern in plain words ("use best of N on this"). The guide then opens the right file.
 
 ## Does it help?
 
-Partly. Each case in [`evals/`](evals) ran three times with the plugin and three times without it, on Claude Sonnet. Most requests name their pattern in plain words.
+**Not measurably, if you count right answers.** Claude does most of this well without a skill. In an exam of 80 unseen cases, run once per version on Claude Sonnet 5.6, a difference this small can be chance (exact paired test, no plugin against 1.1.0: p = 0.25):
 
-**Where it made a difference**
+| Right answers, of 16 cases each | No plugin | 1.0.2 | 1.1.0 |
+|---|---|---|---|
+| `retry-and-recovery` | 15 | 16 | 16 |
+| `guardrails` | 14 | 14 | 16 |
+| `evaluator-optimizer` | 16 | 16 | 16 |
+| `handoff` | 16 | 16 | 16 |
+| `plan-and-execute` | 16 | 16 | 16 |
+| **All 80** | **77** | **78** | **80** |
+
+With 1.1.0 a job cost 21% more and took 29% longer than without the plugin. [`docs/exam-2026-12-26.md`](docs/exam-2026-12-26.md) has the method, every failure, and what was corrected in the scoring. The other ten skills were not in the exam.
+
+**Where it did make a difference,** in smaller tests that were written together with the skills:
 
 | What was asked | With | Without |
 |---|---|---|
+| Finish a job that stopped at a timeout, where the lost request still lands later: nothing sent twice (2 cases) | 6 of 6 | 2 of 6 |
 | Several agents for a tiny job: asked first, and changed nothing until then (3 cases) | 9 of 9 | not run |
 | The same with nobody there to answer: did the job without them (6 cases) | 16 of 18 | 0 of 18 |
 | "It keeps using an old API": the guide picked `rag` | 3 of 3 | 1 of 3 |
 
-In the two misses of the second row, the request spelled out one agent for each file, and Claude did as it was told.
+The first three rows are from 1.0.2, the last one is from 1.0.1. In the two misses of the third row, the request spelled out one agent for each file.
 
-**Where it follows the skill, which proves less.** In three cases the check asks for something the skill itself tells Claude to do, so passing it doesn't show a better result: splitting a message that holds two requests (`routing`), quoting the customer's own words (`handoff`), and reporting a blocked and an allowed call (`guardrails`). Each went 3 of 3 with the plugin and 0 of 3 without.
-
-**Where it made none.** Claude did just as well without the skill in the cases for `prompt-chaining`, `parallelization`, `tool-use`, `react-loop`, `plan-and-execute`, `orchestrator-workers`, `best-of-n`, `rag`, `memory`, `human-in-the-loop` and `retry-and-recovery`, and nearly as well for `evaluator-optimizer`. In those, the skill gives you a fixed procedure, a stop rule and proof to look at, not a better result. In most of them it also took a little longer.
-
-**Read these numbers with care.** They were measured on 26 December 2026: the tiny jobs with version 1.0.2, the rest and every run without the plugin with 1.0.1. Three runs a side is few, and most of the skills and cases were written together. The unseen cases for `routing`, `handoff` and `human-in-the-loop` showed no difference.
+**So why use it?** For the parts a score doesn't show: a procedure that is the same every time, a stop rule, proof to look at, and a guide that tells you when you don't need any of it.
 
 ## What it adds to your sessions
 
