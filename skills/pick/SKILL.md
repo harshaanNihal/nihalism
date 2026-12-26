@@ -38,6 +38,6 @@ The default answer is **none**: one agent, a few tools, and a test that says whe
 | The next step can't be undone | `human-in-the-loop` |
 | A step fails now and then, for a reason outside your code | `retry-and-recovery` |
 
-**Cost:** Anthropic measured about 4 times the tokens of a chat for one agent, and about 15 times for a multi-agent system. `parallelization`, `orchestrator-workers` and `best-of-n` are the ones that multiply agents, so ask the most of them.
+**Cost:** Anthropic measured about 4 times the tokens of a chat for one agent, and about 15 times for a multi-agent system. In [one study](https://arxiv.org/abs/2610.10263), Claude Code with parallel agents solved 59 of 100 normal coding tasks instead of 83, at twice the tokens. On 28 very long tasks it solved 6 instead of 2. Each task ran once. `parallelization`, `orchestrator-workers` and `best-of-n` are the ones that multiply agents, so ask the most of them.
 
 Where the patterns come from, with timestamps: `references/video.md`.
