@@ -27,9 +27,4 @@ If a skip line fits, do the plain version, even though the request names this pa
 
 **Proof:** the file and line for each note, and the fresh agent's answer.
 
-## In your own app
-
-- Give every saved note a date and an expiry rule so stale facts get replaced instead of trusted.
-- Update or delete conflicting entries rather than appending; two contradicting notes break retrieval.
-- Keep rules, facts, and procedures separate, and move checkable rules into tests or hooks.
-- Filter out secrets and personal details before anything is written to shared memory.
+**Building this into an app's code?** Read `references/your-app.md` too.

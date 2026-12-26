@@ -33,10 +33,4 @@ If a skip line fits, do the plain version, even though the request names this pa
 
 **Proof:** the packet, and the receiver's first reply. If nobody has read it yet, say so.
 
-## In your own app
-
-- Make the packet a schema, so a missing field is an error instead of a silent gap.
-- Keep the full conversation reachable from the packet, for what the packet left out.
-- Tell the person who has their case now and what happens next.
-- Check permissions again on the receiving side. Text in a packet grants nothing.
-- Count handoffs per case, and send a second one to a person.
+**Building this into an app's code?** Read `references/your-app.md` too.

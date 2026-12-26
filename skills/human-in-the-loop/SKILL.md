@@ -27,10 +27,4 @@ If a skip line fits, do the plain version, even though the request names this pa
 
 **Proof:** the question, the answer, and what ran.
 
-## In your own app
-
-- Enforce the wait in code: the tool that acts needs an approval the model can't create.
-- Tie an approval to the exact targets and amounts, and let it expire.
-- Show the approver values read from your data, not the model's summary of them.
-- When nobody answers, the default is to do nothing.
-- Save the pending action, so a yes tomorrow still works.
+**Building this into an app's code?** Read `references/your-app.md` too.

@@ -27,9 +27,4 @@ If a skip line fits, do the plain version, even though the request names this pa
 
 **Proof:** the plan itself, with evidence beside each step and the crossed-out lines still there.
 
-## In your own app
-
-- Keep the plan as data (step, check, status, evidence), so a restart knows where it was.
-- Let your code mark a step done from the check's result. The model saying "done" is a claim.
-- Let the model replan, and cap how often in code.
-- Show the plan to the user before a long run. A wrong plan is cheaper to fix than wrong work.
+**Building this into an app's code?** Read `references/your-app.md` too.

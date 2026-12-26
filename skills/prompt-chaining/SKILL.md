@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Prompt chaining
 
-One prompt with three jobs in it tends to do one well and blur the others. Give each job its own step, and check what it made before the next step builds on it.
+Give each job its own step, and check what it made before the next step builds on it.
 
 **Use it when** the steps are known beforehand, each uses what the one before made, and one pass skips or blends them.
 
@@ -27,10 +27,4 @@ If a skip line fits, do the plain version, even though the request names this pa
 
 **Proof:** the table, with each gate's real result next to it.
 
-## In your own app
-
-- Make each step its own model call, with a prompt for that job only.
-- Write the gates as code. Ask a model to judge only what code can't.
-- Give a step the saved output of the one before, not the whole history.
-- Save every output, so a failed run starts again at the step that broke.
-- A step that needs no judgement is plain code.
+**Building this into an app's code?** Read `references/your-app.md` too.

@@ -27,10 +27,4 @@ If a skip line fits, ask before you start any agent or change anything, even tho
 
 **Proof:** a table of worker, what it owned, what it returned and how you checked it, plus the result of the check on the whole.
 
-## In your own app
-
-- Have workers return data in a fixed shape, so joining them takes no guessing.
-- Give each worker only the tools its part needs.
-- Put the limits on workers, rounds and tokens in code, not in the prompt.
-- Log every brief. When a worker goes wrong, read its brief first.
-- Expect a worker to fail, and be able to run that one part again (see `retry-and-recovery`).
+**Building this into an app's code?** Read `references/your-app.md` too.

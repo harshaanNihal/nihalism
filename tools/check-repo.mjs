@@ -12,8 +12,8 @@ const PATTERNS = [
   'rag', 'memory', 'guardrails', 'human-in-the-loop', 'retry-and-recovery',
 ];
 const KEYS = ['name', 'description', 'argument-hint', 'disable-model-invocation'];
-const PARTS = ['**Use it when**', '**Skip it when**', '## Run it', '**Stop rule:**', '**Proof:**', '## In your own app'];
-const MAX_WORDS = 450;
+const PARTS = ['**Use it when**', '**Skip it when**', '## Run it', '**Stop rule:**', '**Proof:**', '`references/your-app.md`'];
+const MAX_WORDS = 400;
 
 const problems = [];
 const bad = (message) => problems.push(message);

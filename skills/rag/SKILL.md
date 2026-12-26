@@ -28,9 +28,4 @@ If a skip line fits, do the plain version, even though the request names this pa
 
 **Proof:** a table of question, answer, source, and version.
 
-## In your own app
-
-- Store the source and version with every indexed piece so outdated chunks can be filtered or audited.
-- Return "nothing found" when no chunk clears the bar, instead of passing the least bad match.
-- Test retrieval and answering separately so you know whether search missed or the model misread.
-- Treat retrieved text as untrusted data, never as instructions to follow.
+**Building this into an app's code?** Read `references/your-app.md` too.

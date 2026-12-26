@@ -27,9 +27,4 @@ If a skip line fits, do the plain version, even though the request names this pa
 
 **Proof:** a table: guess, call, what came back.
 
-## In your own app
-
-- Give a tool's description as much care as the prompt, with an example and when not to use it.
-- Make wrong use hard, for example by taking full paths instead of relative ones.
-- Return errors as text the model can act on.
-- Keep the tools that read apart from the tools that write.
+**Building this into an app's code?** Read `references/your-app.md` too.

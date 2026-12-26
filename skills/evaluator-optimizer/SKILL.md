@@ -31,8 +31,4 @@ If a skip line fits, do the plain version, even though the request names this pa
 
 The same agent rereads its work once, against questions taken from the request. It catches slips, not wrong beliefs: an agent that misread the request will misread it again. Report the result as "self-checked", never as "verified".
 
-## In your own app
-
-- The evaluator returns data, such as `{ pass, failures }`. Your code decides whether to loop, and holds the limit.
-- Try the evaluator on outputs you know are bad. One that passes everything is worse than none.
-- Keep every verdict. The failures that repeat belong in the writer's prompt.
+**Building this into an app's code?** Read `references/your-app.md` too.
