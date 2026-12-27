@@ -33,7 +33,7 @@ The provider takes the money first and answers second. `checkout.mjs` reads a sl
 
 One order, two charges:
 
-| | `checkout.mjs` | Payment provider |
+| Step | `checkout.mjs` | Payment provider |
 | --- | --- | --- |
 | 1 | asks for 4200 | takes the money: **charge 1** |
 | 2 | waits | answers too late |

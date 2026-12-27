@@ -7,7 +7,7 @@ The idea of a team that lives in your repository and remembers comes from [Squad
 
 This page compares the two as they were on 27 December 2026: Squad 2.0.0 at commit [`4a90ca5`](https://github.com/github/squad/tree/4a90ca505f3f926d1386af7765a9306a867bf4eb), and nihalism 1.2.0. The facts about Squad come from its own docs. We have not measured the two against each other.
 
-| | Squad | The crew |
+| Question | Squad | The crew |
 | --- | --- | --- |
 | Works with | GitHub Copilot, Claude Code, Cursor, Codex, Kiro, OpenCode, Antigravity | Claude Code only |
 | Starts with | A proposed roster of [3 to 7 members](https://github.github.io/squad/docs/concepts/your-team/) | 2 members |

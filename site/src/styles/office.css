@@ -164,3 +164,13 @@ mobile-starlight-toc .toggle {
 	border-color: var(--office-ink) !important;
 	background: none !important;
 }
+
+/* A long path may break on a phone, so that the next column stays in sight. */
+@media (max-width: 40rem) {
+	.sl-markdown-content td code:not(.not-content *) {
+		overflow-wrap: anywhere;
+	}
+	.sl-markdown-content :is(th, td):not(.not-content *) {
+		padding: 0.5rem 0.6rem !important;
+	}
+}

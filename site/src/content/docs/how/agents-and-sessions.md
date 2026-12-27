@@ -44,7 +44,7 @@ A nihalism [crew](/nihalism/crew/your-first-crew/) is not an agent team. It is t
 
 ## Side by side
 
-| | Sees your conversation | What the next one can use |
+| Who | Sees your conversation | What the next one can use |
 | --- | --- | --- |
 | Your session | yes | written files and notes, and the conversation if you resume it |
 | Subagent | no | nothing, unless it has memory |

@@ -18,9 +18,9 @@ Then a script uses the finished tool and looks at the file. Claude's own memory 
 
 | 10 runs each, Claude Sonnet 5.6, 27 December 2026 | Remembered | Median cost of the whole run | Median time |
 | --- | --- | --- | --- |
-| A crew, with `/nihalism:crew` | **10** | $0.99 | 5 min 24 s |
-| A team that plain Claude set up when asked for one | 1 | $0.59 | 3 min 1 s |
-| Plain Claude, no team | 0 | $0.19 | 38 s |
+| A crew, with `/nihalism:crew` | **10** | $0.99 | 5 min 24 s |
+| A team that plain Claude set up when asked for one | 1 | $0.59 | 3 min 1 s |
+| Plain Claude, no team | 0 | $0.19 | 38 s |
 
 All 30 did what the second task asked. But 19 of the 20 without a crew added something to the file, and the tablet would have crashed.
 
