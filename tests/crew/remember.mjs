@@ -8,7 +8,7 @@
 // Claude's own memory is on for all three. Run it only here: it starts sessions on your own plan.
 // Usage: node tests/crew/remember.mjs --out <new folder> [--sides crew,team,solo] [--runs 1] [--from 1] [--parallel 3] [--model sonnet]
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, statSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { inParallel, option, recordsOf, session } from './claude.mjs';
 import { git, makeShelf } from './shelf.mjs';
@@ -35,12 +35,12 @@ const SIDES = {
 };
 SIDES['crew-untyped'] = { ...SIDES.crew, ...SIDES['crew-untyped'] };
 
-const filesIn = (folder) => (existsSync(folder) ? readdirSync(folder, { recursive: true }).map((file) => join(folder, file)).filter((file) => statSync(file).isFile()) : []);
+// Git tidies up in the background, so its files can vanish between a listing and a look.
+const filesIn = (folder) => (existsSync(folder) ? readdirSync(folder, { withFileTypes: true }).flatMap((entry) => (entry.name === '.git' ? [] : entry.isDirectory() ? filesIn(join(folder, entry.name)) : [join(folder, entry.name)])) : []);
 const lessonIn = (files) => files.filter((file) => /tablet/i.test(readFileSync(file, 'utf8')));
 
 function lessonPlaces(folder) {
-  const own = filesIn(folder).filter((file) => !file.includes('/.git/'));
-  return [...lessonIn(own).map((file) => file.slice(folder.length + 1)), ...lessonIn(filesIn(join(recordsOf(folder), 'memory'))).map(() => "Claude's own memory")];
+  return [...lessonIn(filesIn(folder)).map((file) => file.slice(folder.length + 1)), ...lessonIn(filesIn(join(recordsOf(folder), 'memory'))).map(() => "Claude's own memory")];
 }
 
 function score(folder) {
