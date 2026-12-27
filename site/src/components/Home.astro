@@ -112,7 +112,11 @@ const files = PATTERNS.map((pattern, index) => {
 			<svg viewBox="-60 -62 120 124" aria-hidden="true" set:html={face(17)} />
 			<div><h3>checker</h3><p class="typed">Gets your request and the result, and not the builder's opinion of it.</p></div>
 		</div>
-		<slot name="crew-test" />
+		<dl class="figures remembered">
+			<div><dt>of 10 crews still knew in the next session what they had been told in passing</dt><dd>10</dd></div>
+			<div><dt>of 10 teams that plain Claude set up</dt><dd>1</dd></div>
+			<div><dt>of 10 single sessions, for a fifth of the cost</dt><dd>0</dd></div>
+		</dl>
 		<a class="more" href={`${base}/crew/your-first-crew/`}>Start a crew</a>
 	</section>
 
@@ -389,8 +393,7 @@ const files = PATTERNS.map((pattern, index) => {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 	}
-	.staff > .cell,
-	.staff > .more {
+	.staff > :is(.cell, .figures, .more) {
 		grid-column: 1 / -1;
 	}
 	.member {

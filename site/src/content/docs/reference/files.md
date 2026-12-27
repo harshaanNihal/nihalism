@@ -26,11 +26,14 @@ If you only use the plugin, you don't write or commit any of these. They arrive 
 | `evals/` | The test cases. Results of your runs go to `evals/results/`, which git ignores |
 | `examples/double-charge/` | The small shop with the bug |
 | `tools/check-repo.mjs` | Checks the shape of the manifests and skills |
-| `tests/crew/` | The crew's memory test |
+| `tests/crew/` | The crew's tests: does it remember, and does it keep its own rules |
 | `docs/exam-2026-12-26.md` | The exam report |
+| `docs/images/` | The README's banner, drawn by `site/scripts/pictures.mjs`, and its recording |
 | `site/` | This website |
 | `.github/workflows/ci.yml` | Runs the checks on GitHub |
 | `.gitignore` | What git leaves out |
+| `.github/ISSUE_TEMPLATE/` | The forms for reporting a wrong pick or a bug |
+| `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md` | What changed, how to change it, how to report a security problem |
 | `README.md`, `LICENSE` | Introduction, and the MIT license |
 
 ## Your project, with a crew

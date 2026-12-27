@@ -64,4 +64,4 @@ To check only that the skill files and manifests are in shape, with no model at 
 node tools/check-repo.mjs
 ```
 
-<!-- crew test: results follow -->
+The crew is tested by a script of its own, because `claude plugin eval` doesn't load a project's agents. What it found is in [smaller tests](/nihalism/proof/smaller-tests/).

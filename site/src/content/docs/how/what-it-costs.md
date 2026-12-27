@@ -54,7 +54,9 @@ This compared one product's way of using many agents. It did not test a builder 
 
 For a small task, [`crew`](/nihalism/commands/crew/) does the work in your session and starts nobody. A larger one starts the builder and the checker, for at most two rounds. The member files set no model, so by default [they use your conversation's model](https://code.claude.com/docs/en/sub-agents).
 
-There are no published cost figures for the crew. To see your own:
+In a [test](/nihalism/proof/smaller-tests/) with Claude Sonnet 5.6, setting up a crew and giving it two tasks cost $0.99 and took 5 minutes 24 seconds (the median of 10 runs). Plain Claude did the same two tasks for $0.19 in 38 seconds, but forgot what it had been told in the first one.
+
+To see what yours uses:
 
 ```text
 /nihalism:crew review

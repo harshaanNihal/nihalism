@@ -2,16 +2,22 @@
 
 All notable changes to nihalism are in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [1.2.0] - Unreleased
+## [1.2.0] - 2026-12-27
 
 ### Added
 
-- The crew, `/nihalism:crew`: a builder and a checker for one project, who keep notes between sessions.
-- A documentation site.
+- The crew, `/nihalism:crew`: a builder and a checker for one project, who keep notes between sessions. In a test they still used in the next session what they had been told in passing, in 10 of 10 runs. A team that plain Claude set up did so in 1 of 10.
+- A [documentation site](https://harshaannihal.github.io/nihalism/).
+- `tests/crew`, the tests behind that number.
+- This changelog, a contributing guide, a security policy and two issue forms.
 
 ### Changed
 
-- A shorter README.
+- The README is shorter. The smaller tests it listed are now on the site.
+
+### Fixed
+
+- The exam report described one of its studies wrongly: it had not measured general advice.
 
 ## [1.1.0] - 2026-12-26
 

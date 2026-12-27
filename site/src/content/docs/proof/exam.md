@@ -43,7 +43,7 @@ That is what "p = 0.25" means. A result this lopsided turns up about one time in
 ## What it doesn't show
 
 - That the two are equal. The test was only big enough to catch a large change, such as failures falling from 30% to 5%.
-- Anything about the other ten patterns or the crew. They were not in it.
+- Anything about the other ten patterns or the crew. They were not in it. Some of them have [smaller tests](/nihalism/proof/smaller-tests/).
 - Much about other models. `guardrails` also ran on Claude Opus 5.6, where both plugin versions got all 16 right after corrections, and 13 as first scored. Nothing ran there without the plugin, and in 4 of the 32 runs Claude never opened the command's file.
 
 ## Check it yourself

@@ -18,7 +18,7 @@ In the [exam](/nihalism/proof/exam/), the plugin showed no measurable gain in ri
 ## What has not been tested
 
 - **Ten of the fifteen patterns** were not in the exam.
-- **The crew** is still being tested. This site makes no claim about how well it works.
+- **The crew on real work.** It remembered a lesson in 10 of 10 [test runs](/nihalism/proof/smaller-tests/), in one small project with one model. Whether it builds better software was not measured.
 - **Whether the guide picks well** was not part of the exam. Each job named its pattern. The repository has a few cases for the guide.
 - **Long work over several sessions.** Each exam job was one request in a small folder.
 - **Other coding agents.** Nothing in the repository runs the plugin with anything but Claude Code.
@@ -30,4 +30,4 @@ In the [exam](/nihalism/proof/exam/), the plugin showed no measurable gain in ri
 - **Written by models.** The jobs, the repairs and the commands all came from models. Gemini wrote the jobs, and also reviewed the text of version 1.1.0, in a separate session that had not seen them.
 - **Checks can be fooled.** Some look for words and can be wrong both ways. Some wrong answers known to pass are [listed](https://github.com/harshaanNihal/nihalism-exam#limits).
 - **The exam is used up.** Its jobs are public.
-- **Smaller tests with bigger differences** exist, for example on finishing a job after a timeout. They were written together with the commands, so they count for less. The [README](https://github.com/harshaanNihal/nihalism/blob/main/README.md) lists them.
+- **Smaller tests with bigger differences** exist, for example on finishing a job after a timeout. They were written together with the commands, so they count for less. They have [their own page](/nihalism/proof/smaller-tests/).

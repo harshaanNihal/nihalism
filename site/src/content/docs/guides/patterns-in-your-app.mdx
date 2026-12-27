@@ -3,6 +3,8 @@ title: Patterns in your own app
 description: What each of the fifteen patterns becomes in code when you build an agent into your own product.
 ---
 
+import Route from '../../../components/Route.astro';
+
 This page is for code that runs a pattern itself, such as an agent you ship. You don't need the plugin to use it. If you write that code with Claude Code, each pattern's command also reads these notes.
 
 Start with [no pattern](/nihalism/start/do-i-need-a-pattern/) here too, until a symptom asks for one.
@@ -60,4 +62,16 @@ Do what can be undone, then wait for a person before what can't.
 - When nobody answers, do nothing.
 - Save the pending action, so a yes tomorrow still works.
 
-<!-- diagram: Boxes: "model asks for an action", "your code saves the pending action", "approver sees targets and amounts read from your data", "approval for exactly these, with an expiry", "tool acts", "nothing happens". Arrows: "model asks for an action" to "your code saves the pending action"; "your code saves the pending action" to "approver sees targets and amounts read from your data"; from the approver box to "approval for exactly these, with an expiry", labelled "yes"; from the approval box to "tool acts"; from the approver box to "nothing happens", labelled "no answer". No arrow goes from the model to the approval box. -->
+<Route
+	steps={[
+		{ step: 'The model asks for an action' },
+		{ step: 'Your code saves the pending action' },
+		{
+			step: 'The approver sees targets and amounts read from your data',
+			exits: [['no answer', 'Nothing happens']],
+			on: 'yes',
+		},
+		{ step: 'An approval for exactly these, with an expiry' },
+		{ step: 'The tool acts' },
+	]}
+/>

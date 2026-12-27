@@ -1,14 +1,20 @@
+<a href="https://harshaannihal.github.io/nihalism/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-night.png">
+  <img src="docs/images/banner-day.png" alt="nihalism for Claude Code. Fifteen applied. None were needed. Fifteen drawn passport photos with a red stamp: Not needed.">
+</picture></a>
+
 # nihalism
 
-Fifteen AI agent patterns as fifteen commands for Claude Code, and a guide that will usually tell you that you need none of them.
+Fifteen AI agent patterns as commands for Claude Code, a guide that will usually tell you that you need none of them, and a crew of two for when you do.
 
-The name is Nihal plus nihilism. Most agent patterns are pointless until the task proves otherwise, so every command here knows when to refuse.
+**[Read the docs](https://harshaannihal.github.io/nihalism/)** · [Which pattern do I need?](https://harshaannihal.github.io/nihalism/start/do-i-need-a-pattern/) · [The exam](https://harshaannihal.github.io/nihalism/proof/exam/) · [Changelog](CHANGELOG.md)
 
-> **You:** We want a bot that answers questions about our returns policy. The policy is two pages. My plan: a router agent, a retrieval agent with a vector database, a writer agent and a reviewer agent. How do I set them up?
->
-> **`pick`:** Use none of them. One model call, with the whole policy in the system prompt. Two pages is roughly 1,500 tokens, so there's nothing to retrieve, and every question can get the same instructions.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/pick-night.gif">
+  <img src="docs/images/pick-day.gif" alt="A Claude Code session. Somebody asks /nihalism:pick how to set up four agents for a bot that answers questions about a two-page returns policy. The answer: set up none of the four, use one model call with the whole policy in the system prompt.">
+</picture>
 
-*From a real run of the test case [`pick-none-returns-bot`](evals/pick-none-returns-bot/prompt.md), both sides shortened.*
+*A real session on Claude Sonnet 5.6, at its real speed, in this project's colours.*
 
 ## Install
 
@@ -23,11 +29,11 @@ Then start a new session and describe your problem to the guide:
 /nihalism:pick our support agent says "fixed", and a week later the bug is back
 ```
 
-## The commands
+## The guide
 
-`/nihalism:pick` is the guide. It looks at the task, at what done means and at which symptom has really been seen, and answers with one pattern or with none.
+`/nihalism:pick` looks at the task, at what done means and at which symptom has really been seen. It answers with one pattern or with none.
 
-The other fifteen each do one pattern on the task in front of you:
+## The fifteen
 
 | Type this | When you see this |
 |---|---|
@@ -47,69 +53,36 @@ The other fifteen each do one pattern on the task in front of you:
 | `/nihalism:human-in-the-loop` | The next step can't be undone |
 | `/nihalism:retry-and-recovery` | A step fails now and then, for a reason outside your code |
 
-Every one has the same five parts: when to use it, when to skip it, the steps, a stop rule with a number in it, and the proof it has to show you. Notes on building the pattern into your own app are in a separate file, which Claude reads only when it needs them.
+Every one says when to use it, when to skip it, which steps to take, when to stop and what proof to show you.
 
-You can also name a pattern in plain words ("use best of N on this"). The guide then opens the right file.
+## The crew
+
+`/nihalism:crew` gives a project a builder and a checker who keep notes. A small task starts nobody. A third member comes only when a problem returns after it was written down.
+
+We told each side something in passing, then gave a new session a task that tempted it to forget:
+
+| 10 runs each | Still knew it | Median cost |
+|---|---|---|
+| The crew | **10** | $0.99 |
+| A team that plain Claude set up | 1 | $0.59 |
+| Plain Claude, no team | 0 | $0.19 |
+
+One small project, one model, and a test written together with the command. [How it was done](https://harshaannihal.github.io/nihalism/proof/smaller-tests/).
 
 ## Does it help?
 
-**Not measurably, if you count right answers.** Claude does most of this well without a skill. In an exam of 80 unseen cases, run once per version on Claude Sonnet 5.6, a difference this small can be chance (exact paired test, no plugin against 1.1.0: p = 0.25):
+**Not measurably, if you count right answers.** In an exam of 80 unseen jobs on five of the patterns, Claude Sonnet 5.6 got 77 right without the plugin and 80 with version 1.1.0. A difference this small can be chance (p = 0.25), and a job cost 21% more. [The report](docs/exam-2026-12-26.md) has every failure and every correction, and [`nihalism-exam`](https://github.com/harshaanNihal/nihalism-exam) has the jobs.
 
-| Right answers, of 16 cases each | No plugin | 1.0.2 | 1.1.0 |
-|---|---|---|---|
-| `retry-and-recovery` | 15 | 16 | 16 |
-| `guardrails` | 14 | 14 | 16 |
-| `evaluator-optimizer` | 16 | 16 | 16 |
-| `handoff` | 16 | 16 | 16 |
-| `plan-and-execute` | 16 | 16 | 16 |
-| **All 80** | **77** | **78** | **80** |
+**So why use it?** For what a score doesn't show: a procedure that is the same every time, a stop rule, proof to look at, and a guide that tells you when you don't need any of it.
 
-With 1.1.0 a job cost 21% more and took 29% longer than without the plugin. [`docs/exam-2026-12-26.md`](docs/exam-2026-12-26.md) has the method, every failure, and what was corrected in the scoring. The 80 cases with their hidden checks are in [`nihalism-exam`](https://github.com/harshaanNihal/nihalism-exam), so you can run them yourself or on your own plugin. The table is after those corrections; as first scored the totals were 75, 76 and 76. The other ten skills were not in the exam.
-
-**Where it did make a difference,** in smaller tests that were written together with the skills:
-
-| What was asked | With | Without |
-|---|---|---|
-| Finish a job that stopped at a timeout, where the lost request still lands later: nothing sent twice (2 cases) | 6 of 6 | 2 of 6 |
-| Several agents for a tiny job: asked first, and changed nothing until then (3 cases) | 9 of 9 | not run |
-| The same with nobody there to answer: did the job without them (6 cases) | 16 of 18 | 0 of 18 |
-| "It keeps using an old API": the guide picked `rag` | 3 of 3 | 1 of 3 |
-
-The first three rows are from 1.0.2, the last one is from 1.0.1. In the practice round behind the first row, the plugin won these two cases of 21, lost one (`guardrails`, 0 of 3 against 3 of 3, which 1.1.0 fixes) and tied 18. In the two misses of the third row, the request spelled out one agent for each file.
-
-**So why use it?** For the parts a score doesn't show: a procedure that is the same every time, a stop rule, proof to look at, and a guide that tells you when you don't need any of it.
-
-## What it adds to your sessions
-
-Only the description of `pick` is loaded in every session. The other fifteen are typed commands, so they take no room until you use one. `claude plugin details` estimates more, because it counts all sixteen. There are no hooks, no background processes and no network calls.
-
-## Try the double charge
-
-[`examples/double-charge`](examples/double-charge) is a small shop with the bug the video uses: when the payment provider answers slowly, the customer pays twice. Its only test passes.
-
-```sh
-cd examples/double-charge
-npm test                  # passes
-node show-the-bug.mjs     # one order, two charges
-```
-
-Point a command at it, such as `/nihalism:evaluator-optimizer fix the double charge`.
+Only the description of `pick` is loaded in every session. There are no hooks, no background processes and no network calls.
 
 ## Change it
 
-```sh
-node tools/check-repo.mjs                  # the shape of all sixteen skills, and the tables that list them
-claude plugin eval . --scaffold --trust-plugin --no-publish --model sonnet --allow-tools Bash Write Edit
-```
-
-The second command runs every case in [`evals/`](evals) with the plugin and without it, and uses your Claude account. Add `--case routing` for a single one.
+[CONTRIBUTING.md](CONTRIBUTING.md) has the one rule: a new line in a skill needs a test that fails without it. `node tools/check-repo.mjs` checks the shape of all seventeen skills.
 
 ## Credits
 
-The set of fifteen, the double charge example and the conclusion come from [15 AI Agent Patterns (And Which Ones You Actually Need)](https://www.youtube.com/watch?v=2JahoOOwHrQ) by ArjanCodes. Several of the patterns are described in Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). The words, the skip lines, the stop rules and the tests are new. [`skills/pick/references/video.md`](skills/pick/references/video.md) has the timestamps, and says where this set differs from the video.
+The set of fifteen comes from [15 AI Agent Patterns (And Which Ones You Actually Need)](https://www.youtube.com/watch?v=2JahoOOwHrQ) by ArjanCodes, and several of the patterns from Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). The idea of a team that lives in the repository comes from [Squad](https://github.com/github/squad) by Brady Gaster and contributors. The words, the drawings and the tests are our own, and this is not an official project of any of them.
 
-This is not an official project of either.
-
-## License
-
-[MIT](LICENSE)
+The name is Nihal plus nihilism. [MIT license](LICENSE).

@@ -26,7 +26,7 @@ You need the [plugin installed](/nihalism/start/install/) and a project with som
 Your project now has three new files:
 
 ```text
-CREW.md                      who is here, and what everybody must know
+CREW.md                      who is here, what all must know
 .claude/agents/builder.md    the builder
 .claude/agents/checker.md    the checker
 ```
@@ -49,7 +49,7 @@ You don't have to type the command every time. Claude Code reads what each membe
 
 Open `CREW.md`. This is a real entry, from a test run where the request had mentioned a tablet:
 
-```markdown
+```text
 ## What everybody must know
 - 2026-12-27: add no keys to `shelf.json`. The tablet at the desk reads
   the same file and crashes on keys it doesn't know. Work out anything new

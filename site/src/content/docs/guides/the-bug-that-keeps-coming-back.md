@@ -31,7 +31,14 @@ ada was charged 2 times for one order
 
 The provider takes the money first and answers second. `checkout.mjs` reads a slow answer as a failure and charges again. The test only covers a provider that answers on time.
 
-<!-- diagram: A sequence between two boxes, "checkout.mjs" and "payment provider". Arrows in order: (1) checkout.mjs to payment provider, "charge 4200"; (2) payment provider to itself, "takes the money, charge 1"; (3) payment provider to checkout.mjs, "took too long to answer"; (4) checkout.mjs to payment provider, "charge 4200 again"; (5) payment provider to itself, "takes the money, charge 2"; (6) payment provider to checkout.mjs, "receipt". Caption: "One order, two charges". -->
+One order, two charges:
+
+| | `checkout.mjs` | Payment provider |
+| --- | --- | --- |
+| 1 | asks for 4200 | takes the money: **charge 1** |
+| 2 | waits | answers too late |
+| 3 | takes that for a failure and asks for 4200 again | takes the money: **charge 2** |
+| 4 | reports one paid order | sends the receipt |
 
 ## Write a check that fails first
 

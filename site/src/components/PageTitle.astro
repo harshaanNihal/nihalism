@@ -30,7 +30,7 @@ const purpose = pattern >= 0 ? `${PATTERNS[pattern].symptom}.` : description;
 				<h1 id="_top">{title}</h1>
 				{purpose && (
 					<p class="purpose">
-						<span>{pattern >= 0 ? 'Reason for the request' : 'Purpose of this page'}</span>
+						<span data-pagefind-ignore>{pattern >= 0 ? 'Reason for the request' : 'Purpose of this page'}</span>
 						{purpose}
 					</p>
 				)}

@@ -3,6 +3,8 @@ title: A job for several agents
 description: When several agents earn their cost, how to split the work, what it costs and when to stop.
 ---
 
+import ThreeShapes from '../../../components/ThreeShapes.astro';
+
 Most coding jobs fit [one agent](/nihalism/guides/a-job-for-one-agent/). Three patterns multiply agents, so ask the most of them: `parallelization`, `orchestrator-workers` and `best-of-n`.
 
 ## Which of the three
@@ -24,7 +26,7 @@ Type one of these, with your job in place of the brackets:
 /nihalism:best-of-n [what to build or fix]
 ```
 
-<!-- diagram: Three small drawings side by side. Drawing 1, "parallelization": box "first agent" with arrows to boxes "part 1", "part 2" and "part 3"; an arrow from each part to box "check every finding"; an arrow from "check every finding" to box "report". Drawing 2, "orchestrator-workers": box "look first" with an arrow to box "split"; arrows from "split" to boxes "worker 1" and "worker 2"; an arrow from each worker to box "join and run the whole check"; a dashed arrow from "join and run the whole check" back to "split", labelled "new parts, one more round". Drawing 3, "best-of-n": box "judging rule" with arrows to boxes "attempt 1", "attempt 2" and "attempt 3", each marked "own copy"; an arrow from each attempt to box "same tests on all"; an arrow from "same tests on all" to box "rank the survivors"; an arrow from "rank the survivors" to box "winner". -->
+<ThreeShapes />
 
 ## Split the work so it doesn't collide
 
@@ -41,7 +43,7 @@ When they come back, the first agent opens the code or the source behind each fi
 
 [Anthropic measured](https://www.anthropic.com/engineering/multi-agent-research-system) about 4 times the tokens of a chat for one agent, and about 15 times for a multi-agent system.
 
-In [one study](https://arxiv.org/abs/2610.10263), Claude Code with parallel agents solved 59 of 100 normal coding tasks against 83 for one agent, at twice the tokens. On 254 long tasks it solved 63 against 81, although it won on the 28 longest, 6 against 2. Each task ran once.
+In [one study](https://arxiv.org/abs/2610.10263), Claude Code with its parallel workflows on solved 59 of 100 normal coding tasks against 83 for one agent, at about twice the tokens. On 254 long tasks it solved 63 against 81, although it won on the 28 longest, 6 against 2. Each task ran once.
 
 More in [what it costs](/nihalism/how/what-it-costs/).
 

@@ -24,6 +24,12 @@ export default defineConfig({
       title: 'nihalism',
       description: 'Agent patterns as commands for Claude Code, a guide that usually says none, and a builder and checker who remember.',
       social: [{ icon: 'github', label: 'GitHub', href: REPO }],
+      head: [
+        { tag: 'meta', attrs: { property: 'og:image', content: 'https://harshaannihal.github.io/nihalism/share.png' } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1280' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '640' } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Fifteen applied. None were needed. Fifteen drawn passport photos with a red stamp: Not needed.' } },
+      ],
       // Starlight adds the page's path inside site/ to this.
       editLink: { baseUrl: `${REPO}/edit/main/site/` },
       customCss: ['./src/styles/tokens.css', './src/styles/office.css'],
@@ -63,7 +69,7 @@ export default defineConfig({
             'guides/patterns-in-your-app',
           ],
         },
-        { label: 'Proof', items: ['proof/exam', 'proof/how-we-test', 'proof/limits'] },
+        { label: 'Proof', items: ['proof/exam', 'proof/smaller-tests', 'proof/how-we-test', 'proof/limits'] },
         {
           label: 'Reference',
           items: [

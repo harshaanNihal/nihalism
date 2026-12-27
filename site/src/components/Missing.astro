@@ -1,0 +1,59 @@
+---
+// The page for an address that doesn't exist: a staff file with nobody in it.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="missing not-content">
+	<div class="photo"><span class="stamp">Never worked here</span></div>
+	<div>
+		<p class="typed">There is no page at this address, and nobody remembers one.</p>
+		<p>The search at the top looks through every page.</p>
+		<a href={`${base}/`}>Go to the front page</a>
+	</div>
+</div>
+
+<style>
+	.missing {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.5rem;
+		width: fit-content;
+		border: 2px solid var(--office-ink);
+		background: var(--office-form);
+		padding: 1.25rem;
+		font-size: 1.125rem;
+	}
+	.photo {
+		display: grid;
+		place-items: center;
+		width: 15rem;
+		height: 11rem;
+		border: 1px solid var(--office-ink);
+		background: var(--office-desk);
+	}
+	.stamp {
+		padding: 0.5rem 0.55rem 0.35rem;
+		border: 3.5px solid var(--office-stamp);
+		font-size: 1.5rem;
+		font-weight: 800;
+		font-stretch: 62%;
+		line-height: 1;
+		color: var(--office-stamp);
+		transform: rotate(-9deg);
+	}
+	p {
+		margin: 0 0 0.75rem;
+		max-width: 30ch;
+	}
+	.typed {
+		font-family: var(--office-typewriter);
+		font-size: 1.25rem;
+		line-height: 1.35;
+		color: var(--office-typed);
+	}
+	a {
+		font-weight: 600;
+		color: var(--office-ink);
+		text-underline-offset: 0.25em;
+	}
+</style>

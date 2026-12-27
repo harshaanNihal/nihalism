@@ -1,30 +1,15 @@
 ---
-// The way from a typed command to the proof, as a routing slip: straight down is the normal way, to the right are the exits.
-const STEPS = [
-	{ step: 'You type /nihalism:pick and a task' },
-	{
-		step: 'pick says the task and its finish line, then chooses',
-		exits: [
-			['the steps are known', 'Plain code, no model'],
-			['one agent and a test are enough', 'No pattern. One agent does it'],
-		],
-		on: 'there is a symptom',
-	},
-	{ step: "It reads the pattern's file", enter: 'or you type /nihalism:<pattern> yourself' },
-	{
-		step: 'Does a "Skip it when" line fit?',
-		exits: [['yes', 'Asks you first, or does the plain version and says why']],
-		on: 'no',
-	},
-	{ step: 'Runs the steps' },
-	{ step: 'The check passes, or the stop rule is reached' },
-	{ step: 'Shows the proof' },
-];
+// A way through some steps, as a routing slip: straight down is the normal way, to the right are the exits.
+// `on` is the reason to go on, `enter` is another way in, and an exit is [reason, what happens].
+interface Props {
+	steps: { step: string; exits?: [string, string][]; on?: string; enter?: string }[];
+}
+const { steps } = Astro.props;
 ---
 
 <ol class="route not-content">
 	{
-		STEPS.map(({ step, exits = [], on, enter }) => (
+		steps.map(({ step, exits = [], on, enter }) => (
 			<li>
 				<div class="row">
 					<span class="step">{step}</span>
