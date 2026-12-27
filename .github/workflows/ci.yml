@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Check the manifests and the sixteen skills
+      - name: Check the manifests and the skills
         run: node tools/check-repo.mjs
 
       - name: Test the example shop
