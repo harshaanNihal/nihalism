@@ -33,6 +33,8 @@ CREW.md                      who is here, what all must know
 
 ## Give it a task
 
+The example is from our test project, a small library's list of loans. Use a task of your own.
+
 ```text
 /nihalism:crew people may extend a loan once, by another 21 days
 ```
@@ -43,7 +45,7 @@ One of two things happens.
 
 **The task is not small.** The builder gets your request word for word. When it is done, the checker gets the same request and the changed files, without the builder's opinion of them. It runs the change. What it finds goes back to the builder, for at most two rounds. After that you get the result and a list of what is still wrong.
 
-You don't have to type the command every time. Claude Code reads what each member is for and can start them on its own. In 4 test runs where nobody typed the command in the second session, the members were started in all 4, and none repeated the mistake the crew had been warned about.
+You don't have to type the command every time. Claude Code reads what each member is for and can start them on its own. In 4 test runs where nobody typed the command in the second session, the members were started in all 4, and none repeated the mistake the crew had been warned about. The warning had been written down in a session that did use the command. Whether a new one gets written down without it was not tested.
 
 ## See what was written down
 

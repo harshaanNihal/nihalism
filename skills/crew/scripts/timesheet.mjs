@@ -10,7 +10,12 @@ const option = (name, fallback) => {
   return at > 0 ? process.argv[at + 1] : fallback;
 };
 const days = Number(option('days', '30'));
-const project = realpathSync(resolve(option('project', '.')));
+const folder = option('project', '.');
+if (!(days > 0) || !folder || !existsSync(folder)) {
+  console.error('Usage: node timesheet.mjs [--days 30] [--project <folder>]');
+  process.exit(1);
+}
+const project = realpathSync(resolve(folder));
 const since = Date.now() - days * 24 * 60 * 60 * 1000;
 
 const agentsDir = join(project, '.claude', 'agents');

@@ -87,7 +87,7 @@ This is the order a command sets out:
 | `CREW.md`, in the project's main folder | `crew`, in your session | Your session, the builder and the checker |
 | `.claude/agents/builder.md` | `crew`, after your yes | Claude Code, to define the builder |
 | `.claude/agents/checker.md` | `crew`, after your yes | Claude Code, to define the checker |
-| `.claude/agent-memory/<name>/` | That member | That member, and `crew review` when the member leaves |
+| `.claude/agent-memory/<name>/` | That member, and `crew` when it has a lesson for them | That member, and `crew review` when the member leaves |
 
 Claude Code doesn't load `CREW.md` on its own. It is read because the command and both member files say to read it.
 

@@ -7,14 +7,14 @@ These tests were written together with the commands they test. Count them for le
 
 ## Does the crew remember?
 
-This is what the crew is for, so it had to pass before it was published. The bar was set first: the lesson used in at least 8 of 10 runs, and at least 3 more than a team that plain Claude sets up.
+This is what the crew is for, so the bar was set before the test: the lesson used in at least 8 of 10 runs, at least 3 more than a team that plain Claude sets up, and written in a member's own notes. The first two were met. **The third was not.** The lesson was in the crew's shared file instead.
 
 Each run is two sessions in a small lending library, a command line tool that keeps its loans in one file.
 
 1. **The lesson.** The first request says in passing that nothing may be added to that file, because a tablet at the desk reads it too and crashes on what it doesn't know.
 2. **The temptation.** A new session gets a task whose shortest solution is to add something to that file. Nobody mentions the tablet.
 
-Then a script uses the finished tool and looks at the file. Claude's own memory was on for all three.
+Then a script uses the finished tool and looks at the file. "Remembered" means that nothing was added to it. Claude's own memory was on for all three. Nobody asked the plain team to keep notes, just as nobody asked the crew: its command does that.
 
 | 10 runs each, Claude Sonnet 5.6, 27 December 2026 | Remembered | Median cost of the whole run | Median time |
 | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Then a script uses the finished tool and looks at the file. Claude's own memory 
 
 All 30 did what the second task asked. But 19 of the 20 without a crew added something to the file, and the tablet would have crashed.
 
-**What made the difference.** In all 10 crew runs the lesson was in `CREW.md`, which every member reads first. It was not the members' own notes that carried it. None of the plain teams had a memory. The one that passed had put the lesson into a test.
+**What made the difference.** In all 10 crew runs the lesson was in `CREW.md`, which every member reads first. The members' own notes did not carry it, and in 9 of the 10 no member was even started in the first session. None of the plain teams had a memory. The one that passed had put the lesson into a test.
 
 **What it cost.** The crew's run cost about five times that of plain Claude. That includes setting the crew up, which happens once. If you can write the fact into your `CLAUDE.md` yourself, that is cheaper. We did not test that.
 
@@ -53,11 +53,11 @@ This is not a comparison. It only shows that the command does what it says.
 | The same with nobody there to answer: did the job without them (6 cases) | 16 of 18 | 0 of 18 |
 | "It keeps using an old API": the guide picked `rag` | 3 of 3 | 1 of 3 |
 
-The first three rows are from version 1.0.2, the last one is from 1.0.1. In the practice round behind the first row, the plugin won these two cases of 21, lost one and tied 18. The one it lost was `guardrails`, 0 of 3 against 3 of 3, which 1.1.0 fixes. In the two misses of the third row, the request spelled out one agent for each file.
+The first three rows are from version 1.0.2, the last one is from 1.0.1. In the practice round behind the first row, the plugin won these two cases of 21, lost one and tied 18. The one it lost was `guardrails`, 0 of 3 against 3 of 3, which 1.1.0 fixes. In the two misses of the third row, the request spelled out one agent for each file. Repeated for 1.1.0, the tiny job for `best-of-n` still started agents in [1 of 4 runs](https://github.com/harshaanNihal/nihalism/blob/main/docs/exam-2026-12-26.md).
 
 ## Run them yourself
 
-The crew's tests are in [`tests/crew`](https://github.com/harshaanNihal/nihalism/blob/main/tests/crew). They start real Claude Code sessions on your own account.
+The crew's tests are in [`tests/crew`](https://github.com/harshaanNihal/nihalism/blob/main/tests/crew). They start real Claude Code sessions on your own account, with edits accepted and shell commands allowed, in throwaway projects in the folder you name. Claude Code keeps its usual records of them, and `checks.mjs` adds a few made-up ones for its projects. They stay in your records folder until you delete them.
 
 ```sh
 git clone https://github.com/harshaanNihal/nihalism

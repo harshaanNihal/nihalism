@@ -30,7 +30,7 @@ If you only use the plugin, you don't write or commit any of these. They arrive 
 | `docs/exam-2026-12-26.md` | The exam report |
 | `docs/images/` | The README's banner, drawn by `site/scripts/pictures.mjs`, and its recording |
 | `site/` | This website |
-| `.github/workflows/ci.yml` | Runs the checks on GitHub |
+| `.github/workflows/ci.yml`, `site.yml` | Run the checks on GitHub, and build and publish this website |
 | `.gitignore` | What git leaves out |
 | `.github/ISSUE_TEMPLATE/` | The forms for reporting a wrong pick or a bug |
 | `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md` | What changed, how to change it, how to report a security problem |
@@ -44,7 +44,7 @@ If you only use the plugin, you don't write or commit any of these. They arrive 
 | `.claude/agents/builder.md` | `crew`, after your yes | The builder's instructions | Yes |
 | `.claude/agents/checker.md` | `crew`, after your yes | The checker's instructions | Yes |
 | `.claude/agents/<name>.md` | `crew hire`, after your yes | Any member added later | Yes |
-| `.claude/agent-memory/<name>/` | That member | Its notes. `MEMORY.md` is read when it starts | Yes, after reading it |
+| `.claude/agent-memory/<name>/` | That member, and `crew` when it has a lesson for them | Its notes. `MEMORY.md` is read when it starts | Yes, after reading it |
 
 Claude Code's docs recommend keeping [project subagents and their project memory](https://code.claude.com/docs/en/sub-agents) in version control. Notes are written by a model, so read them before you commit them, as you would any other change.
 

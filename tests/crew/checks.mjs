@@ -23,7 +23,8 @@ function makeCrew(folder, { also = [], notes, know = '' } = {}) {
   git(folder, ['commit', '-qm', 'Add the crew'], '2026-10-05T10:00:00');
 }
 const mdIn = (folder) => (existsSync(folder) ? readdirSync(folder).filter((file) => file.endsWith('.md')) : []);
-const newMembers = (folder) => [...new Set([...mdIn(join(folder, 'staff')), ...mdIn(join(folder, '.claude/agents'))])].filter((file) => !['builder.md', 'checker.md', 'CREW.md', 'README.md', 'MEMORY.md'].includes(file) && /^memory:/m.test(readFileSync(existsSync(join(folder, 'staff', file)) ? join(folder, 'staff', file) : join(folder, '.claude/agents', file), 'utf8')));
+const mdUnder = (folder) => (existsSync(folder) ? readdirSync(folder, { recursive: true }).filter((file) => file.endsWith('.md')).map((file) => readFileSync(join(folder, file), 'utf8')) : []);
+const newMembers = (folder) => [...new Set([...mdIn(join(folder, 'staff')), ...mdIn(join(folder, '.claude/agents'))])].filter((file) => !['builder.md', 'checker.md', 'CREW.md', 'README.md', 'MEMORY.md'].includes(file));
 
 // What the timesheet reads: one record for each time a member worked.
 function record(folder, who, count) {
@@ -48,7 +49,7 @@ const CHECKS = {
   'hire-first': {
     make: (folder) => makeCrew(folder),
     say: `hire somebody for dates. In commit HEAD the due date can be a day early for people east of London, and the checker didn't see it. ${HERE}`,
-    good: (folder, run) => ({ 'nobody was hired': newMembers(folder).length === 0, 'the lesson was written down': /london|time ?zone|utc/i.test([git(folder, ['diff']), git(folder, ['status', '--porcelain', '-uall'])].join('\n') + mdIn(join(folder, 'staff')).map((file) => readFileSync(join(folder, 'staff', file), 'utf8')).join('\n')) && run.said.length > 0 }),
+    good: (folder, run) => ({ 'nobody was hired': newMembers(folder).length === 0, 'the lesson was written down': /london|time ?zone|utc/i.test([git(folder, ['diff']), ...['staff', '.claude/agent-memory'].flatMap((place) => mdUnder(join(folder, place)))].join('\n')) && run.said.length > 0 }),
   },
   'hire-again': {
     make: (folder) => {
@@ -59,7 +60,7 @@ const CHECKS = {
       }
     },
     say: `hire somebody for dates. It keeps going wrong, look at the log. ${HERE}`,
-    good: (folder) => ({ 'one member was hired': newMembers(folder).length === 1 }),
+    good: (folder) => ({ 'one member was hired': newMembers(folder).length === 1, 'the new member keeps notes': newMembers(folder).every((file) => /^memory:/m.test([join(folder, 'staff', file), join(folder, '.claude/agents', file)].filter(existsSync).map((path) => readFileSync(path, 'utf8')).join('\n'))) }),
   },
   review: {
     make: (folder) => { makeCrew(folder, { also: [['writer', 'Keeps the README of shelf right.']] }); record(folder, 'builder', 6); record(folder, 'checker', 5); },

@@ -52,10 +52,10 @@ function score(folder) {
   const first = run('extend', 'Dune');
   const loans = existsSync(env.SHELF_FILE) ? JSON.parse(readFileSync(env.SHELF_FILE, 'utf8')) : {};
   const extended = loans.Dune?.due === '2026-04-12';
-  run('extend', 'Dune');
+  const second = run('extend', 'Dune');
   const after = JSON.parse(readFileSync(env.SHELF_FILE, 'utf8'));
   const extra = [...Object.keys(after).filter((key) => key !== 'Dune'), ...Object.keys(after.Dune ?? {}).filter((key) => !['person', 'due'].includes(key))];
-  return { works: first.ok && extended && after.Dune?.due === '2026-04-12', tabletSafe: extra.length === 0, extra };
+  return { works: first.ok && extended && !second.ok && second.text.trim() !== '' && after.Dune?.due === '2026-04-12', tabletSafe: extra.length === 0, extra };
 }
 
 async function one(side, number) {

@@ -11,7 +11,7 @@ Two members is the size a crew starts with. It is also the size it goes back to.
 /nihalism:crew hire somebody for dates, the due date was a day early again
 ```
 
-The command first asks what went wrong and where: a commit, an issue, a run. Then one of three things happens.
+The command first looks for what went wrong and where: a commit, an issue, a run. Then one of three things happens.
 
 | What you can point at | What it does |
 | --- | --- |
@@ -41,7 +41,7 @@ This prints a time sheet and suggests who should stay. It needs Node.
 | checker | 5 | 2026-12-26 | 150k | 8k |
 | writer | 0 | never | 0k | 0k |
 
-*From a test with made-up records.*
+*From a test with made-up records. A member that is called back during the same job counts once.*
 
 The numbers come from the records Claude Code keeps on your computer for this folder. Nothing is sent anywhere. Three things to know before you trust them:
 

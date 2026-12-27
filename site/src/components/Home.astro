@@ -102,7 +102,7 @@ const files = PATTERNS.map((pattern, index) => {
 	<section class="sheet staff">
 		<div class="cell">
 			<h2>Permanent staff: two</h2>
-			<p class="note">They belong to your project and write down what it taught them. Nobody else is hired until something goes wrong twice.</p>
+			<p class="note">They belong to your project and write down what it taught them. A third is hired only for a problem that came back, or for work that neither can do.</p>
 		</div>
 		<div class="member">
 			<svg viewBox="-60 -62 120 124" aria-hidden="true" set:html={face(15)} />
@@ -114,9 +114,10 @@ const files = PATTERNS.map((pattern, index) => {
 		</div>
 		<dl class="figures remembered">
 			<div><dt>of 10 crews still knew in the next session what they had been told in passing</dt><dd>10</dd></div>
-			<div><dt>of 10 teams that plain Claude set up</dt><dd>1</dd></div>
+			<div><dt>of 10 teams set up by plain Claude</dt><dd>1</dd></div>
 			<div><dt>of 10 single sessions, for a fifth of the cost</dt><dd>0</dd></div>
 		</dl>
+		<p class="caveat">One small project, one model, and a test written together with the command. <a href={`${base}/proof/smaller-tests/`}>How it was tested</a></p>
 		<a class="more" href={`${base}/crew/your-first-crew/`}>Start a crew</a>
 	</section>
 
@@ -393,7 +394,7 @@ const files = PATTERNS.map((pattern, index) => {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 	}
-	.staff > :is(.cell, .figures, .more) {
+	.staff > :is(.cell, .figures, .caveat, .more) {
 		grid-column: 1 / -1;
 	}
 	.member {
@@ -448,6 +449,15 @@ const files = PATTERNS.map((pattern, index) => {
 		font-weight: 800;
 		font-stretch: 62%;
 		line-height: 0.95;
+	}
+
+	.caveat {
+		padding: 0.9rem 1.25rem;
+		border-top: var(--line);
+		color: var(--office-mute);
+	}
+	.caveat a {
+		color: var(--office-ink);
 	}
 
 	.more {

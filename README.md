@@ -57,21 +57,21 @@ Every one says when to use it, when to skip it, which steps to take, when to sto
 
 ## The crew
 
-`/nihalism:crew` gives a project a builder and a checker who keep notes. A small task starts nobody. A third member comes only when a problem returns after it was written down.
+`/nihalism:crew` gives a project a builder and a checker, a shared file for what everybody must know, and notes for each of them. A small task starts nobody. A third member comes only when a problem returns after it was written down, or when the work needs something neither can do.
 
 We told each side something in passing, then gave a new session a task that tempted it to forget:
 
-| 10 runs each | Still knew it | Median cost |
+| 10 runs each | Still acted on it | Median cost |
 |---|---|---|
 | The crew | **10** | $0.99 |
 | A team that plain Claude set up | 1 | $0.59 |
 | Plain Claude, no team | 0 | $0.19 |
 
-One small project, one model, and a test written together with the command. [How it was done](https://harshaannihal.github.io/nihalism/proof/smaller-tests/).
+The crew's cost includes setting it up once. It was the shared file that carried the fact, not the members' own notes, and nobody had asked the plain team to keep any. One small project, one model, and a test written together with the command. [How it was done](https://harshaannihal.github.io/nihalism/proof/smaller-tests/).
 
 ## Does it help?
 
-**Not measurably, if you count right answers.** In an exam of 80 unseen jobs on five of the patterns, Claude Sonnet 5.6 got 77 right without the plugin and 80 with version 1.1.0. A difference this small can be chance (p = 0.25), and a job cost 21% more. [The report](docs/exam-2026-12-26.md) has every failure and every correction, and [`nihalism-exam`](https://github.com/harshaanNihal/nihalism-exam) has the jobs.
+**Not measurably, if you count right answers.** In an exam of 80 unseen jobs on five of the patterns, Claude Sonnet 5.6 got 77 right without the plugin and 80 with version 1.1.0, after corrections to the checks (75 and 76 as first scored). A difference this small can be chance (p = 0.25), and a job cost 21% more. [The report](docs/exam-2026-12-26.md) has every failure and every correction, and [`nihalism-exam`](https://github.com/harshaanNihal/nihalism-exam) has the jobs.
 
 **So why use it?** For what a score doesn't show: a procedure that is the same every time, a stop rule, proof to look at, and a guide that tells you when you don't need any of it.
 
@@ -83,6 +83,6 @@ Only the description of `pick` is loaded in every session. There are no hooks, n
 
 ## Credits
 
-The set of fifteen comes from [15 AI Agent Patterns (And Which Ones You Actually Need)](https://www.youtube.com/watch?v=2JahoOOwHrQ) by ArjanCodes, and several of the patterns from Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). The idea of a team that lives in the repository comes from [Squad](https://github.com/github/squad) by Brady Gaster and contributors. The words, the drawings and the tests are our own, and this is not an official project of any of them.
+The set of fifteen comes from [15 AI Agent Patterns (And Which Ones You Actually Need)](https://www.youtube.com/watch?v=2JahoOOwHrQ) by ArjanCodes, and several of the patterns from Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). The idea of a team that lives in the repository comes from [Squad](https://github.com/github/squad) by Brady Gaster and contributors. The site's fonts, Archivo and Courier Prime, come with the [SIL Open Font License](site/src/fonts/OFL.txt). The words, the drawings and the tests are our own, and this is not an official project of any of them.
 
 The name is Nihal plus nihilism. [MIT license](LICENSE).

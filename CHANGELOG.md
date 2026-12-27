@@ -6,7 +6,7 @@ All notable changes to nihalism are in this file. The format follows [Keep a Cha
 
 ### Added
 
-- The crew, `/nihalism:crew`: a builder and a checker for one project, who keep notes between sessions. In a test they still used in the next session what they had been told in passing, in 10 of 10 runs. A team that plain Claude set up did so in 1 of 10.
+- The crew, `/nihalism:crew`: a builder and a checker for one project, with a shared file for what all of them must know. In a test, a fact mentioned in passing was still used in the next session in 10 of 10 runs. With a team that plain Claude set up it was 1 of 10.
 - A [documentation site](https://harshaannihal.github.io/nihalism/).
 - `tests/crew`, the tests behind that number.
 - This changelog, a contributing guide, a security policy and two issue forms.
