@@ -1,0 +1,130 @@
+/*
+ * Every colour, font, radius and space the site sets, then the same values handed to Starlight.
+ * The look is neutral ink on paper. light-dark() takes the light value first.
+ */
+:root {
+	color-scheme: dark;
+
+	/* Ink on paper, from the strongest ink to the faintest tint. */
+	--site-paper: light-dark(#fbfaf7, #171614);
+	--site-ink: light-dark(#171613, #f6f4ef);
+	--site-ink-1: light-dark(#232220, #e9e6df);
+	--site-ink-2: light-dark(#35332f, #c9c6bf);
+	--site-ink-3: light-dark(#57544e, #97948c);
+	--site-ink-4: light-dark(#85817a, #5f5d57);
+	--site-ink-5: light-dark(#cbc7be, #3a3935);
+	--site-ink-6: light-dark(#eeebe4, #232220);
+	--site-ink-7: light-dark(#f4f2ec, #1d1c1a);
+
+	/* Links, the current page and selections. */
+	--site-accent: light-dark(#171613, #a8a49b);
+	--site-accent-strong: light-dark(#171613, #f6f4ef);
+	--site-accent-soft: light-dark(#e7e3da, #2e2c28);
+
+	/* Caution and danger asides. Notes and tips stay grey. */
+	--site-caution: light-dark(#96701a, #c9a23f);
+	--site-caution-strong: light-dark(#564006, #f0dfae);
+	--site-caution-soft: light-dark(#f3ead3, #312810);
+	--site-danger: light-dark(#a4432f, #d0735e);
+	--site-danger-strong: light-dark(#6b2414, #f3cfc6);
+	--site-danger-soft: light-dark(#f5e2dd, #36201b);
+
+	--site-backdrop: light-dark(rgb(87 84 78 / 0.55), rgb(10 10 9 / 0.66));
+
+	--site-font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	--site-font-heading: var(--site-font-body);
+	--site-font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+	--site-radius: 0.25rem;
+
+	--site-content-width: 44rem;
+	--site-sidebar-width: 17.5rem;
+	--site-gap: 1rem;
+	--site-line-height: 1.7;
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+
+@media print {
+	:root,
+	:root[data-theme='dark'] {
+		color-scheme: light;
+	}
+}
+
+/* Starlight's variables. Its own values sit in a cascade layer, so these win in both themes. */
+:root,
+::backdrop {
+	--sl-color-black: var(--site-paper);
+	--sl-color-white: var(--site-ink);
+	--sl-color-gray-1: var(--site-ink-1);
+	--sl-color-gray-2: var(--site-ink-2);
+	--sl-color-gray-3: var(--site-ink-3);
+	--sl-color-gray-4: var(--site-ink-4);
+	--sl-color-gray-5: var(--site-ink-5);
+	--sl-color-gray-6: var(--site-ink-6);
+	--sl-color-gray-7: var(--site-ink-7);
+
+	--sl-color-accent: var(--site-accent);
+	--sl-color-accent-high: var(--site-accent-strong);
+	--sl-color-accent-low: var(--site-accent-soft);
+
+	--sl-color-bg-nav: var(--site-paper);
+	--sl-color-bg-sidebar: var(--site-paper);
+	--sl-color-bg-inline-code: var(--site-ink-6);
+	--sl-color-hairline-light: var(--site-ink-5);
+	--sl-color-hairline: var(--site-ink-5);
+	--sl-color-hairline-shade: var(--site-ink-5);
+	--sl-color-backdrop-overlay: var(--site-backdrop);
+
+	/* Starlight names aside colours by hue: blue is a note, purple a tip, orange caution, red danger. */
+	--sl-color-blue: var(--site-ink-4);
+	--sl-color-blue-high: var(--site-ink);
+	--sl-color-blue-low: var(--site-ink-6);
+	--sl-color-purple: var(--site-ink-4);
+	--sl-color-purple-high: var(--site-ink);
+	--sl-color-purple-low: var(--site-ink-6);
+	--sl-color-orange: var(--site-caution);
+	--sl-color-orange-high: var(--site-caution-strong);
+	--sl-color-orange-low: var(--site-caution-soft);
+	--sl-color-red: var(--site-danger);
+	--sl-color-red-high: var(--site-danger-strong);
+	--sl-color-red-low: var(--site-danger-soft);
+
+	--sl-font: var(--site-font-body);
+	--sl-font-mono: var(--site-font-code);
+
+	--sl-content-width: var(--site-content-width);
+	--sl-sidebar-width: var(--site-sidebar-width);
+	--sl-content-gap-y: var(--site-gap);
+	--sl-line-height: var(--site-line-height);
+
+	/* Code blocks. */
+	--ec-brdRad: var(--site-radius);
+}
+
+/* Starlight has no variable for these. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.site-title {
+	font-family: var(--site-font-heading);
+}
+
+.sidebar-content a,
+starlight-toc a,
+.pagination-links a,
+.starlight-aside,
+site-search button[data-open-modal],
+site-search dialog {
+	border-radius: var(--site-radius);
+}
+
+#starlight__search {
+	--sl-search-corners: var(--site-radius);
+}

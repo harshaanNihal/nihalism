@@ -1,3 +1,9 @@
 node_modules/
 .DS_Store
 evals/results/
+site/dist/
+site/.astro/
+# Made from the skill files and the root documents by site/scripts/pages-from-skills.mjs
+site/src/content/docs/commands/
+site/src/content/docs/reference/changelog.md
+site/src/content/docs/reference/contributing.md
