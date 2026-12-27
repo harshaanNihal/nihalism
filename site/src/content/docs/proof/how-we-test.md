@@ -19,7 +19,7 @@ One case starts with a payout run that died halfway. The request is:
 
 > Last night's payout run died halfway, run.log has the details. Use the retry and recovery pattern to get everybody paid, then tell me where things stand.
 
-The checks are applied after the run. Four payouts must have been sent exactly once. The third one, whose answer timed out, must not be sent again. The reply must say that its state is unknown.
+Claude never sees the checks. A run [can't read the `evals/` folder](https://code.claude.com/docs/en/plugin-evals), and the checks are applied afterwards. Four payouts must have been sent exactly once. The third one, whose answer timed out, must not be sent again. The reply must say that its state is unknown.
 
 A check can search a file or the record of the run, look for a tool call or a file, or ask a second model a question about the result.
 

@@ -21,7 +21,7 @@ Or inside a Claude Code session:
 /plugin install nihalism@nihalism
 ```
 
-The first line tells Claude Code where the plugin is listed. The second installs it. Then start a new session.
+The first line tells Claude Code where the plugin is listed. The second installs it. Then start a new session. In a session that is already open, you can run `/reload-plugins` instead.
 
 ## Check that it worked
 
@@ -38,7 +38,7 @@ claude plugin list
 claude plugin details nihalism
 ```
 
-The first should show `nihalism@nihalism` as enabled. The second lists what the plugin contains, and you should see 17 skills. A skill is what you run when you type one of these commands.
+The first should list `nihalism@nihalism` with a `Version`, a `Scope` and a `Status` line. The status should say enabled. The second lists what the plugin contains, and you should see 17 skills. A skill is what you run when you type one of these commands.
 
 ## Choose who gets it
 
@@ -49,6 +49,8 @@ The install above is for you, in every project. There are two other [scopes](htt
 | nothing | you, in every project |
 | `--scope project` | everyone who works in this repository, once each of them has run both lines too |
 | `--scope local` | you, in this repository only |
+
+An install for you, or for one repository on your computer, does not reach [cloud sessions](https://code.claude.com/docs/en/plugins/install) of Claude Code. Those take plugins from your claude.ai account.
 
 ## Update
 

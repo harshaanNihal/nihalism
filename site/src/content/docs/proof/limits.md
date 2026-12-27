@@ -12,7 +12,7 @@ In the [exam](/nihalism/proof/exam/), the plugin showed no measurable gain in ri
 - **Enforce anything.** A command is text that Claude reads. The plugin has no hooks. A step, a stop rule or a proof can be skipped.
 - **Make sure it is read.** On Claude Opus 5.6, in 4 of 32 `guardrails` runs, Claude never opened the file, although the request named the pattern.
 - **Lock the checker.** A member with memory has the right to write files. Its instructions say not to fix what it checks, which is a rule and not a lock.
-- **Give an independent opinion.** Agents running the same model share blind spots. Two of them agreeing is not evidence.
+- **Give an independent opinion.** Two agents agreeing is not evidence, because they share the same blind spots.
 - **Remember what was not written.** A crew member keeps notes and reads `CREW.md`. The rest of its run is gone the next time.
 
 ## What has not been tested
