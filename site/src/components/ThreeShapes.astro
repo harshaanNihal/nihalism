@@ -1,0 +1,104 @@
+---
+// The three patterns that start several agents, side by side.
+const WIDE = 216;
+type Box = { x: number; y: number; w: number; text: string[]; agent?: boolean };
+
+const box = (x: number, y: number, w: number, text: string, agent = false): Box => ({ x, y, w, text: text.split('|'), agent });
+const HIGH = 40;
+const under = (from: Box, to: Box) => `M${from.x + from.w / 2} ${from.y + HIGH}V${(from.y + HIGH + to.y) / 2}H${to.x + to.w / 2}V${to.y - 6}`;
+const whole = (y: number, text: string) => box(8, y, WIDE - 16, text);
+const three = (y: number, texts: string[]) => texts.map((text, index) => box(8 + index * 69, y, 62, text, true));
+const two = (y: number, texts: string[]) => texts.map((text, index) => box(8 + index * 103.5, y, 96.5, text, true));
+
+const shapes = [
+	{ name: 'parallelization', top: [whole(4, 'your session splits the work')], agents: three(78, ['part 1', 'part 2', 'part 3']), bottom: [whole(152, 'checks every finding'), whole(218, 'report')] },
+	{ name: 'orchestrator-workers', top: [whole(4, 'your session looks first,|then splits')], agents: two(78, ['worker 1', 'worker 2']), bottom: [whole(152, 'joins the parts and|runs the whole check'), whole(218, 'report, or one more round')] },
+	{ name: 'best-of-n', top: [whole(4, 'your session sets|the judging rule')], agents: three(78, ['whole job,|angle 1', 'whole job,|angle 2', 'whole job,|angle 3']), bottom: [whole(152, 'same tests on all,|then a ranking'), whole(218, 'the winner')] },
+];
+---
+
+<div class="shapes not-content">
+	{
+		shapes.map(({ name, top, agents, bottom }) => (
+			<figure>
+				<figcaption>{name}</figcaption>
+				<svg viewBox={`0 0 ${WIDE} 264`} role="img" aria-label={`${name}: ${[...top, ...agents, ...bottom].map(({ text }) => text.join(' ')).join('; ')}`}>
+					{[...agents.map((agent) => under(top[0], agent)), ...agents.map((agent) => under(agent, bottom[0])), under(bottom[0], bottom[1])].map((d) => (
+						<path class="line" d={d} />
+					))}
+					{[...agents, ...bottom].map(({ x, y, w }) => <path class="tip" d={`M${x + w / 2 - 5} ${y - 8}h10l-5 7Z`} />)}
+					{[...top, ...agents, ...bottom].map(({ x, y, w, text, agent }) => (
+						<g class={agent ? 'agent' : ''}>
+							<rect x={x} y={y} width={w} height={HIGH} />
+							{text.map((line, index) => (
+								<text x={x + w / 2} y={y + HIGH / 2 + 4 + (index - (text.length - 1) / 2) * 14}>{line}</text>
+							))}
+						</g>
+					))}
+				</svg>
+			</figure>
+		))
+	}
+</div>
+
+<style>
+	.shapes {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		margin-block: 1.75rem;
+		border: 2px solid var(--office-ink);
+	}
+	figure {
+		margin: 0;
+		padding: 0.9rem 0.6rem;
+	}
+	figure + figure {
+		border-inline-start: 1px solid var(--office-rule);
+	}
+	figcaption {
+		margin: 0 0.25rem 0.8rem;
+		font-size: 1.25rem;
+		font-weight: 800;
+		font-stretch: 70%;
+		line-height: 1;
+	}
+	svg {
+		display: block;
+		width: 100%;
+		max-width: 19rem;
+	}
+	rect {
+		fill: var(--office-form);
+		stroke: var(--office-ink);
+		stroke-width: 1.5;
+	}
+	.agent rect {
+		fill: var(--office-shade);
+	}
+	text {
+		font-size: 12px;
+		font-weight: 600;
+		text-anchor: middle;
+		fill: var(--office-ink);
+	}
+	.agent text {
+		font-stretch: 80%;
+	}
+	.line {
+		fill: none;
+		stroke: var(--office-ink);
+		stroke-width: 1.5;
+	}
+	.tip {
+		fill: var(--office-ink);
+	}
+	@media (max-width: 40rem) {
+		.shapes {
+			grid-template-columns: 1fr;
+		}
+		figure + figure {
+			border-inline-start: 0;
+			border-top: 1px solid var(--office-rule);
+		}
+	}
+</style>

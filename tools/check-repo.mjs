@@ -1,17 +1,20 @@
-// Fails when a fact this set depends on stops being true: the manifests, the sixteen skills and
-// their shape, the guide's table, and the links between them.
+// Fails when a fact this set depends on stops being true: the manifests, the guide, the crew, the
+// fifteen patterns and their shape, the guide's table, and the links between them.
 // Usage: node tools/check-repo.mjs [repo-root]. Prints one problem per line, exits 1 if there is any.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const root = process.argv[2] ?? '.';
 const GUIDE = 'pick';
+const CREW = 'crew';
 const PATTERNS = [
   'prompt-chaining', 'routing', 'parallelization', 'tool-use', 'react-loop',
   'plan-and-execute', 'orchestrator-workers', 'handoff', 'evaluator-optimizer', 'best-of-n',
   'rag', 'memory', 'guardrails', 'human-in-the-loop', 'retry-and-recovery',
 ];
 const KEYS = ['name', 'description', 'argument-hint', 'disable-model-invocation'];
+// The crew is a way of working and not a pattern: it has its own parts, and the guide doesn't list it.
+const CREW_PARTS = ['## Start', '## A task', '## Hire', '## Review', '**Stop rule:**', '**Proof:**', '`references/members.md`'];
 const PARTS = ['**Use it when**', '**Skip it when**', '## Run it', '**Stop rule:**', '**Proof:**', '`references/your-app.md`'];
 const MAX_WORDS = 400;
 
@@ -51,12 +54,12 @@ else {
   if (entry.version) bad('marketplace.json: the version belongs in plugin.json only');
 }
 
-const expected = [GUIDE, ...PATTERNS].sort();
+const expected = [GUIDE, CREW, ...PATTERNS].sort();
 const found = existsSync(at('skills'))
   ? readdirSync(at('skills'), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort()
   : [];
 for (const name of expected) if (!found.includes(name)) bad(`skills/${name}: missing`);
-for (const name of found) if (!expected.includes(name)) bad(`skills/${name}: not one of the sixteen`);
+for (const name of found) if (!expected.includes(name)) bad(`skills/${name}: not the guide, the crew or one of the fifteen patterns`);
 
 for (const name of found) {
   const file = `skills/${name}/SKILL.md`;
@@ -73,21 +76,21 @@ for (const name of found) {
   if (name === GUIDE && typedOnly) bad(`${file}: the guide must be open to the model`);
   if (name !== GUIDE && !typedOnly) bad(`${file}: needs "disable-model-invocation: true"`);
 
-  for (const [, target] of source.matchAll(/`(references\/[\w./-]+)`/g)) {
+  for (const [, target] of source.matchAll(/(?:`|\$\{CLAUDE_SKILL_DIR\}\/)((?:references|scripts)\/[\w./-]+)/g)) {
     if (!existsSync(at(dirname(file), target))) bad(`${file}: points at ${target}, which does not exist`);
   }
 
   if (name === GUIDE) continue;
   const body = source.slice(source.indexOf('\n---\n') + 5);
-  for (const part of PARTS) if (!body.includes(part)) bad(`${file}: has no "${part}"`);
+  for (const part of name === CREW ? CREW_PARTS : PARTS) if (!body.includes(part)) bad(`${file}: has no "${part}"`);
   const stop = body.match(/\*\*Stop rule:\*\*(.*)/)?.[1] ?? '';
   if (!/\d/.test(stop)) bad(`${file}: the stop rule has no number`);
   if (words(body) > MAX_WORDS) bad(`${file}: ${words(body)} words, the ceiling is ${MAX_WORDS}`);
   // The guide opens these as plain files, where nothing is filled in.
-  if (/\$ARGUMENTS|\$\{CLAUDE_|\$\d/.test(body)) bad(`${file}: uses a placeholder, which stays empty when the guide reads the file`);
+  if (name !== CREW && /\$ARGUMENTS|\$\{CLAUDE_|\$\d/.test(body)) bad(`${file}: uses a placeholder, which stays empty when the guide reads the file`);
 }
 
-// The guide, the source list and the README each name all fifteen, and nothing else.
+// The guide, the source list and the README each name all fifteen, and nothing that doesn't exist.
 const tables = {
   [`skills/${GUIDE}/SKILL.md`]: /\| `([\w-]+)` \|$/gm,
   [`skills/${GUIDE}/references/video.md`]: /`([\w-]+)` \|$/gm,

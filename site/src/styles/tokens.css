@@ -1,0 +1,112 @@
+/*
+ * Staff office: every colour, font and space the site sets, then the same values handed to Starlight.
+ * light-dark() takes the light value first. The names are the things in the office.
+ */
+@font-face {
+	font-family: 'Archivo';
+	font-style: normal;
+	font-weight: 400 800;
+	font-stretch: 62% 125%;
+	font-display: swap;
+	src: url(../fonts/archivo.woff2) format('woff2');
+}
+@font-face {
+	font-family: 'Courier Prime';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url(../fonts/courier-prime-400.woff2) format('woff2');
+}
+@font-face {
+	font-family: 'Courier Prime';
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url(../fonts/courier-prime-700.woff2) format('woff2');
+}
+
+:root {
+	color-scheme: dark;
+
+	--office-desk: light-dark(#c9d6c8, #14201b); /* behind the paper */
+	--office-form: light-dark(#eaf1e6, #1d2c25); /* the paper */
+	--office-shade: light-dark(#dbe6d8, #26382f); /* a filled-in cell */
+	--office-rule: light-dark(#8fa893, #4a6355); /* thin printed lines */
+	--office-ink: light-dark(#1c2b24, #dcebdf);
+	--office-mute: light-dark(#43564b, #a6bcac); /* the small print */
+	--office-typed: light-dark(#1d2a5b, #b9c8ff); /* what somebody typed in */
+	--office-stamp: light-dark(#ab2219, #ff8a77);
+
+	--office-font: 'Archivo', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+	--office-typewriter: 'Courier Prime', 'Courier New', Courier, monospace;
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+
+@media print {
+	:root,
+	:root[data-theme='dark'] {
+		color-scheme: light;
+	}
+}
+
+/* Starlight's variables. Its own values sit in a cascade layer, so these win in both themes. */
+:root,
+::backdrop {
+	--sl-color-black: var(--office-form);
+	--sl-color-white: var(--office-ink);
+	--sl-color-gray-1: var(--office-ink);
+	--sl-color-gray-2: var(--office-ink);
+	--sl-color-gray-3: var(--office-mute);
+	--sl-color-gray-4: var(--office-mute);
+	--sl-color-gray-5: var(--office-rule);
+	--sl-color-gray-6: var(--office-shade);
+	--sl-color-gray-7: var(--office-shade);
+
+	--sl-color-accent: var(--office-typed);
+	--sl-color-accent-high: var(--office-typed);
+	--sl-color-accent-low: var(--office-form);
+
+	--sl-color-bg-nav: var(--office-form);
+	--sl-color-bg-sidebar: var(--office-desk);
+	--sl-color-bg-inline-code: var(--office-shade);
+	--sl-color-hairline-light: var(--office-rule);
+	--sl-color-hairline: var(--office-rule);
+	--sl-color-hairline-shade: var(--office-ink);
+	--sl-color-backdrop-overlay: light-dark(rgb(28 43 36 / 0.5), rgb(8 13 11 / 0.7));
+
+	/* Starlight names aside colours by hue: blue is a note, purple a tip, orange caution, red danger. */
+	--sl-color-blue: var(--office-typed);
+	--sl-color-blue-high: var(--office-typed);
+	--sl-color-blue-low: var(--office-shade);
+	--sl-color-purple: var(--office-typed);
+	--sl-color-purple-high: var(--office-typed);
+	--sl-color-purple-low: var(--office-shade);
+	--sl-color-orange: var(--office-stamp);
+	--sl-color-orange-high: var(--office-stamp);
+	--sl-color-orange-low: var(--office-form);
+	--sl-color-red: var(--office-stamp);
+	--sl-color-red-high: var(--office-stamp);
+	--sl-color-red-low: var(--office-form);
+
+	--sl-shadow-sm: none;
+	--sl-shadow-md: none;
+	--sl-shadow-lg: none;
+
+	--sl-font: var(--office-font);
+	--sl-font-mono: var(--office-typewriter);
+	--sl-text-body: 1.0625rem;
+	--sl-text-code: 1rem;
+	--sl-text-h2: 2.125rem;
+	--sl-text-h3: 1.5rem;
+	--sl-line-height: 1.6;
+	--sl-line-height-headings: 1;
+
+	--sl-content-width: 45rem;
+	--sl-sidebar-width: 17.5rem;
+	--sl-nav-pad-y: 0rem;
+	--sl-nav-pad-x: 1.25rem;
+	--sl-content-pad-x: 1.25rem;
+}

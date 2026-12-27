@@ -1,0 +1,156 @@
+---
+// A way through some steps, as a routing slip: straight down is the normal way, to the right are the exits.
+// `on` is the reason to go on, `enter` is another way in, and an exit is [reason, what happens].
+interface Props {
+	steps: { step: string; exits?: [string, string][]; on?: string; enter?: string }[];
+}
+const { steps } = Astro.props;
+---
+
+<ol class="route not-content">
+	{
+		steps.map(({ step, exits = [], on, enter }) => (
+			<li>
+				<div class="row">
+					<span class="step">{step}</span>
+					{enter && <span class="enter">{enter}</span>}
+					{exits.length > 0 && (
+						<ul>
+							{exits.map(([when, then]) => (
+								<li>
+									<span class="when">{when}</span>
+									<span class="exit">{then}</span>
+								</li>
+							))}
+						</ul>
+					)}
+				</div>
+				{on && <span class="when on">{on}</span>}
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	ol,
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.route {
+		margin-block: 1.75rem;
+		border: 2px solid var(--office-ink);
+		padding: 1.25rem;
+		font-size: 0.9375rem;
+		line-height: 1.35;
+	}
+	.route > li + li {
+		position: relative;
+		padding-top: 2rem;
+	}
+	/* The arrow from the step above. */
+	.route > li + li::before,
+	.route > li + li::after {
+		content: '';
+		position: absolute;
+		left: 1.5rem;
+	}
+	.route > li + li::before {
+		top: 0;
+		height: 2rem;
+		border-left: 2px solid var(--office-ink);
+	}
+	.route > li + li::after {
+		top: calc(2rem - 7px);
+		margin-left: -4px;
+		border: 5px solid transparent;
+		border-top: 7px solid var(--office-ink);
+		border-bottom: 0;
+	}
+	.row {
+		display: grid;
+		grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+		align-items: center;
+	}
+	.step {
+		align-self: stretch;
+		display: flex;
+		align-items: center;
+		padding: 0.6rem 0.8rem;
+		border: 2px solid var(--office-ink);
+		background: var(--office-shade);
+		font-weight: 600;
+		overflow-wrap: anywhere;
+	}
+	.exit {
+		padding: 0.45rem 0.7rem;
+		border: 1px solid var(--office-ink);
+	}
+	ul {
+		display: grid;
+		gap: 0.6rem;
+	}
+	ul li {
+		display: grid;
+		grid-template-columns: minmax(5rem, 1fr) minmax(0, 13rem);
+		align-items: center;
+	}
+	.when,
+	.enter {
+		font-family: var(--office-typewriter);
+		color: var(--office-typed);
+	}
+	/* The line to an exit carries its reason. */
+	ul .when {
+		position: relative;
+		padding: 0 0.9rem 0.3rem 0.6rem;
+		border-bottom: 2px solid var(--office-ink);
+		transform: translateY(-50%);
+		margin-top: 0.3rem;
+	}
+	ul .when::after {
+		content: '';
+		position: absolute;
+		right: 0;
+		bottom: -6px;
+		border: 5px solid transparent;
+		border-left: 7px solid var(--office-ink);
+		border-right: 0;
+	}
+	.enter {
+		padding-left: 0.9rem;
+	}
+	.on {
+		position: absolute;
+		margin: 0.3rem 0 0 2.25rem;
+	}
+	.route > li {
+		position: relative;
+	}
+	@media (max-width: 40rem) {
+		.row {
+			grid-template-columns: 1fr;
+		}
+		.enter {
+			padding: 0.4rem 0 0 0.8rem;
+		}
+		ul {
+			margin: 0.75rem 0 0 1.5rem;
+			border-left: 2px solid var(--office-ink);
+		}
+		ul li {
+			grid-template-columns: 1fr;
+			padding-left: 0.8rem;
+		}
+		ul .when {
+			border: 0;
+			padding: 0 0 0.2rem;
+			transform: none;
+			margin: 0;
+		}
+		ul .when::after {
+			display: none;
+		}
+	}
+</style>

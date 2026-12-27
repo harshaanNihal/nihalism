@@ -1,0 +1,104 @@
+---
+// The head of a page, filled in like a form. A command's page also carries its photo.
+import { face } from '../office/face.mjs';
+import { PATTERNS } from '../office/patterns.mjs';
+
+const { entry, id, sidebar } = Astro.locals.starlightRoute;
+const { title, description } = entry.data;
+const home = id === '' || id === 'index';
+
+const holds = (item) => (item.type === 'link' ? item.isCurrent : item.entries.some(holds));
+const section = sidebar.find(holds)?.label;
+
+const command = id.match(/^commands\/([\w-]+)$/)?.[1];
+const pattern = PATTERNS.findIndex(({ name }) => name === command);
+// The guide sits at the desk; the crew are the two who stay.
+const photos = pattern >= 0 ? [pattern] : ({ pick: [21], crew: [15, 17] }[command] ?? []);
+const purpose = pattern >= 0 ? `${PATTERNS[pattern].symptom}.` : description;
+---
+
+{
+	!home && (
+		<div class:list={['form-head', { 'with-photo': photos.length }]}>
+			{photos.length > 0 && (
+				<div class="photos" aria-hidden="true">
+					{photos.map((number) => <svg viewBox="-60 -62 120 124" set:html={face(number)} />)}
+				</div>
+			)}
+			<div class="words">
+				{section && <p class="section">{section}</p>}
+				<h1 id="_top">{title}</h1>
+				{purpose && (
+					<p class="purpose">
+						<span data-pagefind-ignore>{pattern >= 0 ? 'Reason for the request' : 'Purpose of this page'}</span>
+						{purpose}
+					</p>
+				)}
+			</div>
+		</div>
+	)
+}
+
+<style>
+	.form-head {
+		display: grid;
+		gap: 1.5rem;
+		align-items: end;
+	}
+	.with-photo {
+		grid-template-columns: auto 1fr;
+	}
+	.photos {
+		display: flex;
+		align-self: stretch;
+		gap: 0.5rem;
+	}
+	.photos svg {
+		width: 8.5rem;
+		height: 9.5rem;
+		padding-top: 0.75rem;
+		border: 1px solid var(--office-ink);
+		background: var(--office-desk);
+		color: var(--office-ink);
+	}
+	p {
+		margin: 0;
+	}
+	.section,
+	.purpose span {
+		font-size: 0.8125rem;
+		font-weight: 600;
+		line-height: 1.4;
+		color: var(--office-mute);
+	}
+	h1 {
+		margin: 0.35rem 0 1rem;
+		font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4rem);
+		font-weight: 800;
+		font-stretch: 62%;
+		line-height: 0.92;
+		letter-spacing: -0.01em;
+		color: var(--office-ink);
+		overflow-wrap: anywhere;
+		text-wrap: balance;
+	}
+	.purpose {
+		font-family: var(--office-typewriter);
+		font-size: 1.125rem;
+		line-height: 1.4;
+		color: var(--office-typed);
+	}
+	.purpose span {
+		display: block;
+		font-family: var(--office-font);
+	}
+	@media (max-width: 36rem) {
+		.with-photo {
+			grid-template-columns: 1fr;
+		}
+		.photos svg {
+			width: 6.5rem;
+			height: 7.25rem;
+		}
+	}
+</style>
