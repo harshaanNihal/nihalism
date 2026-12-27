@@ -1,7 +1,9 @@
-<a href="https://harshaannihal.github.io/nihalism/"><picture>
+<a href="https://harshaannihal.github.io/nihalism/">
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-night.png">
   <img src="docs/images/banner-day.png" alt="nihalism for Claude Code. Fifteen applied. None were needed. Fifteen drawn passport photos with a red stamp: Not needed.">
-</picture></a>
+</picture>
+</a>
 
 # nihalism
 
