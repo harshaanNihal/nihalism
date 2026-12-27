@@ -1,6 +1,7 @@
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import { existsSync } from 'node:fs';
+import { DAY, NIGHT } from './src/office/code-theme.mjs';
 
 const REPO = 'https://github.com/harshaanNihal/nihalism';
 
@@ -25,7 +26,20 @@ export default defineConfig({
       social: [{ icon: 'github', label: 'GitHub', href: REPO }],
       // Starlight adds the page's path inside site/ to this.
       editLink: { baseUrl: `${REPO}/edit/main/site/` },
-      customCss: ['./src/styles/tokens.css'],
+      customCss: ['./src/styles/tokens.css', './src/styles/office.css'],
+      components: { Header: './src/components/Header.astro', PageTitle: './src/components/PageTitle.astro' },
+      expressiveCode: {
+        themes: [NIGHT, DAY],
+        defaultProps: { frame: 'none', wrap: true },
+        styleOverrides: {
+          borderRadius: '0',
+          borderColor: 'var(--office-rule)',
+          codeFontFamily: 'var(--office-typewriter)',
+          codeFontSize: '1rem',
+          codeLineHeight: '1.5',
+          frames: { shadowColor: 'transparent' },
+        },
+      },
       sidebar: [
         { label: 'Get started', items: ['start/install', 'start/first-five-minutes', 'start/do-i-need-a-pattern'] },
         {

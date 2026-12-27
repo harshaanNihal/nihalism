@@ -1,0 +1,166 @@
+/* The parts of Starlight's pages that a variable can't reach. */
+body {
+	font-weight: 450;
+}
+
+:focus-visible {
+	outline: 3px solid var(--office-stamp);
+	outline-offset: 2px;
+}
+
+::selection {
+	background: var(--office-typed);
+	color: var(--office-form);
+}
+
+.sl-markdown-content :is(h2, h3, h4):not(.not-content *) {
+	font-weight: 800;
+	font-stretch: 70%;
+	letter-spacing: -0.005em;
+}
+.sl-heading-wrapper.level-h2 {
+	border-top: 2px solid var(--office-ink);
+	padding-top: 1rem;
+	margin-top: 3rem !important;
+}
+.sl-heading-wrapper.level-h3 {
+	margin-top: 2rem !important;
+}
+
+.sl-markdown-content a:not(.not-content *) {
+	color: var(--office-typed);
+	text-underline-offset: 0.18em;
+	text-decoration-thickness: 1px;
+}
+.sl-markdown-content a:not(.not-content *):hover {
+	text-decoration-thickness: 3px;
+	color: var(--office-typed);
+}
+
+.sl-markdown-content :not(pre) > code:not(.not-content *) {
+	padding: 0.05em 0.3em;
+	font-size: 0.97em;
+	color: var(--office-typed);
+	border-radius: 0;
+}
+
+/* Tables are ruled like the forms. */
+.sl-markdown-content table:not(.not-content *) {
+	width: fit-content;
+	max-width: 100%;
+	border-collapse: collapse;
+	border: 1px solid var(--office-ink);
+	font-size: 1rem;
+	line-height: 1.45;
+}
+.sl-markdown-content :is(th, td):not(.not-content *) {
+	border: 1px solid var(--office-rule);
+	padding: 0.6rem 0.9rem !important;
+	vertical-align: top;
+}
+.sl-markdown-content th:not(.not-content *) {
+	font-size: 0.8125rem;
+	font-weight: 600;
+	color: var(--office-mute);
+	background: var(--office-shade);
+}
+
+.starlight-aside {
+	border: 1px solid currentColor;
+	border-inline-start-width: 6px;
+	border-radius: 0;
+	padding: 1rem 1.25rem;
+}
+.starlight-aside__content {
+	color: var(--office-ink);
+}
+
+/* The index on the left. */
+.sidebar-content a,
+.sidebar-content summary {
+	border-radius: 0;
+}
+.sidebar-content .group-label {
+	font-weight: 800;
+	font-stretch: 78%;
+	font-size: 1.0625rem;
+	line-height: 1.2;
+}
+.sidebar-content a {
+	font-size: 0.9375rem;
+	font-weight: 500;
+}
+.sidebar-content a:hover {
+	background: var(--office-form);
+}
+.sidebar-content [aria-current='page'],
+.sidebar-content [aria-current='page']:hover {
+	background: var(--office-ink);
+	color: var(--office-form);
+}
+.sidebar-content ul ul li {
+	border-color: var(--office-rule);
+}
+
+.pagination-links a {
+	border: 2px solid var(--office-ink);
+	border-radius: 0;
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+.pagination-links .link-title {
+	font-weight: 800;
+	font-stretch: 70%;
+	font-size: 1.5rem;
+}
+.pagination-links a:hover,
+.pagination-links a:hover .link-title {
+	background: var(--office-ink);
+	color: var(--office-form);
+}
+
+site-search dialog,
+#starlight__search {
+	border-radius: 0;
+	--sl-search-corners: 0;
+}
+site-search dialog {
+	border: 2px solid var(--office-ink) !important;
+	background: var(--office-form) !important;
+}
+
+/* The mobile menu button is part of the bar, not a floating disc. */
+.sl-menu-button {
+	border-radius: 0 !important;
+	background: var(--office-ink) !important;
+	color: var(--office-form) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.pagination-links a,
+	.sidebar-content a {
+		transition: background-color 0.12s, color 0.12s;
+	}
+}
+
+/* The front page lays its sheets on the desk, wider than the text of a page. */
+:root:not([data-has-sidebar]) {
+	--sl-content-width: 77.5rem;
+	--sl-color-black: var(--office-desk);
+}
+:root:not([data-has-sidebar]) .content-panel:first-child:not(:has(h1)) {
+	display: none;
+}
+:root:not([data-has-sidebar]) .content-panel {
+	border-top: 0;
+}
+:root:not([data-has-sidebar]) .sl-container {
+	margin-inline: auto;
+}
+
+/* The page's own index on a phone. */
+mobile-starlight-toc .toggle {
+	border-radius: 0 !important;
+	border-color: var(--office-ink) !important;
+	background: none !important;
+}

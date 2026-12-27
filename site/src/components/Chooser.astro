@@ -1,0 +1,84 @@
+---
+// "Which pattern do I need?" The questions are the guide's own, in its order. Without JavaScript, the page around it says the same in words.
+import { PATTERNS } from '../office/patterns.mjs';
+import './chooser.css';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<form-of-request class="chooser" data-patterns={JSON.stringify(PATTERNS)} data-base={base}>
+	<noscript><p>The form needs JavaScript. <a href={`${base}/start/do-i-need-a-pattern/`}>The same questions in words</a>.</p></noscript>
+</form-of-request>
+
+<script>
+	type Answer = { title: string; text: string; command?: string; none?: boolean };
+	type Question = { ask: string; yes: number | Answer; no: number | Answer };
+
+	const none = (title: string, text: string): Answer => ({ title, text, none: true });
+	const QUESTIONS: Question[] = [
+		{ ask: 'Can you say what done looks like?', yes: 1, no: none('Settle that first.', 'No pattern repairs a task without a finish line.') },
+		{ ask: 'Are the steps known, with no judgement in them?', yes: none('None. Write plain code.', "It doesn't need a model at all."), no: 2 },
+		{
+			ask: 'Have you seen one agent with tools and a test get it wrong, or is it certain to?',
+			yes: 3,
+			no: none('None.', 'One agent, a few tools, and a test that says when it is done. Come back when it fails.'),
+		},
+	];
+
+	class FormOfRequest extends HTMLElement {
+		connectedCallback() {
+			this.setAttribute('role', 'group');
+			this.setAttribute('aria-label', 'Which pattern do I need?');
+			this.show(0, false);
+		}
+
+		add<Tag extends keyof HTMLElementTagNameMap>(tag: Tag, name: string, text = '', into: HTMLElement = this) {
+			const element = document.createElement(tag);
+			if (name) element.className = name;
+			element.textContent = text;
+			into.append(element);
+			return element;
+		}
+
+		button(name: string, text: string, next: number | Answer, into: HTMLElement = this) {
+			const button = this.add('button', name, text, into);
+			button.type = 'button';
+			button.addEventListener('click', () => this.show(next));
+			return button;
+		}
+
+		show(step: number | Answer, move = true) {
+			const patterns: { name: string; symptom: string }[] = JSON.parse(this.dataset.patterns!);
+			this.replaceChildren();
+			let heading: HTMLElement;
+			if (typeof step === 'number') {
+				this.add('p', 'chooser-step', `Question ${step + 1}`);
+				const question = QUESTIONS[step];
+				heading = this.add('p', 'chooser-ask', question?.ask ?? 'What went wrong?');
+				if (question) {
+					const row = this.add('div', 'chooser-row');
+					this.button('chooser-box', 'Yes', question.yes, row);
+					this.button('chooser-box', 'No', question.no, row);
+				} else {
+					const list = this.add('ul', 'chooser-list');
+					for (const { name, symptom } of patterns) {
+						this.button('', symptom, { title: name, text: `${symptom}.`, command: name }, this.add('li', '', '', list));
+					}
+				}
+			} else {
+				this.add('p', 'chooser-step', 'Decision');
+				heading = this.add('p', step.none ? 'chooser-ask chooser-none' : 'chooser-ask', step.title);
+				this.add('p', 'chooser-text', step.text);
+				if (step.command) {
+					const line = this.add('p', 'chooser-text');
+					this.add('code', '', `/nihalism:${step.command}`, line);
+					line.append(' ');
+					this.add('a', '', 'What it does', line).href = `${this.dataset.base}/commands/${step.command}/`;
+				}
+				this.button('chooser-again', 'Fill in another one', 0);
+			}
+			heading.tabIndex = -1;
+			if (move) heading.focus({ preventScroll: true });
+		}
+	}
+	customElements.define('form-of-request', FormOfRequest);
+</script>

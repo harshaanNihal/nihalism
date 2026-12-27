@@ -1,0 +1,146 @@
+---
+// Who hands what to whom, and who reads and writes which file. Your session sits in the middle: the two never talk directly.
+import { face } from '../office/face.mjs';
+---
+
+<figure class="desks not-content">
+	<div class="desk builder">
+		<svg viewBox="-60 -62 120 124" aria-hidden="true" set:html={face(15)} />
+		<b>builder</b>
+		<span class="file">keeps its own notes in<br /><code>.claude/agent-memory/builder/</code></span>
+	</div>
+	<ul class="talk">
+		<li class="to-left">your request, word for word</li>
+		<li class="to-right">what changed</li>
+		<li class="to-left">the faults, at most twice</li>
+	</ul>
+	<div class="desk session">
+		<b>your session</b>
+		<span class="file">does small tasks itself and starts nobody</span>
+	</div>
+	<ul class="talk">
+		<li class="to-right">your request and the changed files</li>
+		<li class="to-left">the faults it found</li>
+	</ul>
+	<div class="desk checker">
+		<svg viewBox="-60 -62 120 124" aria-hidden="true" set:html={face(17)} />
+		<b>checker</b>
+		<span class="file">keeps its own notes in<br /><code>.claude/agent-memory/checker/</code></span>
+	</div>
+	<div class="shared"><b>CREW.md</b> <span>All three read it first. Your session writes in it.</span></div>
+</figure>
+
+<style>
+	.desks {
+		display: grid;
+		grid-template-columns: minmax(0, 10fr) minmax(0, 8fr) minmax(0, 7fr) minmax(0, 8fr) minmax(0, 10fr);
+		margin: 1.75rem 0;
+		border: 2px solid var(--office-ink);
+		font-size: 0.875rem;
+		line-height: 1.35;
+	}
+	.desk {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		padding: 0.9rem;
+		background: var(--office-shade);
+	}
+	.session {
+		justify-content: center;
+	}
+	.desk svg {
+		width: 5.5rem;
+		height: 6rem;
+		padding-top: 0.4rem;
+		border: 1px solid var(--office-ink);
+		background: var(--office-desk);
+		color: var(--office-ink);
+	}
+	b {
+		font-size: 1.375rem;
+		font-weight: 800;
+		font-stretch: 70%;
+		line-height: 1;
+	}
+	code {
+		font-family: var(--office-typewriter);
+		color: var(--office-typed);
+		overflow-wrap: anywhere;
+	}
+	.talk {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 1.1rem;
+		margin: 0;
+		padding: 0.9rem 0;
+		list-style: none;
+		border-inline: 1px solid var(--office-ink);
+		font-family: var(--office-typewriter);
+		font-size: 0.9375rem;
+		line-height: 1.2;
+		color: var(--office-typed);
+	}
+	.talk li {
+		position: relative;
+		padding: 0 0.6rem 0.45rem;
+		border-bottom: 2px solid var(--office-ink);
+	}
+	.talk li::after {
+		content: '';
+		position: absolute;
+		bottom: -6px;
+		border: 5px solid transparent;
+	}
+	.to-right::after {
+		right: 0;
+		border-left: 7px solid var(--office-ink) !important;
+		border-right: 0 !important;
+	}
+	.to-left::after {
+		left: 0;
+		border-right: 7px solid var(--office-ink) !important;
+		border-left: 0 !important;
+	}
+	.shared {
+		grid-column: 1 / -1;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 1rem;
+		padding: 0.9rem;
+		border-top: 2px solid var(--office-ink);
+	}
+	@media (max-width: 40rem) {
+		.desks {
+			grid-template-columns: 1fr;
+		}
+		.talk {
+			border: 1px solid var(--office-ink);
+			border-inline: 0;
+			gap: 0.5rem;
+			padding: 0.75rem 0.9rem;
+		}
+		.talk li {
+			padding: 0 0 0 1.6rem;
+			border: 0;
+		}
+		/* Stacked, left is up and right is down for the builder, and the other way round for the checker. */
+		.talk li::after {
+			display: none;
+		}
+		.talk li::before {
+			position: absolute;
+			left: 0;
+			color: var(--office-ink);
+		}
+		.builder + .talk .to-left::before,
+		.session + .talk .to-left::before {
+			content: '↑';
+		}
+		.to-right::before {
+			content: '↓';
+		}
+	}
+</style>

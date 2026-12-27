@@ -1,0 +1,98 @@
+---
+// The bar at the top: the same cells as the forms.
+import Search from 'virtual:starlight/components/Search';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { id, hasSidebar } = Astro.locals.starlightRoute;
+const LINKS = [
+	{ label: 'Docs', href: `${base}/start/install/`, here: /^(start|how|guides|proof|reference)\// },
+	{ label: 'Commands', href: `${base}/commands/pick/`, here: /^commands\// },
+	{ label: 'The crew', href: `${base}/crew/your-first-crew/`, here: /^crew\// },
+];
+---
+
+<div class:list={['bar', { 'has-menu': hasSidebar }]}>
+	<a class="name" href={`${base}/`} translate="no">nihalism</a>
+	<nav aria-label="Sections">
+		{LINKS.map(({ label, href, here }) => <a href={href} data-here={here.test(id) ? '' : undefined}>{label}</a>)}
+	</nav>
+	<div class="search print:hidden"><Search /></div>
+	<a class="hub" href="https://github.com/harshaanNihal/nihalism">GitHub</a>
+	<div class="theme print:hidden"><ThemeSelect /></div>
+</div>
+
+<style>
+	.bar {
+		display: flex;
+		align-items: stretch;
+		height: 100%;
+		font-size: 0.9375rem;
+		font-weight: 600;
+	}
+	.bar > * {
+		display: flex;
+		align-items: stretch;
+	}
+	.bar :is(a, .search, .theme) {
+		display: flex;
+		align-items: center;
+	}
+	.bar a {
+		text-decoration: none;
+		color: var(--office-ink);
+	}
+	.name {
+		font-stretch: 125%;
+		font-weight: 800;
+		font-size: 1.125rem;
+		margin-inline-end: auto;
+	}
+	nav a,
+	.hub,
+	.search,
+	.theme {
+		padding-inline: 1.125rem;
+		border-inline-start: 1px solid var(--office-rule);
+	}
+	nav a:hover,
+	.hub:hover {
+		background: var(--office-ink);
+		color: var(--office-form);
+	}
+	nav a[data-here] {
+		box-shadow: inset 0 -4px var(--office-ink);
+	}
+	.theme {
+		padding-inline-end: 0;
+	}
+	.search :global(button[data-open-modal]) {
+		border: 0;
+		background: none;
+		padding: 0;
+		width: auto;
+		gap: 0.5rem;
+		font: inherit;
+		color: var(--office-ink);
+	}
+	.search :global(button[data-open-modal]:hover) {
+		text-decoration: underline;
+		text-underline-offset: 0.3em;
+	}
+	@media (max-width: 49.99rem) {
+		.bar > :is(.hub, .theme) {
+			display: none;
+		}
+		/* With a menu button, these links are one tap away in the menu. */
+		.bar.has-menu nav,
+		.bar nav a + a {
+			display: none;
+		}
+		.search {
+			padding-inline-end: 0;
+		}
+		.has-menu .search {
+			padding-inline-end: 0.75rem;
+		}
+	}
+</style>
