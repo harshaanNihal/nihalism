@@ -33,7 +33,7 @@ Type one of these, with your job in place of the brackets:
 - Write each brief so it stands alone: the goal, what is known, what the agent owns, what to leave alone and how to check the work. "Nothing to change" is a good answer, so say that too.
 - For `best-of-n`, set the judging rule before any attempt exists, and name three different angles. Three copies of one brief give three copies of one idea.
 
-Workers with their own files can share one folder. The attempts of a `best-of-n` change the same files, so each gets a git worktree. A worktree needs git. It starts from the remote's default branch, unless the setting `worktree.baseRef` is `head`. Your uncommitted work is not in it. If the job depends on work the worktree lacks, or there is no git, copy the folder instead.
+Workers with their own files can share one folder. The attempts of a `best-of-n` change the same files, so each gets a git worktree. A worktree needs git. By default it starts from the remote's default branch, without your unpushed or uncommitted work. The setting `worktree.baseRef` set to `head` changes where it starts. If the job depends on work the worktree lacks, or there is no git, copy the folder instead.
 
 When they come back, the first agent opens the code or the source behind each finding before it reports it. Two agents agreeing is not evidence, because they share the same blind spots. Joined parts get the whole check again, because parts that pass alone can fail together.
 

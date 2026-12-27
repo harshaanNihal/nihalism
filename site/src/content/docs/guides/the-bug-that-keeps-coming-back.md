@@ -1,6 +1,6 @@
 ---
 title: The bug that keeps coming back
-description: Your agent says fixed and the bug returns. Write a check that fails first, then make the fix pass it.
+description: When your agent says fixed and the bug returns, write a check that fails first and make the fix pass it.
 ---
 
 Your agent says "fixed". Later the same bug is back.
@@ -53,7 +53,13 @@ test('charges a customer once when the provider answers slowly', async () => {
 });
 ```
 
-Run `node --test` again. One test passes and one fails. These are the lines to read, cut from the output:
+Run the tests again:
+
+```sh
+node --test
+```
+
+One test passes and one fails. These are the lines to read, cut from the output:
 
 ```text
 ✖ charges a customer once when the provider answers slowly (0.742625ms)
@@ -82,7 +88,13 @@ The skill skips itself when a test for exactly this already exists, and you save
 
 The shop's provider accepts an `idempotencyKey` and charges each key once. So in `checkout.mjs`, every try for one order should send the same key. A new key for each try still charges twice.
 
-Run `node show-the-bug.mjs` again. With one key on every try, the last line reads `ada was charged 1 times for one order`. The script now exits with code 1: it is the one thing here that is unhappy when the shop works.
+Then see the bug once more:
+
+```sh
+node show-the-bug.mjs
+```
+
+With one key on every try, the last line reads `ada was charged 1 times for one order`. The script now exits with code 1: it is the one thing here that is unhappy when the shop works.
 
 ## When it stops
 
