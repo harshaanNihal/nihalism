@@ -95,7 +95,7 @@ function commandPage(name) {
     : front.description.match(/^.*?[.?!](?=\s|$)/)?.[0] ?? front.description;
   const parts = [
     'Type this in Claude Code:',
-    `\`\`\`text\n${[`/nihalism:${name}`, front['argument-hint']].filter(Boolean).join(' ')}\n\`\`\``,
+    `\`\`\`text wrap\n${[`/nihalism:${name}`, front['argument-hint']].filter(Boolean).join(' ')}\n\`\`\``,
     'This is the text Claude follows, word for word.',
     linked(body, folder, { codeNamesFiles: true }).trim(),
   ];
