@@ -1,0 +1,36 @@
+name: The guide picked wrong
+description: The guide chose a pattern you did not need, or none when one was needed.
+body:
+  - type: textarea
+    id: asked
+    attributes:
+      label: What you asked
+      description: The request, word for word.
+    validations:
+      required: true
+  - type: textarea
+    id: picked
+    attributes:
+      label: What it picked
+      description: The pattern, or none, and the reason it gave.
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What would have been right
+      description: Leave it empty if you are not sure.
+  - type: input
+    id: claude-code-version
+    attributes:
+      label: Claude Code version
+      description: The output of `claude --version`.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: The model the session ran on.
+    validations:
+      required: true
