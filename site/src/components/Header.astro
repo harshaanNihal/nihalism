@@ -6,9 +6,9 @@ import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { id, hasSidebar } = Astro.locals.starlightRoute;
 const LINKS = [
-	{ label: 'Docs', href: `${base}/start/install/`, here: /^(start|how|guides|proof|reference)\// },
-	{ label: 'Commands', href: `${base}/commands/pick/`, here: /^commands\// },
-	{ label: 'The crew', href: `${base}/crew/your-first-crew/`, here: /^crew\// },
+	{ label: 'Docs', href: `${base}/start/install/`, here: /^(start|how|guides|proof|reference)\/|^commands\/pick$/ },
+	{ label: 'Patterns', href: `${base}/commands/patterns/`, here: /^commands\/(?!pick$|crew$)/ },
+	{ label: 'The crew', href: `${base}/crew/your-first-crew/`, here: /^crew\/|^commands\/crew$/ },
 ];
 ---
 

@@ -1,9 +1,12 @@
-// Makes the pages whose source is elsewhere in the repo, before `dev` and `build`: one for each skill,
-// and the changelog and contributing pages when those files exist. The pages are git-ignored.
+// Makes the pages whose source is elsewhere in the repo, before `dev` and `build`: one for each skill, one that
+// explains all fifteen patterns, and the changelog and contributing pages when those files exist. The pages are git-ignored.
 // Usage: node scripts/pages-from-skills.mjs. Exits 1 on anything it can't read.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { EXAMPLES } from '../src/office/examples.mjs';
+import { face } from '../src/office/face.mjs';
+import { PATTERNS } from '../src/office/patterns.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const docs = fileURLToPath(new URL('../src/content/docs', import.meta.url));
@@ -110,6 +113,43 @@ function commandPage(name) {
   page(`commands/${name}`, { source: `${folder}/SKILL.md`, title, description, body: parts.join('\n\n') });
 }
 
+// What each pattern does, in the words of its own file: the description, the first paragraph, and when to use and skip it.
+function patternsPage() {
+  const isPattern = new Set(PATTERNS.map(({ name }) => name));
+  const parts = [
+    'An agent pattern is a way to set up work for an AI agent: in what order, with how many agents, and what gets checked. nihalism has fifteen, and each one is a command.',
+    'Most jobs need none of them. [See whether yours does](/nihalism/start/do-i-need-a-pattern/), or let [`/nihalism:pick`](/nihalism/commands/pick/) choose.',
+    "The lines below come from the commands themselves, so they speak to Claude. The examples show what you could type.",
+  ];
+  PATTERNS.forEach(({ name }, index) => {
+    current = `skills/${name}/SKILL.md`;
+    const { front, title, body } = skill(read(current));
+    const line = (start) => {
+      const found = body.split('\n').find((text) => text.startsWith(start));
+      if (!found) throw new Error(`has no line that starts with "${start}"`);
+      // Another pattern's name leads to its page.
+      return found.replace(/`([\w-]+)`/g, (code, other) => (isPattern.has(other) ? `[${code}](/nihalism/commands/${other}/)` : code));
+    };
+    if (!EXAMPLES[name]) throw new Error('has no example in site/src/office/examples.mjs');
+    parts.push(
+      `## ${title}`,
+      `<div class="pattern-photo not-content" aria-hidden="true"><svg viewBox="-60 -62 120 124">${face(index)}</svg></div>`,
+      `**${front.description}**`,
+      body.trim().split('\n\n')[0],
+      line('**Use it when**'),
+      line('**Skip it when**'),
+      `\`\`\`text wrap\n/nihalism:${name} ${EXAMPLES[name]}\n\`\`\``,
+      `[Every step of ${name}](/nihalism/commands/${name}/)`,
+    );
+  });
+  page('commands/patterns', {
+    source: 'site/scripts/pages-from-skills.mjs',
+    title: 'The fifteen patterns',
+    description: 'What each of the fifteen agent patterns does, when to use it, when to skip it, and something you could type.',
+    body: parts.join('\n\n'),
+  });
+}
+
 const ROOT_PAGES = [
   ['CHANGELOG.md', 'reference/changelog', 'Changelog', 'What changed in each version of nihalism.'],
   ['CONTRIBUTING.md', 'reference/contributing', 'Contributing', 'How to change nihalism and send the change back.'],
@@ -131,6 +171,7 @@ try {
     current = `skills/${name}/SKILL.md`;
     commandPage(name);
   }
+  patternsPage();
 
   for (const [source, slug, title, description] of ROOT_PAGES) {
     current = source;
@@ -140,7 +181,7 @@ try {
     page(slug, { source, title, description, body });
   }
 
-  console.log(`pages-from-skills: ${names.length} command pages`);
+  console.log(`pages-from-skills: ${names.length} command pages, and one for the fifteen patterns`);
 } catch (error) {
   console.error(`pages-from-skills: ${current}: ${error.message}`);
   process.exitCode = 1;
