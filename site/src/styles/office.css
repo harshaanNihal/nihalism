@@ -44,6 +44,21 @@ body {
 	border-radius: 0;
 }
 
+/* On the page that explains all fifteen, each pattern has its photo beside the words. */
+.pattern-photo {
+	float: inline-end;
+	margin: 0 0 1rem 1.5rem;
+}
+.pattern-photo svg {
+	display: block;
+	width: 6.5rem;
+	height: 7.25rem;
+	padding-top: 0.5rem;
+	border: 1px solid var(--office-edge);
+	background: var(--office-photo);
+	color: var(--office-photo-ink);
+}
+
 /* Tables are ruled like the forms. */
 .sl-markdown-content table:not(.not-content *) {
 	width: fit-content;
@@ -95,6 +110,16 @@ body {
 }
 .sidebar-content [aria-current='page'],
 .sidebar-content [aria-current='page']:hover {
+	background: var(--office-ink);
+	color: var(--office-form);
+}
+/* The page that explains all fifteen lies on top of the index, as a sheet of paper. */
+.sidebar-content a[data-overview]:not([aria-current='page']) {
+	box-shadow: inset 0 0 0 2px var(--office-edge);
+	background: var(--office-form);
+	font-weight: 700;
+}
+.sidebar-content a[data-overview]:hover {
 	background: var(--office-ink);
 	color: var(--office-form);
 }

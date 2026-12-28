@@ -49,7 +49,7 @@ Then start a new session and describe your problem to the guide:
 | `/nihalism:human-in-the-loop` | The next step can't be undone |
 | `/nihalism:retry-and-recovery` | A step fails now and then, for a reason outside your code |
 
-Every one says when to use it, when to skip it, which steps to take, when to stop and what proof to show you.
+Every one says when to use it, when to skip it, which steps to take, when to stop and what proof to show you. [What each of the fifteen does](https://harshaannihal.github.io/nihalism/commands/patterns/), on one page.
 
 ## The crew
 

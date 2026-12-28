@@ -52,19 +52,19 @@ export default defineConfig({
         },
       },
       sidebar: [
-        { label: 'Get started', items: ['start/install', 'start/first-five-minutes', 'start/do-i-need-a-pattern'] },
+        { label: 'Get started', items: ['start/install', 'start/first-five-minutes', 'start/do-i-need-a-pattern', 'commands/pick'] },
+        {
+          label: 'The fifteen patterns',
+          items: [
+            { slug: 'commands/patterns', label: 'All fifteen, explained', attrs: { 'data-overview': true } },
+            ...PATTERNS.map((name) => `commands/${name}`),
+          ],
+        },
         {
           label: 'How it works',
           items: ['how/architecture', 'how/agents-and-sessions', 'how/stop-rules-and-proof', 'how/what-it-costs'],
         },
-        { label: 'The crew', items: ['crew/your-first-crew', 'crew/hire-and-let-go', 'crew/next-to-squad'] },
-        {
-          label: 'Commands',
-          items: [
-            { label: 'Start here', items: ['commands/pick', 'commands/crew'] },
-            { label: 'Patterns', collapsed: true, items: PATTERNS.map((name) => `commands/${name}`) },
-          ],
-        },
+        { label: 'The crew', items: ['crew/your-first-crew', 'crew/hire-and-let-go', 'crew/next-to-squad', 'commands/crew'] },
         {
           label: 'Guides',
           items: [
