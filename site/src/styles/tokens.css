@@ -1,6 +1,8 @@
 /*
  * Staff office: every colour, font and space the site sets, then the same values handed to Starlight.
  * light-dark() takes the light value first. The names are the things in the office.
+ * At night the lights are off: the desk and the forms go near black, with cream ink. Photos and staff cards are
+ * printed, so they stay the day's paper; anything with `color-scheme: light` on it gets the day values.
  */
 @font-face {
 	font-family: 'Archivo';
@@ -28,14 +30,14 @@
 :root {
 	color-scheme: dark;
 
-	--office-desk: light-dark(#c9d6c8, #14201b); /* behind the paper */
-	--office-form: light-dark(#eaf1e6, #1d2c25); /* the paper */
-	--office-shade: light-dark(#dbe6d8, #26382f); /* a filled-in cell */
-	--office-rule: light-dark(#8fa893, #4a6355); /* thin printed lines */
-	--office-ink: light-dark(#1c2b24, #dcebdf);
-	--office-mute: light-dark(#43564b, #a6bcac); /* the small print */
-	--office-typed: light-dark(#1d2a5b, #b9c8ff); /* what somebody typed in */
-	--office-stamp: light-dark(#ab2219, #ff8a77);
+	--office-desk: light-dark(#c9d6c8, #0d0e0d); /* behind the paper */
+	--office-form: light-dark(#eaf1e6, #191a18); /* the paper */
+	--office-shade: light-dark(#dbe6d8, #262723); /* a filled-in cell */
+	--office-rule: light-dark(#8fa893, #45463f); /* thin printed lines */
+	--office-ink: light-dark(#1c2b24, #f2eddf);
+	--office-mute: light-dark(#43564b, #aba796); /* the small print */
+	--office-typed: light-dark(#1d2a5b, #e9cb86); /* what somebody typed in */
+	--office-stamp: light-dark(#ab2219, #ff5b45);
 
 	--office-font: 'Archivo', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
 	--office-typewriter: 'Courier Prime', 'Courier New', Courier, monospace;
@@ -75,7 +77,7 @@
 	--sl-color-hairline-light: var(--office-rule);
 	--sl-color-hairline: var(--office-rule);
 	--sl-color-hairline-shade: var(--office-ink);
-	--sl-color-backdrop-overlay: light-dark(rgb(28 43 36 / 0.5), rgb(8 13 11 / 0.7));
+	--sl-color-backdrop-overlay: light-dark(rgb(28 43 36 / 0.5), rgb(5 5 5 / 0.7));
 
 	/* Starlight names aside colours by hue: blue is a note, purple a tip, orange caution, red danger. */
 	--sl-color-blue: var(--office-typed);
