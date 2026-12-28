@@ -1,0 +1,13 @@
+---
+// Light for everybody, whatever their computer is set to. Dark only for somebody who chose it here.
+---
+
+<script is:inline>
+	(() => {
+		let theme = 'light';
+		try {
+			if (localStorage.getItem('starlight-theme') === 'dark') theme = 'dark';
+		} catch {}
+		document.documentElement.dataset.theme = theme;
+	})();
+</script>

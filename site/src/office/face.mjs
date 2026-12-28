@@ -10,7 +10,7 @@ const HAIR = [
 ];
 
 /** The drawing inside a photo, on a 120 by 124 canvas around 0,0. `ink` and `paper` are any CSS colour. */
-export function face(number, ink = 'currentColor', paper = 'var(--office-form)') {
+export function face(number, ink = 'currentColor', paper = 'var(--office-photo-paper)') {
   const wide = 27 + ((number * 7) % 9);
   const jaw = 30 + ((number * 5) % 11);
   const brow = ((number * 3) % 5) - 2;

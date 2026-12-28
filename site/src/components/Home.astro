@@ -132,7 +132,6 @@ const files = PATTERNS.map((pattern, index) => {
 	</section>
 
 	<footer>
-		<span>nihalism: Nihal plus nihilism.</span>
 		<span>MIT license. The idea for the crew comes from <a href={`${base}/crew/next-to-squad/`}>Squad</a>.</span>
 	</footer>
 </div>
@@ -201,7 +200,7 @@ const files = PATTERNS.map((pattern, index) => {
 
 	.sheet {
 		margin-bottom: 3.5rem;
-		border: 2px solid var(--office-ink);
+		border: 2px solid var(--office-edge);
 		background: var(--office-form);
 		scroll-margin-top: 1.5rem;
 	}
@@ -240,7 +239,7 @@ const files = PATTERNS.map((pattern, index) => {
 		grid-column: 1 / -1;
 		display: flex;
 		justify-content: space-between;
-		border-bottom: 2px solid var(--office-ink);
+		border-bottom: 2px solid var(--office-edge);
 		padding: 0.6rem 1.25rem;
 		font-size: 0.8125rem;
 		font-weight: 600;
@@ -290,10 +289,8 @@ const files = PATTERNS.map((pattern, index) => {
 		width: 236px;
 		height: 300px;
 		padding: 12px;
-		border: 2px solid var(--office-ink);
+		border: 2px solid var(--office-edge);
 		background: var(--office-form);
-		color: var(--office-ink);
-		color-scheme: light;
 		transform: rotate(var(--tilt));
 	}
 	.file:hover {
@@ -306,8 +303,8 @@ const files = PATTERNS.map((pattern, index) => {
 		height: 112px;
 		padding-top: 8px;
 		border: var(--line);
-		background: var(--office-desk);
-		color: var(--office-ink);
+		background: var(--office-photo);
+		color: var(--office-photo-ink);
 	}
 	.file h2 {
 		margin: 10px 0 6px;
@@ -413,10 +410,9 @@ const files = PATTERNS.map((pattern, index) => {
 		width: 8.5rem;
 		height: 9.5rem;
 		padding-top: 0.75rem;
-		border: 1px solid var(--office-ink);
-		background: var(--office-desk);
-		color: var(--office-ink);
-		color-scheme: light;
+		border: 1px solid var(--office-edge);
+		background: var(--office-photo);
+		color: var(--office-photo-ink);
 	}
 	.member h3 {
 		margin-bottom: 0.4rem;

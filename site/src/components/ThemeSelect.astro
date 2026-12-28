@@ -1,0 +1,56 @@
+---
+// One button in place of Starlight's list of dark, light and auto. It names the theme you would get.
+import { Icon } from '@astrojs/starlight/components';
+---
+
+<theme-button>
+	<button type="button">
+		<span class="to-dark"><Icon name="moon" /><span class="sr-only">Switch to</span> Dark</span>
+		<span class="to-light"><Icon name="sun" /><span class="sr-only">Switch to</span> Light</span>
+	</button>
+</theme-button>
+
+<script>
+	class ThemeButton extends HTMLElement {
+		connectedCallback() {
+			this.querySelector('button')!.addEventListener('click', () => {
+				const root = document.documentElement;
+				const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+				root.dataset.theme = theme;
+				try {
+					localStorage.setItem('starlight-theme', theme);
+				} catch {}
+			});
+		}
+	}
+	customElements.define('theme-button', ThemeButton);
+</script>
+
+<style>
+	theme-button {
+		display: flex;
+		align-items: center;
+	}
+	button {
+		display: flex;
+		padding: 0.5rem 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		color: var(--office-ink);
+		cursor: pointer;
+	}
+	button:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.3em;
+	}
+	span:not(.sr-only) {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	:global([data-theme='light']) .to-light,
+	:global([data-theme='dark']) .to-dark {
+		display: none;
+	}
+</style>

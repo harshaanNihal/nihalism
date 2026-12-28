@@ -33,7 +33,12 @@ export default defineConfig({
       // Starlight adds the page's path inside site/ to this.
       editLink: { baseUrl: `${REPO}/edit/main/site/` },
       customCss: ['./src/styles/tokens.css', './src/styles/office.css'],
-      components: { Header: './src/components/Header.astro', PageTitle: './src/components/PageTitle.astro' },
+      components: {
+        Header: './src/components/Header.astro',
+        PageTitle: './src/components/PageTitle.astro',
+        ThemeProvider: './src/components/ThemeProvider.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
+      },
       expressiveCode: {
         themes: [NIGHT, DAY],
         defaultProps: { frame: 'none', wrap: true },

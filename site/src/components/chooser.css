@@ -106,6 +106,6 @@
 }
 .request-form {
 	margin-block: 1.75rem;
-	border: 2px solid var(--office-ink);
+	border: 2px solid var(--office-edge);
 	padding: 1.25rem;
 }
