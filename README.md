@@ -1,8 +1,5 @@
 <a href="https://harshaannihal.github.io/nihalism/">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-night.png">
-  <img src="docs/images/banner-day.png" alt="nihalism for Claude Code. Fifteen applied. None were needed. Fifteen drawn passport photos with a red stamp: Not needed.">
-</picture>
+<img src="docs/images/banner.png" alt="nihalism for Claude Code. Fifteen applied. None were needed. Fifteen drawn passport photos with a red stamp: Not needed.">
 </a>
 
 # nihalism
@@ -11,10 +8,7 @@ Fifteen AI agent patterns as commands for Claude Code, a guide that will usually
 
 **[Read the docs](https://harshaannihal.github.io/nihalism/)** · [Which pattern do I need?](https://harshaannihal.github.io/nihalism/start/do-i-need-a-pattern/) · [The exam](https://harshaannihal.github.io/nihalism/proof/exam/) · [Changelog](CHANGELOG.md)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/pick-night.gif">
-  <img src="docs/images/pick-day.gif" alt="A Claude Code session. Somebody asks /nihalism:pick how to set up four agents for a bot that answers questions about a two-page returns policy. The answer: set up none of the four, use one model call with the whole policy in the system prompt.">
-</picture>
+<img src="docs/images/pick.gif" alt="A Claude Code session. Somebody asks /nihalism:pick how to set up four agents for a bot that answers questions about a two-page returns policy. The answer: set up none of the four, use one model call with the whole policy in the system prompt.">
 
 *A real session on Claude Sonnet 5.6, at its real speed, in this project's colours.*
 

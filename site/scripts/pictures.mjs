@@ -10,13 +10,12 @@ import { face } from '../src/office/face.mjs';
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const at = (path) => fileURLToPath(new URL(path, import.meta.url));
 const font = (file) => pathToFileURL(at(`../src/fonts/${file}`)).href;
-const DAY = { desk: '#c9d6c8', form: '#eaf1e6', rule: '#8fa893', ink: '#1c2b24', mute: '#43564b', typed: '#1d2a5b', stamp: '#ab2219' };
-const NIGHT = { desk: '#14201b', form: '#1d2c25', rule: '#4a6355', ink: '#dcebdf', mute: '#a6bcac', typed: '#b9c8ff', stamp: '#ff8a77' };
+const COLOURS = { desk: '#c9d6c8', form: '#eaf1e6', rule: '#8fa893', ink: '#1c2b24', mute: '#43564b', typed: '#1d2a5b', stamp: '#ab2219' };
 
-const page = (colours, { width, height, share }) => `<!doctype html><meta charset="utf-8"><style>
+const page = ({ width, height, share }) => `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:Archivo;src:url(${font('archivo.woff2')});font-weight:400 800;font-stretch:62% 125%}
 @font-face{font-family:Courier Prime;src:url(${font('courier-prime-400.woff2')})}
-:root{${Object.entries(colours).map(([name, value]) => `--office-${name}:${value}`).join(';')}}
+:root{${Object.entries(COLOURS).map(([name, value]) => `--office-${name}:${value}`).join(';')}}
 *{box-sizing:border-box;margin:0}body{width:${width}px;height:${height}px;overflow:hidden;background:var(--office-desk);color:var(--office-ink);font:600 17px/1.35 Archivo;padding:${share ? 40 : 24}px}
 .sheet{height:100%;border:3px solid;background:var(--office-form);display:grid;grid-template-rows:auto 1fr auto}
 .head{display:flex;justify-content:space-between;padding:9px 22px;border-bottom:3px solid}.head b{font-stretch:125%;font-weight:800;font-size:21px;line-height:1}
@@ -30,13 +29,12 @@ i{position:absolute;right:${share ? 34 : 60}px;top:${share ? -48 : -34}px;paddin
 <div class="row">${Array.from({ length: 15 }, (_, number) => `<svg viewBox="-60 -62 120 124">${face(number, 'var(--office-ink)', 'var(--office-form)')}</svg>`).join('')}<i>Not needed</i></div></div>`;
 
 const work = mkdtempSync(join(tmpdir(), 'nihalism-pictures-'));
-for (const [file, colours, size] of [
-  ['../../docs/images/banner-day.png', DAY, { width: 1280, height: 400 }],
-  ['../../docs/images/banner-night.png', NIGHT, { width: 1280, height: 400 }],
-  ['../public/share.png', DAY, { width: 1280, height: 640, share: true }],
+for (const [file, size] of [
+  ['../../docs/images/banner.png', { width: 1280, height: 400 }],
+  ['../public/share.png', { width: 1280, height: 640, share: true }],
 ]) {
   const html = join(work, 'page.html');
-  writeFileSync(html, page(colours, size));
+  writeFileSync(html, page(size));
   execFileSync(CHROME, ['--headless=new', '--hide-scrollbars', '--allow-file-access-from-files', `--force-device-scale-factor=${size.share ? 1 : 2}`, `--user-data-dir=${join(work, 'chrome')}`, `--window-size=${size.width},${size.height}`, '--virtual-time-budget=2000', `--screenshot=${at(file)}`, pathToFileURL(html).href], { stdio: 'ignore' });
   console.log(at(file));
 }

@@ -40,7 +40,7 @@ const { steps } = Astro.props;
 	}
 	.route {
 		margin-block: 1.75rem;
-		border: 2px solid var(--office-ink);
+		border: 2px solid var(--office-edge);
 		padding: 1.25rem;
 		font-size: 0.9375rem;
 		line-height: 1.35;
@@ -59,13 +59,13 @@ const { steps } = Astro.props;
 	.route > li + li::before {
 		top: 0;
 		height: 2rem;
-		border-left: 2px solid var(--office-ink);
+		border-left: 2px solid var(--office-edge);
 	}
 	.route > li + li::after {
 		top: calc(2rem - 7px);
 		margin-left: -4px;
 		border: 5px solid transparent;
-		border-top: 7px solid var(--office-ink);
+		border-top: 7px solid var(--office-edge);
 		border-bottom: 0;
 	}
 	.row {
@@ -78,14 +78,14 @@ const { steps } = Astro.props;
 		display: flex;
 		align-items: center;
 		padding: 0.6rem 0.8rem;
-		border: 2px solid var(--office-ink);
+		border: 2px solid var(--office-edge);
 		background: var(--office-shade);
 		font-weight: 600;
 		overflow-wrap: anywhere;
 	}
 	.exit {
 		padding: 0.45rem 0.7rem;
-		border: 1px solid var(--office-ink);
+		border: 1px solid var(--office-edge);
 	}
 	ul {
 		display: grid;
@@ -105,7 +105,7 @@ const { steps } = Astro.props;
 	ul .when {
 		position: relative;
 		padding: 0 0.9rem 0.3rem 0.6rem;
-		border-bottom: 2px solid var(--office-ink);
+		border-bottom: 2px solid var(--office-edge);
 		transform: translateY(-50%);
 		margin-top: 0.3rem;
 	}
@@ -115,7 +115,7 @@ const { steps } = Astro.props;
 		right: 0;
 		bottom: -6px;
 		border: 5px solid transparent;
-		border-left: 7px solid var(--office-ink);
+		border-left: 7px solid var(--office-edge);
 		border-right: 0;
 	}
 	.enter {
@@ -137,7 +137,7 @@ const { steps } = Astro.props;
 		}
 		ul {
 			margin: 0.75rem 0 0 1.5rem;
-			border-left: 2px solid var(--office-ink);
+			border-left: 2px solid var(--office-edge);
 		}
 		ul li {
 			grid-template-columns: 1fr;

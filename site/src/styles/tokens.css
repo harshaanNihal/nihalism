@@ -26,13 +26,14 @@
 }
 
 :root {
-	color-scheme: dark;
+	color-scheme: light;
 
 	--office-desk: light-dark(#c9d6c8, #14201b); /* behind the paper */
 	--office-form: light-dark(#eaf1e6, #1d2c25); /* the paper */
 	--office-shade: light-dark(#dbe6d8, #26382f); /* a filled-in cell */
 	--office-rule: light-dark(#8fa893, #4a6355); /* thin printed lines */
 	--office-ink: light-dark(#1c2b24, #dcebdf);
+	--office-edge: light-dark(#1c2b24, #7f9688); /* the outline of a sheet; at night quieter than the words on it */
 	--office-mute: light-dark(#43564b, #a6bcac); /* the small print */
 	--office-typed: light-dark(#1d2a5b, #b9c8ff); /* what somebody typed in */
 	--office-stamp: light-dark(#ab2219, #ff8a77);
@@ -41,12 +42,12 @@
 	--office-typewriter: 'Courier Prime', 'Courier New', Courier, monospace;
 }
 
-:root[data-theme='light'] {
-	color-scheme: light;
+:root[data-theme='dark'] {
+	color-scheme: dark;
 }
 
-@media print {
-	:root,
+/* Starlight's HTML says dark until a script runs, so without one the page has to say light itself. */
+@media print, (scripting: none) {
 	:root[data-theme='dark'] {
 		color-scheme: light;
 	}
@@ -74,7 +75,7 @@
 	--sl-color-bg-inline-code: var(--office-shade);
 	--sl-color-hairline-light: var(--office-rule);
 	--sl-color-hairline: var(--office-rule);
-	--sl-color-hairline-shade: var(--office-ink);
+	--sl-color-hairline-shade: var(--office-edge);
 	--sl-color-backdrop-overlay: light-dark(rgb(28 43 36 / 0.5), rgb(8 13 11 / 0.7));
 
 	/* Starlight names aside colours by hue: blue is a note, purple a tip, orange caution, red danger. */

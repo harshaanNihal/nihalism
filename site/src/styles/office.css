@@ -19,7 +19,7 @@ body {
 	letter-spacing: -0.005em;
 }
 .sl-heading-wrapper.level-h2 {
-	border-top: 2px solid var(--office-ink);
+	border-top: 2px solid var(--office-edge);
 	padding-top: 1rem;
 	margin-top: 3rem !important;
 }
@@ -49,7 +49,7 @@ body {
 	width: fit-content;
 	max-width: 100%;
 	border-collapse: collapse;
-	border: 1px solid var(--office-ink);
+	border: 1px solid var(--office-edge);
 	font-size: 1rem;
 	line-height: 1.45;
 }
@@ -103,7 +103,7 @@ body {
 }
 
 .pagination-links a {
-	border: 2px solid var(--office-ink);
+	border: 2px solid var(--office-edge);
 	border-radius: 0;
 	font-size: 0.875rem;
 	font-weight: 600;
@@ -125,7 +125,7 @@ site-search dialog,
 	--sl-search-corners: 0;
 }
 site-search dialog {
-	border: 2px solid var(--office-ink) !important;
+	border: 2px solid var(--office-edge) !important;
 	background: var(--office-form) !important;
 }
 
@@ -161,7 +161,7 @@ site-search dialog {
 /* The page's own index on a phone. */
 mobile-starlight-toc .toggle {
 	border-radius: 0 !important;
-	border-color: var(--office-ink) !important;
+	border-color: var(--office-edge) !important;
 	background: none !important;
 }
 
