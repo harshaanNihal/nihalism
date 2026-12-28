@@ -1,6 +1,7 @@
 /*
  * Staff office: every colour, font and space the site sets, then the same values handed to Starlight.
- * light-dark() takes the light value first. The names are the things in the office.
+ * light-dark() takes the light value first: green office paper, and at night blue carbon paper.
+ * The names are the things in the office.
  */
 @font-face {
 	font-family: 'Archivo';
@@ -28,15 +29,19 @@
 :root {
 	color-scheme: light;
 
-	--office-desk: light-dark(#c9d6c8, #14201b); /* behind the paper */
-	--office-form: light-dark(#eaf1e6, #1d2c25); /* the paper */
-	--office-shade: light-dark(#dbe6d8, #26382f); /* a filled-in cell */
-	--office-rule: light-dark(#8fa893, #4a6355); /* thin printed lines */
-	--office-ink: light-dark(#1c2b24, #dcebdf);
-	--office-edge: light-dark(#1c2b24, #7f9688); /* the outline of a sheet; at night quieter than the words on it */
-	--office-mute: light-dark(#43564b, #a6bcac); /* the small print */
-	--office-typed: light-dark(#1d2a5b, #b9c8ff); /* what somebody typed in */
-	--office-stamp: light-dark(#ab2219, #ff8a77);
+	--office-desk: light-dark(#c9d6c8, #0a1022); /* behind the paper */
+	--office-form: light-dark(#eaf1e6, #121b36); /* the paper */
+	--office-shade: light-dark(#dbe6d8, #1b2748); /* a filled-in cell */
+	--office-rule: light-dark(#8fa893, #33446f); /* thin printed lines */
+	--office-ink: light-dark(#1c2b24, #ecf0fb);
+	--office-edge: light-dark(#1c2b24, #6a7389); /* the outline of a sheet; at night quieter than the words on it */
+	--office-mute: light-dark(#43564b, #9fadd0); /* the small print */
+	--office-typed: light-dark(#1d2a5b, #f3c969); /* what somebody typed in */
+	--office-stamp: light-dark(#ab2219, #ff7d6b);
+	/* The passport photos are prints, so at night they stay pale with dark hair. */
+	--office-photo: light-dark(#c9d6c8, #a7b5db);
+	--office-photo-paper: light-dark(#eaf1e6, #edf1fc);
+	--office-photo-ink: light-dark(#1c2b24, #0d1530);
 
 	--office-font: 'Archivo', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
 	--office-typewriter: 'Courier Prime', 'Courier New', Courier, monospace;
@@ -76,7 +81,7 @@
 	--sl-color-hairline-light: var(--office-rule);
 	--sl-color-hairline: var(--office-rule);
 	--sl-color-hairline-shade: var(--office-edge);
-	--sl-color-backdrop-overlay: light-dark(rgb(28 43 36 / 0.5), rgb(8 13 11 / 0.7));
+	--sl-color-backdrop-overlay: light-dark(rgb(28 43 36 / 0.5), rgb(4 7 16 / 0.7));
 
 	/* Starlight names aside colours by hue: blue is a note, purple a tip, orange caution, red danger. */
 	--sl-color-blue: var(--office-typed);
