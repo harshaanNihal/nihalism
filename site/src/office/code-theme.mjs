@@ -10,4 +10,4 @@ const theme = (name, type, background, foreground, comment) => ({
 });
 
 export const DAY = theme('office-day', 'light', '#dbe6d8', '#1d2a5b', '#43564b');
-export const NIGHT = theme('office-night', 'dark', '#26382f', '#b9c8ff', '#a6bcac');
+export const NIGHT = theme('office-night', 'dark', '#262723', '#e9cb86', '#aba796');
