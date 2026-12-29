@@ -142,6 +142,10 @@ const files = PATTERNS.map((pattern, index) => {
 	// The stamps come down one after the other while the drawer passes. Without this script they are all down.
 	class ApplicantDrawer extends HTMLElement {
 		connectedCallback() {
+			// With large text the files can't overlap and stay readable, so they stand in one row.
+			const fit = () => this.classList.toggle('row', parseFloat(getComputedStyle(document.documentElement).fontSize) > 17);
+			fit();
+			addEventListener('resize', fit);
 			if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 			const files = [...this.querySelectorAll<HTMLElement>('.file')];
 			let waiting = false;
@@ -561,11 +565,67 @@ const files = PATTERNS.map((pattern, index) => {
 			left: auto !important;
 			top: auto !important;
 			flex: none;
+			display: flex;
+			flex-direction: column;
+			width: min(14.75rem, 82vw);
+			height: auto;
+			min-height: 18.75rem;
 			transform: none;
 		}
 		.file:hover {
 			transform: none;
 		}
+		.file h2 {
+			font-size: min(1.4375rem, 9vw);
+		}
+		.file p {
+			margin-bottom: 1rem;
+		}
+		.stamp {
+			position: static;
+			align-self: flex-start;
+			/* The tilt reaches below and beside the box. */
+			margin: auto 0 0.2em 0.1em;
+		}
+	}
+	/* Large text: the script sets .row, and the drawer is the same sideways row at any width. */
+	.drawer.row {
+		display: flex;
+		gap: 12px;
+		height: auto;
+		margin-inline: -1.25rem;
+		padding: 14px 1.25rem;
+		overflow-x: auto;
+	}
+	.drawer.row .file {
+		position: relative;
+		left: auto !important;
+		top: auto !important;
+		flex: none;
+		display: flex;
+		flex-direction: column;
+		width: min(14.75rem, 82vw);
+		height: auto;
+		min-height: 18.75rem;
+		margin-top: 0;
+		transform: none;
+	}
+	.drawer.row .file h2 {
+		max-width: none;
+		font-size: min(1.4375rem, 9vw);
+		font-stretch: 75%;
+		overflow-wrap: anywhere;
+	}
+	.drawer.row .file p {
+		margin-bottom: 1rem;
+	}
+	.drawer.row .stamp {
+		position: static;
+		align-self: flex-start;
+		margin: auto 0 0.2em 0.1em;
+		padding: 7px 8px 5px;
+		border-width: 3.5px;
+		font-size: 1.5625rem;
 	}
 	/* From here each sentence fits on one line, sized by the cell it is in. */
 	@media (min-width: 36rem) {
