@@ -20,6 +20,16 @@ export function initNavPanel() {
 	let wanted: HTMLAnchorElement | null = null;
 	let timer = 0;
 
+	// For a screen reader: which links have a panel, and whether it is open.
+	const tell = () => {
+		for (const link of links) {
+			if (fits.matches) link.setAttribute('aria-expanded', String(link === now));
+			else link.removeAttribute('aria-expanded');
+		}
+	};
+	tell();
+	fits.addEventListener('change', tell);
+
 	const place = (link: HTMLAnchorElement) => {
 		const bar = rail.getBoundingClientRect();
 		const at = link.getBoundingClientRect();
@@ -36,6 +46,7 @@ export function initNavPanel() {
 		clearTimeout(timer);
 		now?.removeAttribute('data-open');
 		now = null;
+		tell();
 		panel.classList.remove('is-open');
 	};
 
@@ -47,6 +58,7 @@ export function initNavPanel() {
 		now = link;
 		from?.removeAttribute('data-open');
 		link.setAttribute('data-open', '');
+		tell();
 		panel.hidden = false;
 		// Opened fresh, the sheet is simply put in its place; it only travels between two links.
 		if (!from) panel.classList.add('is-jumping');
