@@ -60,6 +60,14 @@ body {
 }
 
 /* Tables are ruled like the forms. */
+/* A path in a cell breaks only where it may (Header.astro marks the places), never inside a word. */
+.sl-markdown-content td code:not(.not-content *) {
+	overflow-wrap: break-word;
+}
+/* There is more to the right. */
+.sl-markdown-content table[data-more]:not(.not-content *) {
+	border-inline-end: 4px dashed var(--office-edge);
+}
 .sl-markdown-content table:not(.not-content *) {
 	width: fit-content;
 	max-width: 100%;
@@ -190,12 +198,12 @@ mobile-starlight-toc .toggle {
 	background: none !important;
 }
 
-/* A long path may break on a phone, so that the next column stays in sight. */
+/* On a phone the cells close up, so that the next column stays in sight. */
 @media (max-width: 40rem) {
-	.sl-markdown-content td code:not(.not-content *) {
-		overflow-wrap: anywhere;
-	}
 	.sl-markdown-content :is(th, td):not(.not-content *) {
 		padding: 0.5rem 0.6rem !important;
+	}
+	.sl-markdown-content td:not(.not-content *) {
+		font-size: 0.9375rem;
 	}
 }

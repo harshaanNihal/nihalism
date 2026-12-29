@@ -25,13 +25,25 @@ const LINKS = [
 </div>
 
 <script>
-	// A table that is wider than a phone scrolls sideways, so the keyboard has to be able to reach it.
+	// A long path or command name may break after a slash or a colon, never inside a word.
+	for (const code of document.querySelectorAll('.sl-markdown-content :not(pre) > code')) {
+		const parts = code.textContent!.split(/(?<=.[/:])(?=[^/:])/);
+		if (parts.length > 1) code.replaceChildren(...parts.flatMap((part, at) => (at ? [document.createElement('wbr'), part] : part)));
+	}
+
+	// A table that is wider than a phone scrolls sideways, so the keyboard has to be able to reach it, and it says
+	// with a dashed edge that there is more.
+	const tables = document.querySelectorAll<HTMLElement>('.sl-markdown-content table');
+	const more = (table: HTMLElement) =>
+		table.toggleAttribute('data-more', table.scrollLeft + table.clientWidth < table.scrollWidth - 1);
 	const reach = () => {
-		for (const table of document.querySelectorAll<HTMLElement>('.sl-markdown-content table')) {
+		for (const table of tables) {
 			if (table.scrollWidth > table.clientWidth) table.tabIndex = 0;
 			else table.removeAttribute('tabindex');
+			more(table);
 		}
 	};
+	for (const table of tables) table.addEventListener('scroll', () => more(table), { passive: true });
 	reach();
 	document.fonts.ready.then(reach);
 	addEventListener('resize', reach);
