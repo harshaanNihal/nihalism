@@ -16,7 +16,7 @@ const LINKS = [
 <div class:list={['bar', { 'has-menu': hasSidebar }]}>
 	<a class="name" href={`${base}/`} translate="no">nihalism</a>
 	<nav aria-label="Sections">
-		{LINKS.map(({ key, label, href, here }) => <a href={href} data-nav={key} data-here={here.test(id) ? '' : undefined}>{label}</a>)}
+		{LINKS.map(({ key, label, href, here }) => <a href={href} data-nav={key} aria-current={here.test(id) ? 'true' : undefined}>{label}</a>)}
 	</nav>
 	<NavPanel />
 	<div class="search print:hidden"><Search /></div>
@@ -78,7 +78,7 @@ const LINKS = [
 		background: var(--office-ink);
 		color: var(--office-form);
 	}
-	nav a[data-here] {
+	nav a[aria-current] {
 		box-shadow: inset 0 -4px var(--office-ink);
 	}
 	.theme {
