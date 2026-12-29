@@ -44,6 +44,11 @@ body {
 	border-radius: 0;
 }
 
+/* Running text stops at a length that reads well. Code, tables, drawings and tiles keep the whole column. */
+.sl-markdown-content :is(p, li:not(:has(.expressive-code, table))):not(.not-content *) {
+	max-width: 36rem;
+}
+
 /* On the page that explains all fifteen, each pattern has its photo beside the words. */
 .pattern-photo {
 	float: inline-end;
