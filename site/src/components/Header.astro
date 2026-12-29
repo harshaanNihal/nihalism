@@ -187,4 +187,46 @@ const LINKS = [
 			padding-inline: 12px;
 		}
 	}
+	/*
+	 * The front page and the 404 have no menu to hold the theme button, so a phone gets it in the bar, as its icon.
+	 * The words stay for screen readers.
+	 */
+	@media screen and (max-width: 49.99rem) and (scripting: enabled) {
+		.bar:not(.has-menu) > .theme {
+			display: flex;
+			padding-inline: 0;
+		}
+		.bar:not(.has-menu) .search :global(button[data-open-modal]) {
+			padding-inline-end: 1.125rem;
+		}
+		.bar:not(.has-menu) .theme :global(theme-button),
+		.bar:not(.has-menu) .theme :global(button) {
+			align-self: stretch;
+		}
+		.bar:not(.has-menu) .theme :global(button) {
+			align-items: center;
+			justify-content: center;
+			min-width: 44px;
+			padding-inline-start: 1.125rem;
+		}
+		.bar:not(.has-menu) .theme :global(button:focus-visible) {
+			outline-offset: -3px;
+		}
+		.bar:not(.has-menu) .theme :global(.word) {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+	}
+	/* With large text there, the four cells close up further. */
+	@media screen and (max-width: 19rem) and (scripting: enabled) {
+		.bar:not(.has-menu) nav a,
+		.bar:not(.has-menu) .search :global(button[data-open-modal]),
+		.bar:not(.has-menu) .theme :global(button) {
+			padding-inline: 6px;
+		}
+	}
 </style>
