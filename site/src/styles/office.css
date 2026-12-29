@@ -238,6 +238,19 @@ body {
 	color: var(--office-form);
 }
 
+/* Previous and Next: the arrow steps its own way when you point at the link or reach it with the keyboard. */
+@media (prefers-reduced-motion: no-preference) {
+	.pagination-links svg {
+		transition: translate 0.12s ease-out;
+	}
+	.pagination-links a[rel='prev']:is(:hover, :focus-visible) svg {
+		translate: -3px;
+	}
+	.pagination-links a[rel='next']:is(:hover, :focus-visible) svg {
+		translate: 3px;
+	}
+}
+
 site-search dialog,
 #starlight__search {
 	border-radius: 0;
