@@ -179,9 +179,30 @@ const files = PATTERNS.map((pattern, index) => {
 			addEventListener('resize', fit);
 			if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 			const files = [...this.querySelectorAll<HTMLElement>('.file')];
+			// In the sideways row most files are off the screen, so each is stamped as its stamp's place comes into view.
+			const row = () => getComputedStyle(this).overflowX === 'auto';
+			const arrivals = new IntersectionObserver(
+				(seen) => seen.forEach((entry) => entry.isIntersecting && entry.target.parentElement!.classList.add('no')),
+				// The stamp and not the file, which a short window with large text never shows enough of.
+				{ threshold: 0.6 },
+			);
+			const watch = () => {
+				arrivals.disconnect();
+				if (row()) files.forEach((file) => arrivals.observe(file.querySelector('.stamp')!));
+			};
+			// A stamp already on the screen stays, so that it doesn't come down twice.
+			if (row()) {
+				for (const file of files) {
+					const { top, left } = file.querySelector('.stamp')!.getBoundingClientRect();
+					if (top > innerHeight || left > innerWidth) file.classList.remove('no');
+				}
+			}
+			addEventListener('resize', watch);
+			watch();
 			let waiting = false;
 			const stamp = () => {
 				waiting = false;
+				if (row()) return;
 				const { top, height } = this.getBoundingClientRect();
 				const seen = (innerHeight * 0.86 - top) / (height * 0.95);
 				for (const file of files) file.classList.toggle('no', seen * 16 > Number(file.dataset.turn) + 1);
@@ -723,6 +744,8 @@ const files = PATTERNS.map((pattern, index) => {
 			margin-inline: -1.25rem;
 			padding: 14px 1.25rem;
 			overflow-x: auto;
+			/* A stamp on its way down is bigger than its file, and must not make the row scroll up and down. */
+			overflow-y: hidden;
 		}
 		.file {
 			position: relative;
@@ -760,6 +783,7 @@ const files = PATTERNS.map((pattern, index) => {
 		margin-inline: -1.25rem;
 		padding: 14px 1.25rem;
 		overflow-x: auto;
+		overflow-y: hidden;
 	}
 	.drawer.row .file {
 		position: relative;
