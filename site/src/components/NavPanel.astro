@@ -1,0 +1,103 @@
+---
+// The panel under the bar: what each part of the site holds (nav-panel.css, office/nav-panel.ts). The page titles are
+// the sidebar's and the symptoms are the guide's, so nothing has to be kept in step. Its links leave the tab order,
+// since the pages repeat them; Down from a link in the bar goes in to them.
+import { face } from '../office/face.mjs';
+import { PATTERNS } from '../office/patterns.mjs';
+import './nav-panel.css';
+
+const { sidebar } = Astro.locals.starlightRoute;
+const group = (label: string) => {
+	const found = sidebar.find((item) => item.type === 'group' && item.label === label);
+	if (found?.type !== 'group') throw new Error(`NavPanel: the sidebar has no group called "${label}"`);
+	return { label, links: found.entries.filter((item) => item.type === 'link') };
+};
+
+const docs = ['Get started', 'How it works', 'Guides', 'Proof'].map(group);
+const rows = Math.max(...docs.map(({ links }) => links.length));
+
+// The page that explains all fifteen comes first in its group; each pattern's title is found by its address.
+const [all, ...pages] = group('The fifteen patterns').links;
+const patterns = PATTERNS.map(({ name, symptom }, index) => {
+	const page = pages.find(({ href }) => href.endsWith(`/commands/${name}/`));
+	if (!page) throw new Error(`NavPanel: the sidebar has no page for "${name}"`);
+	return { ...page, symptom, index };
+});
+
+const crew = group('The crew').links;
+// The front page's words for the two (Home.astro).
+const members = [
+	{ name: 'builder', photo: 15, does: 'Does the work that is too big for one go. Reads the notes first.' },
+	{ name: 'checker', photo: 17, does: 'Gets your request and the result, and not the builder\'s opinion of it.' },
+];
+const here = (current: boolean) => (current ? 'page' : undefined);
+---
+
+<div class="nav-rail print:hidden">
+	<div class="nav-panel" data-nav-panel hidden>
+		<div class="nav-pane nav-docs" data-pane="docs" style={`--rows:${rows}`}>
+			{
+				docs.map(({ label, links }) => (
+					<div class="nav-column">
+						<p class="nav-label">{label}</p>
+						<ul>
+							{links.map((link) => (
+								<li>
+									<a href={link.href} tabindex="-1" aria-current={here(link.isCurrent)}>{link.label}</a>
+								</li>
+							))}
+						</ul>
+					</div>
+				))
+			}
+		</div>
+
+		<div class="nav-pane nav-patterns" data-pane="patterns">
+			<div class="nav-top">
+				<a href={all!.href} tabindex="-1" aria-current={here(all!.isCurrent)}>{all!.label}</a>
+				<p class="nav-label">Reason for the request</p>
+			</div>
+			<ul>
+				{
+					patterns.map(({ href, label, symptom, index, isCurrent }) => (
+						<li>
+							<a href={href} tabindex="-1" aria-current={here(isCurrent)}>
+								<svg viewBox="-60 -62 120 124" aria-hidden="true" set:html={face(index)} />
+								<span class="nav-typed">{symptom}</span>
+								<span class="nav-name">{label}</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
+		<div class="nav-pane nav-crew" data-pane="crew">
+			<p class="nav-label">Permanent staff: two</p>
+			<div class="nav-members">
+				{
+					members.map(({ name, photo, does }) => (
+						<div>
+							<svg viewBox="-60 -62 120 124" aria-hidden="true" set:html={face(photo)} />
+							<p><b class="nav-name">{name}</b> <span class="nav-typed">{does}</span></p>
+						</div>
+					))
+				}
+			</div>
+			<ul>
+				{
+					crew.map((link) => (
+						<li>
+							<a href={link.href} tabindex="-1" aria-current={here(link.isCurrent)}>{link.label}</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</div>
+
+<script>
+	import { initNavPanel } from '../office/nav-panel';
+	initNavPanel();
+</script>
