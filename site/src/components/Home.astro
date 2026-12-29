@@ -171,6 +171,17 @@ const files = PATTERNS.map((pattern, index) => {
 		}
 	}
 	customElements.define('applicant-drawer', ApplicantDrawer);
+
+	// The whole row opens its command, as its shading promises. Done here rather than by stretching the link,
+	// which Safari can't keep inside a table row, so that the words can still be selected.
+	for (const row of document.querySelectorAll<HTMLTableRowElement>('.home tbody tr')) {
+		const link = row.querySelector('a')!;
+		row.addEventListener('click', (event) => {
+			if (link.contains(event.target as Node) || String(getSelection())) return;
+			if (event.metaKey || event.ctrlKey || event.shiftKey) open(link.href);
+			else link.click();
+		});
+	}
 </script>
 
 <style>
@@ -412,6 +423,11 @@ const files = PATTERNS.map((pattern, index) => {
 	}
 	tbody tr:hover {
 		background: var(--office-shade);
+	}
+	@media (scripting: enabled) {
+		tbody tr {
+			cursor: pointer;
+		}
 	}
 
 	.staff {
