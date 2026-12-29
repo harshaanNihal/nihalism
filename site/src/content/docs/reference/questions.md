@@ -66,3 +66,7 @@ It is built and tested as a Claude Code plugin. The skills are plain Markdown, b
 ### Will it change my code without asking?
 
 A command you give a job to can edit your files, as far as your [permission mode](https://code.claude.com/docs/en/permission-modes) allows. If you want advice only, ask `pick` and say so.
+
+## Does anything track me?
+
+This website counts visits and a few clicks, such as copying the install lines, without cookies and without keeping anything in your browser. The counting is done by PostHog, in the EU. If your browser asks not to be tracked, nothing is counted. That is the website only: the plugin sends none of this.

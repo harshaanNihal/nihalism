@@ -25,6 +25,8 @@ export default defineConfig({
       description: 'Agent patterns as commands for Claude Code, a guide that usually says none, and a builder and checker who remember.',
       social: [{ icon: 'github', label: 'GitHub', href: REPO }],
       head: [
+        // Visit counting without cookies (public/analytics.js).
+        { tag: 'script', attrs: { src: '/nihalism/analytics.js', defer: true } },
         { tag: 'meta', attrs: { property: 'og:image', content: 'https://harshaannihal.github.io/nihalism/share.png' } },
         { tag: 'meta', attrs: { property: 'og:image:width', content: '1280' } },
         { tag: 'meta', attrs: { property: 'og:image:height', content: '640' } },
