@@ -110,6 +110,16 @@
 	color: var(--office-form);
 	box-shadow: -0.5rem 0 var(--office-ink), 0.5rem 0 var(--office-ink);
 }
+/* "Back" and the button beside it share a line. */
+.chooser-foot {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 2rem;
+	margin-top: 1.5rem;
+}
+.chooser-foot .chooser-again {
+	margin-top: 0;
+}
 @media (max-width: 48rem) {
 	.chooser-list {
 		columns: 1;

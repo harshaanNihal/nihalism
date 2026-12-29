@@ -32,6 +32,10 @@ const here = Astro.locals.starlightRoute.id === inWords;
 	];
 
 	class FormOfRequest extends HTMLElement {
+		// The step on show and the ones before it, for the way back.
+		current: number | Answer = 0;
+		past: (number | Answer)[] = [];
+
 		connectedCallback() {
 			this.setAttribute('role', 'group');
 			this.setAttribute('aria-label', 'Which pattern do I need?');
@@ -49,11 +53,23 @@ const here = Astro.locals.starlightRoute.id === inWords;
 		button(name: string, text: string, next: number | Answer, into: HTMLElement = this) {
 			const button = this.add('button', name, text, into);
 			button.type = 'button';
-			button.addEventListener('click', () => this.show(next));
+			button.addEventListener('click', () => {
+				this.past.push(this.current);
+				this.show(next);
+			});
 			return button;
 		}
 
+		back(into: HTMLElement) {
+			const button = this.add('button', 'chooser-again', 'Back', into);
+			button.type = 'button';
+			button.addEventListener('click', () => this.show(this.past.pop()!));
+		}
+
 		show(step: number | Answer, move = true) {
+			this.current = step;
+			// The first question has nothing before it, however one gets there.
+			if (step === 0) this.past = [];
 			const patterns: { name: string; symptom: string }[] = JSON.parse(this.dataset.patterns!);
 			this.replaceChildren();
 			// The step's number and its words are one element, so that focus reads both.
@@ -69,11 +85,16 @@ const here = Astro.locals.starlightRoute.id === inWords;
 					const row = this.add('div', 'chooser-row');
 					this.button('chooser-box', 'Yes', question.yes, row);
 					this.button('chooser-box', 'No', question.no, row);
+					if (this.past.length) this.back(this.add('div', 'chooser-foot'));
 				} else {
 					const list = this.add('ul', 'chooser-list');
 					for (const { name, symptom } of patterns) {
 						this.button('', symptom, { title: name, text: `${symptom}.`, command: name }, this.add('li', '', '', list));
 					}
+					const foot = this.add('div', 'chooser-foot');
+					this.back(foot);
+					// The same answer as for one who has never seen it go wrong.
+					this.button('chooser-again', 'None of these', QUESTIONS[2]!.no, foot);
 				}
 			} else {
 				label.textContent = 'Decision';
@@ -85,7 +106,9 @@ const here = Astro.locals.starlightRoute.id === inWords;
 					this.add('code', 'chooser-cmd', '/nihalism:', line).append(document.createElement('wbr'), step.command);
 					this.add('a', '', 'What it does', line).href = `${this.dataset.base}/commands/${step.command}/`;
 				}
-				this.button('chooser-again', 'Fill in another one', 0);
+				const foot = this.add('div', 'chooser-foot');
+				this.back(foot);
+				this.button('chooser-again', 'Fill in another one', 0, foot);
 			}
 			heading.tabIndex = -1;
 			if (!move) return;
