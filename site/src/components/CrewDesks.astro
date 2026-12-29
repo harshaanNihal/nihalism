@@ -3,38 +3,45 @@
 import { face } from '../office/face.mjs';
 ---
 
-<figure class="desks not-content">
-	<div class="desk builder">
-		<svg viewBox="-60 -62 120 124" aria-hidden="true" set:html={face(15)} />
-		<b>builder</b>
-		<span class="file">keeps its own notes in<br /><code>.claude/agent-memory/builder/</code></span>
-	</div>
-	<ul class="talk">
-		<li class="to-left">your request, word for word</li>
-		<li class="to-right">what changed</li>
-		<li class="to-left">the faults, at most twice</li>
-	</ul>
-	<div class="desk session">
-		<b>your session</b>
-		<span class="file">does small tasks itself and starts nobody</span>
-	</div>
-	<ul class="talk">
-		<li class="to-right">your request and the changed files</li>
-		<li class="to-left">the faults it found</li>
-	</ul>
-	<div class="desk checker">
-		<svg viewBox="-60 -62 120 124" aria-hidden="true" set:html={face(17)} />
-		<b>checker</b>
-		<span class="file">keeps its own notes in<br /><code>.claude/agent-memory/checker/</code></span>
-	</div>
-	<div class="shared"><b>CREW.md</b> <span>All three read it first. Your session writes in it.</span></div>
-</figure>
+<div class="drawing not-content">
+	<figure class="desks">
+		<div class="desk builder">
+			<svg viewBox="-60 -62 120 124" aria-hidden="true" set:html={face(15)} />
+			<b>builder</b>
+			<span class="file">keeps its own notes in<br /><code>.claude/agent-memory/builder/</code></span>
+		</div>
+		<ul class="talk">
+			<li class="to-left">your request, word for word</li>
+			<li class="to-right">what changed</li>
+			<li class="to-left">the faults, at most twice</li>
+		</ul>
+		<div class="desk session">
+			<b>your session</b>
+			<span class="file">does small tasks itself and starts nobody</span>
+		</div>
+		<ul class="talk">
+			<li class="to-right">your request and the changed files</li>
+			<li class="to-left">the faults it found</li>
+		</ul>
+		<div class="desk checker">
+			<svg viewBox="-60 -62 120 124" aria-hidden="true" set:html={face(17)} />
+			<b>checker</b>
+			<span class="file">keeps its own notes in<br /><code>.claude/agent-memory/checker/</code></span>
+		</div>
+		<div class="shared"><b>CREW.md</b> <span>All three read it first. Your session writes in it.</span></div>
+	</figure>
+</div>
 
 <style>
+	/* Narrow or wide goes by the drawing's own width, not the window's: the index takes its share of that. */
+	.drawing {
+		container-type: inline-size;
+		margin-block: 1.75rem;
+	}
 	.desks {
 		display: grid;
 		grid-template-columns: minmax(0, 10fr) minmax(0, 8fr) minmax(0, 7fr) minmax(0, 8fr) minmax(0, 10fr);
-		margin: 1.75rem 0;
+		margin: 0;
 		border: 2px solid var(--office-edge);
 		font-size: 0.875rem;
 		line-height: 1.35;
@@ -112,7 +119,7 @@ import { face } from '../office/face.mjs';
 		padding: 0.9rem;
 		border-top: 2px solid var(--office-edge);
 	}
-	@media (max-width: 40rem) {
+	@container (max-width: 40rem) {
 		.desks {
 			grid-template-columns: 1fr;
 		}

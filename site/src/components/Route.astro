@@ -39,6 +39,8 @@ const { steps } = Astro.props;
 		list-style: none;
 	}
 	.route {
+		/* Narrow or wide goes by the drawing's own width, not the window's: the index takes its share of that. */
+		container-type: inline-size;
 		margin-block: 1.75rem;
 		border: 2px solid var(--office-edge);
 		padding: 1.25rem;
@@ -128,7 +130,7 @@ const { steps } = Astro.props;
 	.route > li {
 		position: relative;
 	}
-	@media (max-width: 40rem) {
+	@container (max-width: 40rem) {
 		.row {
 			grid-template-columns: 1fr;
 		}
