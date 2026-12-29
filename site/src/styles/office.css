@@ -285,7 +285,6 @@ site-search dialog {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.pagination-links a,
 	.sidebar-content a {
 		transition: background-color 0.12s, color 0.12s;
 	}
