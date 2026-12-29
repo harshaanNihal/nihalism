@@ -31,19 +31,6 @@
 .chooser-none {
 	color: var(--office-stamp);
 }
-/* A decision against comes down like a stamp. It only shrinks into place, so it can be read all the way. */
-@media (prefers-reduced-motion: no-preference) {
-	.chooser-none .chooser-words {
-		display: inline-block;
-		transform-origin: left;
-		animation: chooser-stamp 0.16s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-	@keyframes chooser-stamp {
-		from {
-			transform: scale(1.08);
-		}
-	}
-}
 .chooser-text {
 	max-width: 40ch;
 	font-size: 1.1875rem;

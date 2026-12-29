@@ -27,6 +27,8 @@ const LINKS = [
 <script>
 	// A long path or command name may break after a slash or a colon, never inside a word.
 	for (const code of document.querySelectorAll('.sl-markdown-content :not(pre) > code')) {
+		// Not where it has parts of its own, such as the two install lines on the front page.
+		if (code.childElementCount) continue;
 		const parts = code.textContent!.split(/(?<=.[/:])(?=[^/:])/);
 		if (parts.length > 1) code.replaceChildren(...parts.flatMap((part, at) => (at ? [document.createElement('wbr'), part] : part)));
 	}
