@@ -73,7 +73,8 @@ const purpose = pattern >= 0 ? `${PATTERNS[pattern].symptom}.` : description;
 	}
 	h1 {
 		margin: 0.35rem 0 1rem;
-		font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4rem);
+		/* The window has the last word, so that large text doesn't split a long title. */
+		font-size: min(clamp(2.5rem, 1.6rem + 3.6vw, 4rem), 14vw);
 		font-weight: 800;
 		font-stretch: 62%;
 		line-height: 0.92;
@@ -94,11 +95,14 @@ const purpose = pattern >= 0 ? `${PATTERNS[pattern].symptom}.` : description;
 	}
 	@media (max-width: 36rem) {
 		.with-photo {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 		}
+		/* With large text the two of the crew shrink to stay side by side. */
 		.photos svg {
 			width: 6.5rem;
-			height: 7.25rem;
+			min-width: 0;
+			height: auto;
+			aspect-ratio: 104 / 116;
 		}
 	}
 </style>
