@@ -17,35 +17,41 @@ const shapes = [
 ];
 ---
 
-<div class="shapes not-content">
-	{
-		shapes.map(({ name, top, agents, bottom }) => (
-			<figure>
-				<figcaption>{name}</figcaption>
-				<svg viewBox={`0 0 ${WIDE} 264`} role="img" aria-label={`${name}: ${[...top, ...agents, ...bottom].map(({ text }) => text.join(' ')).join('; ')}`}>
-					{[...agents.map((agent) => under(top[0], agent)), ...agents.map((agent) => under(agent, bottom[0])), under(bottom[0], bottom[1])].map((d) => (
-						<path class="line" d={d} />
-					))}
-					{[...agents, ...bottom].map(({ x, y, w }) => <path class="tip" d={`M${x + w / 2 - 5} ${y - 8}h10l-5 7Z`} />)}
-					{[...top, ...agents, ...bottom].map(({ x, y, w, text, agent }) => (
-						<g class={agent ? 'agent' : ''}>
-							<rect x={x} y={y} width={w} height={HIGH} />
-							{text.map((line, index) => (
-								<text x={x + w / 2} y={y + HIGH / 2 + 4 + (index - (text.length - 1) / 2) * 14}>{line}</text>
-							))}
-						</g>
-					))}
-				</svg>
-			</figure>
-		))
-	}
+<div class="drawing not-content">
+	<div class="shapes">
+		{
+			shapes.map(({ name, top, agents, bottom }) => (
+				<figure>
+					<figcaption>{name}</figcaption>
+					<svg viewBox={`0 0 ${WIDE} 264`} role="img" aria-label={`${name}: ${[...top, ...agents, ...bottom].map(({ text }) => text.join(' ')).join('; ')}`}>
+						{[...agents.map((agent) => under(top[0], agent)), ...agents.map((agent) => under(agent, bottom[0])), under(bottom[0], bottom[1])].map((d) => (
+							<path class="line" d={d} />
+						))}
+						{[...agents, ...bottom].map(({ x, y, w }) => <path class="tip" d={`M${x + w / 2 - 5} ${y - 8}h10l-5 7Z`} />)}
+						{[...top, ...agents, ...bottom].map(({ x, y, w, text, agent }) => (
+							<g class={agent ? 'agent' : ''}>
+								<rect x={x} y={y} width={w} height={HIGH} />
+								{text.map((line, index) => (
+									<text x={x + w / 2} y={y + HIGH / 2 + 4 + (index - (text.length - 1) / 2) * 14}>{line}</text>
+								))}
+							</g>
+						))}
+					</svg>
+				</figure>
+			))
+		}
+	</div>
 </div>
 
 <style>
+	/* Narrow or wide goes by the drawing's own width, not the window's: the index takes its share of that. */
+	.drawing {
+		container-type: inline-size;
+		margin-block: 1.75rem;
+	}
 	.shapes {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
-		margin-block: 1.75rem;
 		border: 2px solid var(--office-edge);
 	}
 	figure {
@@ -92,13 +98,20 @@ const shapes = [
 	.tip {
 		fill: var(--office-ink);
 	}
-	@media (max-width: 40rem) {
+	@container (max-width: 40rem) {
 		.shapes {
 			grid-template-columns: 1fr;
 		}
 		figure + figure {
 			border-inline-start: 0;
 			border-top: 1px solid var(--office-rule);
+		}
+		/* One under the other they are narrower than the column, so they stand in its middle. */
+		figcaption {
+			text-align: center;
+		}
+		svg {
+			margin-inline: auto;
 		}
 	}
 </style>

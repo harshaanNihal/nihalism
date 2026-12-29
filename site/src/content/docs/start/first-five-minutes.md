@@ -37,6 +37,8 @@ The example is a tiny shop. Its checkout tries up to three times. Its payment pr
    node show-the-bug.mjs
    ```
 
+   It prints:
+
    ```text
    checkout order-1: card 4242 4242 4242 4242, amount 4200
    checkout order-1: attempt 1 failed, The payment provider took too long to answer

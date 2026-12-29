@@ -25,11 +25,11 @@ You need the [plugin installed](/nihalism/start/install/) and a project with som
 
 Your project now has three new files:
 
-```text
-CREW.md                      who is here, what all must know
-.claude/agents/builder.md    the builder
-.claude/agents/checker.md    the checker
-```
+| Path | What it is |
+| --- | --- |
+| `CREW.md` | Who is here, what all must know |
+| `.claude/agents/builder.md` | The builder |
+| `.claude/agents/checker.md` | The checker |
 
 ## Give it a task
 

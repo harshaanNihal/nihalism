@@ -16,7 +16,7 @@ const LINKS = [
 <div class:list={['bar', { 'has-menu': hasSidebar }]}>
 	<a class="name" href={`${base}/`} translate="no">nihalism</a>
 	<nav aria-label="Sections">
-		{LINKS.map(({ key, label, href, here }) => <a href={href} data-nav={key} data-here={here.test(id) ? '' : undefined}>{label}</a>)}
+		{LINKS.map(({ key, label, href, here }) => <a href={href} data-nav={key} aria-current={here.test(id) ? 'true' : undefined}>{label}</a>)}
 	</nav>
 	<NavPanel />
 	<div class="search print:hidden"><Search /></div>
@@ -25,16 +25,41 @@ const LINKS = [
 </div>
 
 <script>
-	// A table that is wider than a phone scrolls sideways, so the keyboard has to be able to reach it.
+	// A long path or command name may break after a slash or a colon, never inside a word.
+	for (const code of document.querySelectorAll('.sl-markdown-content :not(pre) > code')) {
+		const parts = code.textContent!.split(/(?<=.[/:])(?=[^/:])/);
+		if (parts.length > 1) code.replaceChildren(...parts.flatMap((part, at) => (at ? [document.createElement('wbr'), part] : part)));
+	}
+
+	// A table that is wider than a phone scrolls sideways, so the keyboard has to be able to reach it, and it says
+	// with a dashed edge that there is more.
+	const tables = document.querySelectorAll<HTMLElement>('.sl-markdown-content table');
+	const more = (table: HTMLElement) =>
+		table.toggleAttribute('data-more', table.scrollLeft + table.clientWidth < table.scrollWidth - 1);
 	const reach = () => {
-		for (const table of document.querySelectorAll<HTMLElement>('.sl-markdown-content table')) {
+		for (const table of tables) {
 			if (table.scrollWidth > table.clientWidth) table.tabIndex = 0;
 			else table.removeAttribute('tabindex');
+			more(table);
 		}
 	};
+	for (const table of tables) table.addEventListener('scroll', () => more(table), { passive: true });
 	reach();
 	document.fonts.ready.then(reach);
 	addEventListener('resize', reach);
+
+	// The index brings the page you are on into sight, once: on load, and in the phone's menu when it is first opened.
+	// Only the index scrolls, never the page. Where you can already see it, nothing moves.
+	const index = document.getElementById('starlight__sidebar');
+	const showPlace = () => {
+		const here = index?.querySelector('[aria-current="page"]');
+		if (!index || !here) return;
+		const box = index.getBoundingClientRect();
+		const at = here.getBoundingClientRect();
+		if (at.top < box.top || at.bottom > box.bottom) index.scrollTop += at.top - box.top - (box.height - at.height) / 2;
+	};
+	showPlace();
+	index?.addEventListener('toggle', showPlace, { once: true });
 </script>
 <style>
 	.bar {
@@ -61,8 +86,23 @@ const LINKS = [
 	.name {
 		font-stretch: 125%;
 		font-weight: 800;
-		font-size: 1.125rem;
-		margin-inline-end: auto;
+		/* With large text on a phone, the name shrinks before anything leaves the bar. */
+		font-size: min(1.125rem, 6vw);
+		min-width: 0;
+		/* Room beside the word for the focus ring. */
+		margin-inline: -8px auto;
+		padding-inline: 8px;
+	}
+	/* The links touch the top of the window, so their ring is drawn inside them. */
+	.bar a:focus-visible {
+		outline-offset: -3px;
+	}
+	/* On an inked tab, a line of paper keeps the red ring off the ink. */
+	nav a[data-open]:focus-visible {
+		box-shadow: inset 0 0 0 5px var(--office-form);
+	}
+	.search {
+		flex-shrink: 0;
 	}
 	nav a,
 	.hub,
@@ -74,11 +114,11 @@ const LINKS = [
 	/* The link whose panel is down stays inked, so the sheet hangs from it. */
 	nav a:hover,
 	nav a[data-open],
-	.hub:hover {
+	.bar a.hub:hover {
 		background: var(--office-ink);
 		color: var(--office-form);
 	}
-	nav a[data-here] {
+	nav a[aria-current] {
 		box-shadow: inset 0 -4px var(--office-ink);
 	}
 	.theme {
@@ -87,6 +127,7 @@ const LINKS = [
 	.search :global(button[data-open-modal]) {
 		border: 0;
 		background: none;
+		border-radius: 0;
 		padding: 0;
 		width: auto;
 		gap: 0.5rem;
@@ -106,11 +147,86 @@ const LINKS = [
 		.bar nav a + a {
 			display: none;
 		}
+		/* The search button is the whole cell, not only its icon. In px, so large text doesn't widen it. */
 		.search {
-			padding-inline-end: 0;
+			padding-inline: 0;
 		}
-		.has-menu .search {
+		.search :global(button[data-open-modal]) {
+			align-self: stretch;
+			justify-content: center;
+			height: auto;
+			min-width: 44px;
+			padding-inline-start: 1.125rem;
+		}
+		.has-menu .search :global(button[data-open-modal]) {
 			padding-inline-end: 0.75rem;
+		}
+		.search :global(button[data-open-modal]:focus-visible) {
+			outline-offset: -3px;
+		}
+	}
+	/* Neither works without JavaScript. */
+	@media (scripting: none) {
+		.bar > :is(.search, .theme) {
+			display: none;
+		}
+	}
+	/* Only the name is any use on paper. */
+	@media print {
+		.bar > :is(nav, .search, .hub, .theme) {
+			display: none;
+		}
+	}
+	/* 19rem is a phone's width only with large text. There the cells close up. */
+	@media (max-width: 19rem) {
+		nav a {
+			padding-inline: 12px;
+		}
+		.search :global(button[data-open-modal]),
+		.has-menu .search :global(button[data-open-modal]) {
+			padding-inline: 12px;
+		}
+	}
+	/*
+	 * The front page and the 404 have no menu to hold the theme button, so a phone gets it in the bar, as its icon.
+	 * The words stay for screen readers.
+	 */
+	@media screen and (max-width: 49.99rem) and (scripting: enabled) {
+		.bar:not(.has-menu) > .theme {
+			display: flex;
+			padding-inline: 0;
+		}
+		.bar:not(.has-menu) .search :global(button[data-open-modal]) {
+			padding-inline-end: 1.125rem;
+		}
+		.bar:not(.has-menu) .theme :global(theme-button),
+		.bar:not(.has-menu) .theme :global(button) {
+			align-self: stretch;
+		}
+		.bar:not(.has-menu) .theme :global(button) {
+			align-items: center;
+			justify-content: center;
+			min-width: 44px;
+			padding-inline-start: 1.125rem;
+		}
+		.bar:not(.has-menu) .theme :global(button:focus-visible) {
+			outline-offset: -3px;
+		}
+		.bar:not(.has-menu) .theme :global(.word) {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+	}
+	/* With large text there, the four cells close up further. */
+	@media screen and (max-width: 19rem) and (scripting: enabled) {
+		.bar:not(.has-menu) nav a,
+		.bar:not(.has-menu) .search :global(button[data-open-modal]),
+		.bar:not(.has-menu) .theme :global(button) {
+			padding-inline: 6px;
 		}
 	}
 </style>

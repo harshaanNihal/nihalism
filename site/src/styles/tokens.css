@@ -26,6 +26,29 @@
 	src: url(../fonts/courier-prime-700.woff2) format('woff2');
 }
 
+/*
+ * What text waits in until Archivo arrives: a font of this computer as wide as Archivo at the same stretch, so that
+ * little moves then. Arial Narrow stands in for the tall headings only; for running text it is far too narrow.
+ */
+@font-face {
+	font-family: 'Archivo stand-in';
+	font-weight: 400 900;
+	font-stretch: 50% 85%;
+	src: local('Arial Narrow Bold'), local('ArialNarrow-Bold');
+}
+@font-face {
+	font-family: 'Archivo stand-in';
+	font-weight: 400 500;
+	font-stretch: 86% 150%;
+	src: local('Arial'), local('ArialMT');
+}
+@font-face {
+	font-family: 'Archivo stand-in';
+	font-weight: 600 900;
+	font-stretch: 86% 150%;
+	src: local('Arial Bold'), local('Arial-BoldMT');
+}
+
 :root {
 	color-scheme: light;
 
@@ -43,7 +66,7 @@
 	--office-photo-paper: light-dark(#eaf1e6, #edf1fc);
 	--office-photo-ink: light-dark(#1c2b24, #0d1530);
 
-	--office-font: 'Archivo', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+	--office-font: 'Archivo', 'Archivo stand-in', Arial, 'Helvetica Neue', sans-serif;
 	--office-typewriter: 'Courier Prime', 'Courier New', Courier, monospace;
 }
 
@@ -115,4 +138,11 @@
 	--sl-nav-pad-y: 0rem;
 	--sl-nav-pad-x: 1.25rem;
 	--sl-content-pad-x: 1.25rem;
+}
+
+/* With large text on a phone, the bar and the menu button stand closer to the edges. */
+@media (max-width: 19rem) {
+	:root {
+		--sl-nav-pad-x: 12px;
+	}
 }

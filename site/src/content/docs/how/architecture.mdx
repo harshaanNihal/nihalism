@@ -10,22 +10,18 @@ The plugin is a set of text files and one script. It has 17 skills. A [skill](ht
 
 ## What is in the plugin
 
-```text
-.claude-plugin/
-  plugin.json             name, version, description
-  marketplace.json        lets Claude Code install it from GitHub
-skills/
-  pick/
-    SKILL.md              the guide
-    references/video.md   where the patterns come from
-  crew/
-    SKILL.md              the crew command
-    references/members.md templates for the members and CREW.md
-    scripts/timesheet.mjs who worked, and how much
-  <pattern>/              15 folders, one for each pattern
-    SKILL.md              the command
-    references/your-app.md notes for building it into your app
-```
+| Path | What it is |
+| --- | --- |
+| `.claude-plugin/plugin.json` | Name, version, description |
+| `.claude-plugin/marketplace.json` | Lets Claude Code install it from GitHub |
+| `skills/pick/SKILL.md` | The guide |
+| `skills/pick/references/video.md` | Where the patterns come from |
+| `skills/crew/SKILL.md` | The crew command |
+| `skills/crew/references/members.md` | Templates for the members and `CREW.md` |
+| `skills/crew/scripts/timesheet.mjs` | Who worked, and how much |
+| `skills/<pattern>/` | 15 folders, one for each pattern |
+| `skills/<pattern>/SKILL.md` | The command |
+| `skills/<pattern>/references/your-app.md` | Notes for building it into your app |
 
 The repository also holds the tests, an example and the exam report. See [files](/nihalism/reference/files/).
 
