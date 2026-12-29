@@ -34,6 +34,8 @@
 	font-family: 'Archivo stand-in';
 	font-weight: 400 900;
 	font-stretch: 50% 85%;
+	/* Archivo is narrower still at the headings' stretch. */
+	size-adjust: 85%;
 	src: local('Arial Narrow Bold'), local('ArialNarrow-Bold');
 }
 @font-face {
