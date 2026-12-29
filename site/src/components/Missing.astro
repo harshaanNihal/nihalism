@@ -7,7 +7,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 	<div class="photo"><span class="stamp">Never worked here</span></div>
 	<div>
 		<p class="typed">There is no page at this address, and nobody remembers one.</p>
-		<p>The search at the top looks through every page.</p>
+		<p class="find">The search at the top looks through every page.</p>
 		<a href={`${base}/`}>Go to the front page</a>
 	</div>
 </div>
@@ -45,6 +45,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 		text-align: center;
 		color: var(--office-stamp);
 		transform: rotate(-9deg);
+	}
+	/* The search isn't there without JavaScript. */
+	@media (scripting: none) {
+		.find {
+			display: none;
+		}
 	}
 	/* It comes down once, as the stamps on the front page do. */
 	@media (prefers-reduced-motion: no-preference) {
