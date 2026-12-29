@@ -83,6 +83,12 @@
 .chooser-box:is(:hover, :focus-visible)::before {
 	background-size: 1.25rem 1.25rem;
 }
+/* The ink spreads from the middle of the box. */
+@media (prefers-reduced-motion: no-preference) {
+	.chooser-box:is(:hover, :focus-visible)::before {
+		transition: background-size 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+}
 .chooser-again {
 	margin-top: 1.5rem;
 	padding: 0.25rem 0;

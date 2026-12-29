@@ -369,8 +369,18 @@ const files = PATTERNS.map((pattern, index) => {
 		clip-path: polygon(0 52%, 12% 44%, 34% 72%, 88% 0, 100% 7%, 36% 100%);
 		opacity: 0;
 	}
-	.tick:is(:hover, :focus-visible) i::after {
+	.tick:is(:hover, :focus-visible, :active) i::after {
 		opacity: 1;
+	}
+	/* The pen draws the tick from left to right. Letting go takes it away at once. */
+	@media (prefers-reduced-motion: no-preference) {
+		.tick i::after {
+			mask: linear-gradient(currentColor 0 0) left / 0 100% no-repeat;
+		}
+		.tick:is(:hover, :focus-visible, :active) i::after {
+			mask-size: 100% 100%;
+			transition: mask-size 0.16s linear;
+		}
 	}
 
 	.drawer {
