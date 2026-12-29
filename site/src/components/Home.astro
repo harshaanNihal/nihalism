@@ -16,7 +16,8 @@ const files = PATTERNS.map((pattern, index) => {
 	return {
 		...pattern,
 		style: {
-			left: `${(lower ? 60 + place * 158 : place * 143.5) / 12.4}%`,
+			// Spread over the drawer's own width, so that the last file of a row never leaves it.
+			left: lower ? `calc(60px + (100% - 296px) * ${place} / 6)` : `calc((100% - 236px) * ${place} / 7)`,
 			top: `${(lower ? 318 : 0) + DROP[place]}px`,
 			'--tilt': `${TILT[(index * 3) % 8]}deg`,
 		},
@@ -28,14 +29,18 @@ const files = PATTERNS.map((pattern, index) => {
 <div class="home not-content">
 	<section class="sheet hero" aria-labelledby="_top">
 		<div class="head"><span>Notice to all staff</span><span>For Claude Code</span></div>
-		<div class="cell title"><h1 id="_top">Fifteen applied. None were needed.</h1></div>
+		<div class="cell title"><h1 id="_top"><span>Fifteen applied.</span> <span>None were needed.</span></h1></div>
 		<div class="cell">
 			<p class="field">What this is</p>
 			<p class="typed">Fifteen agent patterns as fifteen commands, and a guide that will usually tell you that you need none of them.</p>
 		</div>
 		<div class="cell">
-			<p class="field">To install, in your terminal</p>
-			<code class="typed command">claude plugin marketplace add harshaanNihal/nihalism<br />claude plugin install nihalism@nihalism</code>
+			<div class="install">
+				<p class="field">To install, in your terminal</p>
+				<button type="button" class="copy" hidden>Copy</button>
+			</div>
+			<code class="typed command"><span>claude plugin marketplace add harshaanNihal/nihalism</span><span>claude plugin install nihalism@nihalism</span></code>
+			<p class="copy-note sr-only" role="status"></p>
 		</div>
 		<div class="cell">
 			<p class="field">Please tick one</p>
@@ -49,7 +54,8 @@ const files = PATTERNS.map((pattern, index) => {
 			files.map(({ name, symptom, style, turn }, index) => (
 				<article class="file no" style={style} data-turn={turn}>
 					<svg viewBox="-60 -62 120 124" aria-hidden="true" set:html={face(index)} />
-					<h2>{name.replaceAll('-', ' ')}</h2>
+					{/* Not a Tab stop: the table below has all fifteen for the keyboard. */}
+					<h2><a href={`${base}/commands/${name}/`} tabindex="-1">{name.replaceAll('-', ' ')}</a></h2>
 					<p class="typed">{symptom}</p>
 					<span class="stamp">Not needed</span>
 				</article>
@@ -70,6 +76,26 @@ const files = PATTERNS.map((pattern, index) => {
 			<p class="typed">Use none of them. One model call, with the whole policy in the system prompt.</p>
 		</div>
 	</section>
+	<script>
+		// The plans are crossed out as the sentence is first seen. Where that moment has gone by, or without this
+		// script, they are crossed out already.
+		const memo = document.querySelector<HTMLElement>('.home .memo')!;
+		const plans = memo.querySelectorAll<HTMLElement>('s');
+		if (!matchMedia('(prefers-reduced-motion: reduce)').matches && memo.getBoundingClientRect().top > innerHeight) {
+			plans.forEach((plan, index) => plan.style.setProperty('--wait', `${index * 130}ms`));
+			memo.classList.add('unstruck');
+			const seen = new IntersectionObserver(
+				([entry]) => {
+					if (!entry!.isIntersecting) return;
+					memo.classList.add('struck');
+					seen.disconnect();
+				},
+				// All that is above the window counts as seen, so a jump past the sentence crosses them out too.
+				{ rootMargin: '100000px 0px -15% 0px', threshold: 0.6 },
+			);
+			seen.observe(plans[0]!.parentElement!);
+		}
+	</script>
 
 	<section class="sheet split" id="request">
 		<div class="cell">
@@ -113,27 +139,28 @@ const files = PATTERNS.map((pattern, index) => {
 			<svg viewBox="-60 -62 120 124" aria-hidden="true" set:html={face(17)} />
 			<div><h3>checker</h3><p class="typed">Gets your request and the result, and not the builder's opinion of it.</p></div>
 		</div>
-		<dl class="figures remembered">
-			<div><dt>of 10 crews still knew in the next session what they had been told in passing</dt><dd>10</dd></div>
-			<div><dt>of 10 teams set up by plain Claude</dt><dd>1</dd></div>
-			<div><dt>of 10 single sessions, for a fifth of the cost</dt><dd>0</dd></div>
-		</dl>
+		<ul class="figures">
+			<li><strong>10</strong> <span>of 10 crews still knew in the next session what they had been told in passing</span></li>
+			<li><strong>1</strong> <span>of 10 teams set up by plain Claude</span></li>
+			<li><strong>0</strong> <span>of 10 single sessions, for a fifth of the cost</span></li>
+		</ul>
 		<p class="caveat">One small project, one model, and a test written together with the command. <a href={`${base}/proof/smaller-tests/`}>How it was tested</a></p>
 		<a class="more" href={`${base}/crew/your-first-crew/`}>Start a crew</a>
 	</section>
 
 	<section class="sheet">
 		<div class="cell"><h2>Does it help? Not measurably.</h2></div>
-		<dl class="figures">
-			<div><dt>of 80 jobs right without the plugin</dt><dd>77</dd></div>
-			<div><dt>of 80 right with it. A difference this small can be chance</dt><dd>80</dd></div>
-			<div><dt>more cost for each job</dt><dd>21%</dd></div>
-		</dl>
+		<ul class="figures">
+			<li><strong>77</strong> <span>of 80 jobs right without the plugin</span></li>
+			<li><strong>80</strong> <span>of 80 right with it. A difference this small can be chance</span></li>
+			<li><strong>21%</strong> <span>more cost for each job</span></li>
+		</ul>
 		<a class="more" href={`${base}/proof/exam/`}>Read the exam</a>
 	</section>
 
 	<footer>
 		<span>MIT license. The idea for the crew comes from <a href={`${base}/crew/next-to-squad/`}>Squad</a>.</span>
+		<a href="https://github.com/harshaanNihal/nihalism">GitHub</a>
 	</footer>
 </div>
 
@@ -141,11 +168,41 @@ const files = PATTERNS.map((pattern, index) => {
 	// The stamps come down one after the other while the drawer passes. Without this script they are all down.
 	class ApplicantDrawer extends HTMLElement {
 		connectedCallback() {
+			const fit = () => {
+				// With large text the files can't overlap and stay readable, so they stand in one row.
+				this.classList.toggle('row', parseFloat(getComputedStyle(document.documentElement).fontSize) > 17);
+				// Only the row scrolls, so only then does the keyboard need to stop here.
+				if (getComputedStyle(this).overflowX === 'auto') this.tabIndex = 0;
+				else this.removeAttribute('tabindex');
+			};
+			fit();
+			addEventListener('resize', fit);
 			if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 			const files = [...this.querySelectorAll<HTMLElement>('.file')];
+			// In the sideways row most files are off the screen, so each is stamped as its stamp's place comes into view.
+			const row = () => getComputedStyle(this).overflowX === 'auto';
+			const arrivals = new IntersectionObserver(
+				(seen) => seen.forEach((entry) => entry.isIntersecting && entry.target.parentElement!.classList.add('no')),
+				// The stamp and not the file, which a short window with large text never shows enough of.
+				{ threshold: 0.6 },
+			);
+			const watch = () => {
+				arrivals.disconnect();
+				if (row()) files.forEach((file) => arrivals.observe(file.querySelector('.stamp')!));
+			};
+			// A stamp already on the screen stays, so that it doesn't come down twice.
+			if (row()) {
+				for (const file of files) {
+					const { top, left } = file.querySelector('.stamp')!.getBoundingClientRect();
+					if (top > innerHeight || left > innerWidth) file.classList.remove('no');
+				}
+			}
+			addEventListener('resize', watch);
+			watch();
 			let waiting = false;
 			const stamp = () => {
 				waiting = false;
+				if (row()) return;
 				const { top, height } = this.getBoundingClientRect();
 				const seen = (innerHeight * 0.86 - top) / (height * 0.95);
 				for (const file of files) file.classList.toggle('no', seen * 16 > Number(file.dataset.turn) + 1);
@@ -160,6 +217,42 @@ const files = PATTERNS.map((pattern, index) => {
 		}
 	}
 	customElements.define('applicant-drawer', ApplicantDrawer);
+
+	// The whole row opens its command, as its shading promises. Done here rather than by stretching the link,
+	// which Safari can't keep inside a table row, so that the words can still be selected.
+	for (const row of document.querySelectorAll<HTMLTableRowElement>('.home tbody tr')) {
+		const link = row.querySelector('a')!;
+		row.addEventListener('click', (event) => {
+			if (link.contains(event.target as Node) || String(getSelection())) return;
+			if (event.metaKey || event.ctrlKey || event.shiftKey) open(link.href);
+			else link.click();
+		});
+	}
+</script>
+
+<script>
+	// "Copy" takes both commands. The button is there only when this script is.
+	const copy = document.querySelector<HTMLButtonElement>('.home .copy')!;
+	const note = document.querySelector<HTMLElement>('.home .copy-note')!;
+	const commands = document.querySelector<HTMLElement>('.home .command')!;
+	let timer = 0;
+	copy.hidden = false;
+	copy.addEventListener('click', async () => {
+		clearTimeout(timer);
+		note.textContent = '';
+		let done = true;
+		try {
+			await navigator.clipboard.writeText([...commands.children].map((line) => line.textContent).join('\n'));
+		} catch {
+			done = false;
+			getSelection()?.selectAllChildren(commands);
+		}
+		copy.textContent = done ? 'Copied' : 'Not copied';
+		// A success is told by the button; a refusal also says what to do, where everyone can see it.
+		note.classList.toggle('sr-only', done);
+		note.textContent = done ? 'Copied' : 'The browser refused to copy. Both lines are selected: copy them by hand.';
+		timer = window.setTimeout(() => (copy.textContent = 'Copy'), 2000);
+	});
 </script>
 
 <style>
@@ -169,7 +262,7 @@ const files = PATTERNS.map((pattern, index) => {
 		line-height: 1.45;
 		color: var(--office-ink);
 	}
-	:is(h1, h2, h3, p, dl, dd) {
+	:is(h1, h2, h3, p, ul) {
 		margin: 0;
 	}
 	:is(h1, h2) {
@@ -236,6 +329,44 @@ const files = PATTERNS.map((pattern, index) => {
 		line-height: 1.7;
 		overflow-wrap: anywhere;
 	}
+	.install {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		column-gap: 1rem;
+	}
+	/* A small printed box at the end of the label's line. No display here: it would undo "hidden". */
+	.copy {
+		margin-block: -0.25rem 0.4rem;
+		min-width: 6rem;
+		padding: 0.15rem 0.6rem;
+		border: 2px solid var(--office-ink);
+		background: none;
+		font: inherit;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		color: var(--office-ink);
+		cursor: pointer;
+	}
+	.copy:is(:hover, :active) {
+		background: var(--office-ink);
+		color: var(--office-form);
+	}
+	.copy-note {
+		margin-top: 0.6rem;
+		font-size: 0.875rem;
+	}
+	@media print {
+		.copy {
+			visibility: hidden;
+		}
+	}
+	/* Each command is a block, and what wraps hangs under it, so two never read as three. */
+	.command span {
+		display: block;
+		padding-inline-start: 1.2em;
+		text-indent: -1.2em;
+	}
 	.head {
 		grid-column: 1 / -1;
 		display: flex;
@@ -248,6 +379,10 @@ const files = PATTERNS.map((pattern, index) => {
 	h1 {
 		font-size: clamp(3.5rem, 8.4vw, 8rem);
 		line-height: 0.86;
+	}
+	/* One sentence a line. */
+	h1 span {
+		display: block;
 	}
 	.tick {
 		display: flex;
@@ -275,8 +410,18 @@ const files = PATTERNS.map((pattern, index) => {
 		clip-path: polygon(0 52%, 12% 44%, 34% 72%, 88% 0, 100% 7%, 36% 100%);
 		opacity: 0;
 	}
-	.tick:is(:hover, :focus-visible) i::after {
+	.tick:is(:hover, :focus-visible, :active) i::after {
 		opacity: 1;
+	}
+	/* The pen draws the tick from left to right. Letting go takes it away at once. */
+	@media (prefers-reduced-motion: no-preference) {
+		.tick i::after {
+			mask: linear-gradient(currentColor 0 0) left / 0 100% no-repeat;
+		}
+		.tick:is(:hover, :focus-visible, :active) i::after {
+			mask-size: 100% 100%;
+			transition: mask-size 0.16s linear;
+		}
 	}
 
 	.drawer {
@@ -292,10 +437,12 @@ const files = PATTERNS.map((pattern, index) => {
 		padding: 12px;
 		border: 2px solid var(--office-edge);
 		background: var(--office-form);
+		z-index: 0;
 		transform: rotate(var(--tilt));
 	}
 	.file:hover {
-		z-index: 1;
+		/* Below the bar at the top, which is 10. */
+		z-index: 5;
 		transform: translateY(-26px);
 	}
 	.file svg {
@@ -307,12 +454,44 @@ const files = PATTERNS.map((pattern, index) => {
 		background: var(--office-photo);
 		color: var(--office-photo-ink);
 	}
+	/* The face blinks once when its file is lifted. The eyes are the last path of the drawing. */
+	@media (prefers-reduced-motion: no-preference) and (min-width: 56.01rem) {
+		.drawer:not(.row) .file:hover svg :global(g > path:last-child) {
+			transform-box: fill-box;
+			transform-origin: center;
+			animation: blink 0.18s 0.3s;
+		}
+		@keyframes blink {
+			50% {
+				transform: scaleY(0.1);
+			}
+		}
+	}
 	.file h2 {
 		margin: 10px 0 6px;
 		font-size: 1.4375rem;
 		font-stretch: 75%;
 		line-height: 1;
 		letter-spacing: 0;
+	}
+	/* The whole file is the link in its title. */
+	.file h2 a {
+		color: inherit;
+		text-decoration: none;
+	}
+	.file h2 a::after {
+		content: '';
+		position: absolute;
+		inset: -2px;
+		z-index: 1;
+	}
+	.file:hover h2 a {
+		text-decoration: underline 2px;
+		text-underline-offset: 0.15em;
+	}
+	/* The space a lifted file leaves is part of the link too. */
+	.drawer:not(.row) .file:hover h2 a::after {
+		inset: -2px -10px -32px;
 	}
 	.file p {
 		font-size: 0.90625rem;
@@ -331,10 +510,13 @@ const files = PATTERNS.map((pattern, index) => {
 		white-space: nowrap;
 		color: var(--office-stamp);
 		transform: rotate(-9deg);
-		visibility: hidden;
+		/* A click on the stamp is a click on the file. */
+		pointer-events: none;
+		/* Not yet stamped is only unseen: a screen reader reads it from the start. */
+		opacity: 0;
 	}
 	.no .stamp {
-		visibility: visible;
+		opacity: 1;
 	}
 
 	.split {
@@ -354,6 +536,18 @@ const files = PATTERNS.map((pattern, index) => {
 	}
 	.memo s {
 		text-decoration: line-through 3px var(--office-stamp);
+	}
+	/* While the pen is at work the line is a background instead, which can grow and runs on over a line break.
+	   On paper and in forced colours, where a background may be dropped, the plans are simply crossed out. */
+	@media screen and (forced-colors: none) {
+		.memo.unstruck s {
+			text-decoration-color: transparent;
+			background: linear-gradient(var(--office-stamp), var(--office-stamp)) no-repeat 0 44% / 0 3px;
+		}
+		.memo.struck s {
+			background-size: 100% 3px;
+			transition: background-size 0.22s linear var(--wait);
+		}
 	}
 
 	table {
@@ -388,6 +582,11 @@ const files = PATTERNS.map((pattern, index) => {
 	}
 	tbody tr:hover {
 		background: var(--office-shade);
+	}
+	@media (scripting: enabled) {
+		tbody tr {
+			cursor: pointer;
+		}
 	}
 
 	.staff {
@@ -430,21 +629,22 @@ const files = PATTERNS.map((pattern, index) => {
 	.figures {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
+		padding: 0;
+		list-style: none;
 	}
-	.figures > div {
-		display: flex;
-		flex-direction: column-reverse;
-		justify-content: flex-end;
+	.figures > li {
 		padding: 1.25rem;
 		border-top: var(--line);
 	}
-	.figures > div + div {
+	.figures > li + li {
 		border-inline-start: var(--line);
 	}
-	.figures dt {
+	.figures span {
+		display: block;
 		max-width: 26ch;
 	}
-	.figures dd {
+	.figures strong {
+		display: block;
 		font-size: clamp(4.5rem, 9vw, 7rem);
 		font-weight: 800;
 		font-stretch: 62%;
@@ -485,12 +685,54 @@ const files = PATTERNS.map((pattern, index) => {
 		color: inherit;
 	}
 
+	/* In the drawer the files overlap, so a name wraps inside the strip that shows and the stamp sits at the foot. */
+	@media (min-width: 56.01rem) {
+		.drawer {
+			container-type: inline-size;
+			height: 664px;
+		}
+		.file {
+			height: 320px;
+		}
+		.file:nth-child(n + 9) {
+			margin-top: 22px;
+		}
+		.file:not(:nth-child(8), :nth-child(15)) h2 {
+			/* The strip that shows, less the padding. */
+			max-width: calc((100cqi - 236px) / 7 - 16px);
+			font-size: min(1.4375rem, 1.85cqi);
+			/* A long word loses a letter under the next file; it never breaks in two. */
+			overflow-wrap: normal;
+		}
+		/* The stamp shrinks with the strip that shows. */
+		/* The space a lifted file leaves still counts as the file, or a pointer near its foot makes it shake. */
+		.drawer:not(.row) .file:hover::after {
+			content: '';
+			position: absolute;
+			inset: 100% -10px -32px;
+		}
+		.stamp {
+			top: auto;
+			bottom: 10px;
+			left: 5px;
+			padding: 0.28em 0.32em 0.2em;
+			border-width: max(2px, 0.14em);
+			font-size: min(1.5625rem, 2cqi);
+		}
+		/* In a narrow drawer the names are set tighter. */
+		@container (max-width: 68rem) {
+			.file h2 {
+				font-stretch: 62%;
+			}
+		}
+	}
 	@media (max-width: 56rem) {
 		.hero,
 		.split,
 		.staff,
 		.figures {
-			grid-template-columns: 1fr;
+			/* minmax, so that a long word can't widen the column past the sheet. */
+			grid-template-columns: minmax(0, 1fr);
 		}
 		.hero .title {
 			grid-row: auto;
@@ -499,7 +741,7 @@ const files = PATTERNS.map((pattern, index) => {
 		.hero .cell + .cell,
 		.split > * + *,
 		.member + .member,
-		.figures > div + div {
+		.figures > li + li {
 			border-inline-start: 0;
 		}
 		.split > * + * {
@@ -515,16 +757,84 @@ const files = PATTERNS.map((pattern, index) => {
 			margin-inline: -1.25rem;
 			padding: 14px 1.25rem;
 			overflow-x: auto;
+			/* A stamp on its way down is bigger than its file, and must not make the row scroll up and down. */
+			overflow-y: hidden;
 		}
 		.file {
 			position: relative;
 			left: auto !important;
 			top: auto !important;
 			flex: none;
+			display: flex;
+			flex-direction: column;
+			width: min(14.75rem, 82vw);
+			height: auto;
+			min-height: 18.75rem;
 			transform: none;
 		}
 		.file:hover {
 			transform: none;
+		}
+		.file h2 {
+			font-size: min(1.4375rem, 9vw);
+		}
+		.file p {
+			margin-bottom: 1rem;
+		}
+		.stamp {
+			position: static;
+			align-self: flex-start;
+			/* The tilt reaches below and beside the box. */
+			margin: auto 0 0.2em 0.1em;
+		}
+	}
+	/* Large text: the script sets .row, and the drawer is the same sideways row at any width. */
+	.drawer.row {
+		display: flex;
+		gap: 12px;
+		height: auto;
+		margin-inline: -1.25rem;
+		padding: 14px 1.25rem;
+		overflow-x: auto;
+		overflow-y: hidden;
+	}
+	.drawer.row .file {
+		position: relative;
+		left: auto !important;
+		top: auto !important;
+		flex: none;
+		display: flex;
+		flex-direction: column;
+		width: min(14.75rem, 82vw);
+		height: auto;
+		min-height: 18.75rem;
+		margin-top: 0;
+		transform: none;
+	}
+	.drawer.row .file h2 {
+		max-width: none;
+		font-size: min(1.4375rem, 9vw);
+		font-stretch: 75%;
+		overflow-wrap: anywhere;
+	}
+	.drawer.row .file p {
+		margin-bottom: 1rem;
+	}
+	.drawer.row .stamp {
+		position: static;
+		align-self: flex-start;
+		margin: auto 0 0.2em 0.1em;
+		padding: 7px 8px 5px;
+		border-width: 3.5px;
+		font-size: 1.5625rem;
+	}
+	/* From here each sentence fits on one line, sized by the cell it is in. */
+	@media (min-width: 36rem) {
+		.hero .title {
+			container-type: inline-size;
+		}
+		.hero h1 {
+			font-size: min(8rem, 19vw, 15.9cqi);
 		}
 	}
 	@media (max-width: 36rem) {
@@ -545,9 +855,71 @@ const files = PATTERNS.map((pattern, index) => {
 			height: 7.25rem;
 		}
 	}
+	/* 22rem is a 352px phone, or a wider one with large text. */
+	@media (max-width: 22rem) {
+		.hero .command {
+			font-size: 0.8125rem;
+		}
+	}
+	@media (max-width: 19rem) {
+		.install {
+			flex-wrap: wrap;
+		}
+		.cell,
+		.hero .cell,
+		.hero .title,
+		.head,
+		:is(th, td),
+		.member,
+		.figures > li,
+		.caveat,
+		.more {
+			padding-inline: 0.75rem;
+		}
+		h2 {
+			font-size: min(2.5rem, 12vw);
+			overflow-wrap: anywhere;
+		}
+		/* Two columns would be a few letters wide each, so a row is one above the other. */
+		:is(table, tbody, tr, th, td) {
+			display: block;
+		}
+		thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+		:is(th, td) {
+			overflow-wrap: anywhere;
+		}
+		td + td {
+			border-top: 0;
+			border-inline-start: 0;
+			padding-top: 0;
+		}
+		.member {
+			flex-wrap: wrap;
+		}
+		.figures strong {
+			font-size: min(4.5rem, 28vw);
+		}
+		.command span {
+			padding-inline-start: 0;
+			text-indent: 0;
+		}
+		.command span + span {
+			margin-top: 0.75em;
+		}
+	}
 	@media (prefers-reduced-motion: no-preference) {
+		/* A file that is let go stays on top while it comes down. */
 		.file {
-			transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+			transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), z-index 0.3s linear;
+		}
+		.file:hover {
+			transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), z-index 0s;
 		}
 		.no .stamp {
 			animation: hit 0.22s cubic-bezier(0.3, 0, 0.2, 1);
@@ -557,6 +929,71 @@ const files = PATTERNS.map((pattern, index) => {
 				opacity: 0;
 				transform: rotate(-9deg) scale(2.1);
 			}
+		}
+	}
+	/* On paper nothing can be lifted or scrolled: the files lie in a grid, all stamped. */
+	@media print {
+		.drawer,
+		.drawer.row {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 0.75rem;
+			height: auto;
+			margin: 0 0 3.5rem;
+			padding: 0;
+			overflow: visible;
+		}
+		.drawer .file,
+		.drawer.row .file {
+			position: static;
+			display: flex;
+			flex-direction: column;
+			width: auto;
+			height: auto;
+			min-height: 0;
+			margin: 0;
+			transform: none;
+			transition: none;
+		}
+		.drawer .file h2 a::after {
+			content: none;
+		}
+		.drawer .file h2,
+		.drawer.row .file h2 {
+			max-width: none;
+			font-size: 1.25rem;
+		}
+		.drawer .file p,
+		.drawer.row .file p {
+			margin-bottom: 1rem;
+		}
+		.drawer .stamp,
+		.drawer.row .stamp {
+			position: static;
+			align-self: flex-start;
+			margin: auto 0 0.2em 0.1em;
+			font-size: 1.25rem;
+			opacity: 1;
+			animation: none;
+		}
+		/* Side by side again, so that each of these sheets fits on a page. */
+		.staff {
+			grid-template-columns: 1fr 1fr;
+		}
+		.figures {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.member + .member,
+		.figures > li + li {
+			border-inline-start: var(--line);
+		}
+		/* The table's sheet is longer than a page, so only its rows stay whole. */
+		.sheet:not(:has(table)),
+		.file,
+		.member,
+		.figures > li,
+		tr {
+			break-inside: avoid;
 		}
 	}
 </style>
