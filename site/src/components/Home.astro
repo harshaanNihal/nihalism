@@ -143,8 +143,13 @@ const files = PATTERNS.map((pattern, index) => {
 	// The stamps come down one after the other while the drawer passes. Without this script they are all down.
 	class ApplicantDrawer extends HTMLElement {
 		connectedCallback() {
-			// With large text the files can't overlap and stay readable, so they stand in one row.
-			const fit = () => this.classList.toggle('row', parseFloat(getComputedStyle(document.documentElement).fontSize) > 17);
+			const fit = () => {
+				// With large text the files can't overlap and stay readable, so they stand in one row.
+				this.classList.toggle('row', parseFloat(getComputedStyle(document.documentElement).fontSize) > 17);
+				// Only the row scrolls, so only then does the keyboard need to stop here.
+				if (getComputedStyle(this).overflowX === 'auto') this.tabIndex = 0;
+				else this.removeAttribute('tabindex');
+			};
 			fit();
 			addEventListener('resize', fit);
 			if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
