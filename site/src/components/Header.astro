@@ -35,6 +35,19 @@ const LINKS = [
 	reach();
 	document.fonts.ready.then(reach);
 	addEventListener('resize', reach);
+
+	// The index brings the page you are on into sight, once: on load, and in the phone's menu when it is first opened.
+	// Only the index scrolls, never the page. Where you can already see it, nothing moves.
+	const index = document.getElementById('starlight__sidebar');
+	const showPlace = () => {
+		const here = index?.querySelector('[aria-current="page"]');
+		if (!index || !here) return;
+		const box = index.getBoundingClientRect();
+		const at = here.getBoundingClientRect();
+		if (at.top < box.top || at.bottom > box.bottom) index.scrollTop += at.top - box.top - (box.height - at.height) / 2;
+	};
+	showPlace();
+	index?.addEventListener('toggle', showPlace, { once: true });
 </script>
 <style>
 	.bar {
