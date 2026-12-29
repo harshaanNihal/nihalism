@@ -49,11 +49,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 		show(step: number | Answer, move = true) {
 			const patterns: { name: string; symptom: string }[] = JSON.parse(this.dataset.patterns!);
 			this.replaceChildren();
-			let heading: HTMLElement;
+			// The step's number and its words are one element, so that focus reads both.
+			const heading = this.add('p', 'chooser-ask');
+			const label = this.add('span', 'chooser-step', '', heading);
+			heading.append(' ');
+			const words = this.add('span', 'chooser-words', '', heading);
 			if (typeof step === 'number') {
-				this.add('p', 'chooser-step', `Question ${step + 1}`);
 				const question = QUESTIONS[step];
-				heading = this.add('p', 'chooser-ask', question?.ask ?? 'What went wrong?');
+				label.textContent = `Question ${step + 1}`;
+				words.textContent = question?.ask ?? 'What went wrong?';
 				if (question) {
 					const row = this.add('div', 'chooser-row');
 					this.button('chooser-box', 'Yes', question.yes, row);
@@ -65,13 +69,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 					}
 				}
 			} else {
-				this.add('p', 'chooser-step', 'Decision');
-				heading = this.add('p', step.none ? 'chooser-ask chooser-none' : 'chooser-ask', step.title);
+				label.textContent = 'Decision';
+				words.textContent = step.title;
+				heading.classList.toggle('chooser-none', !!step.none);
 				this.add('p', 'chooser-text', step.text);
 				if (step.command) {
 					const line = this.add('p', 'chooser-text');
-					this.add('code', '', `/nihalism:${step.command}`, line);
-					line.append(' ');
+					this.add('code', 'chooser-cmd', '/nihalism:', line).append(document.createElement('wbr'), step.command);
 					this.add('a', '', 'What it does', line).href = `${this.dataset.base}/commands/${step.command}/`;
 				}
 				this.button('chooser-again', 'Fill in another one', 0);
