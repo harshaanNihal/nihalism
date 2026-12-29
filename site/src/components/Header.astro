@@ -140,6 +140,12 @@ const LINKS = [
 			outline-offset: -3px;
 		}
 	}
+	/* Neither works without JavaScript. */
+	@media (scripting: none) {
+		.bar > :is(.search, .theme) {
+			display: none;
+		}
+	}
 	/* 19rem is a phone's width only with large text. There the cells close up. */
 	@media (max-width: 19rem) {
 		nav a {

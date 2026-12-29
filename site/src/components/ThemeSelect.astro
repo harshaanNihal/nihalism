@@ -31,6 +31,12 @@ import { Icon } from '@astrojs/starlight/components';
 		display: flex;
 		align-items: center;
 	}
+	/* The button does nothing without JavaScript, here or in the phone's menu. */
+	@media (scripting: none) {
+		theme-button {
+			display: none;
+		}
+	}
 	button {
 		display: flex;
 		padding: 0.5rem 0;
