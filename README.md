@@ -79,6 +79,6 @@ Only the description of `pick` is loaded in every session. There are no hooks, n
 
 ## Credits
 
-The set of fifteen comes from [15 AI Agent Patterns (And Which Ones You Actually Need)](https://www.youtube.com/watch?v=2JahoOOwHrQ) by ArjanCodes, and several of the patterns from Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). The idea of a team that lives in the repository comes from [Squad](https://github.com/github/squad) by Brady Gaster and contributors. The site's fonts, Archivo and Courier Prime, come with the [SIL Open Font License](site/src/fonts/OFL.txt). The words, the drawings and the tests are our own, and this is not an official project of any of them.
+Several of the patterns come from Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). The idea of a team that lives in the repository comes from [Squad](https://github.com/github/squad) by Brady Gaster and contributors. The site's fonts, Archivo and Courier Prime, come with the [SIL Open Font License](site/src/fonts/OFL.txt). The words, the drawings and the tests are our own, and this is not an official project of any of them.
 
 [MIT license](LICENSE).

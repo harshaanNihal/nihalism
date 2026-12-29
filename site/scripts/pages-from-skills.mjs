@@ -1,9 +1,11 @@
 // Makes the pages whose source is elsewhere in the repo, before `dev` and `build`: one for each skill, one that
-// explains all fifteen patterns, and the changelog and contributing pages when those files exist. The pages are git-ignored.
+// explains all fifteen patterns under a sheet of drawings of them, and the changelog and contributing pages when
+// those files exist. The pages are git-ignored.
 // Usage: node scripts/pages-from-skills.mjs. Exits 1 on anything it can't read.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sheet } from '../src/office/drawings.mjs';
 import { EXAMPLES } from '../src/office/examples.mjs';
 import { face } from '../src/office/face.mjs';
 import { PATTERNS } from '../src/office/patterns.mjs';
@@ -13,6 +15,8 @@ const docs = fileURLToPath(new URL('../src/content/docs', import.meta.url));
 const REPO = 'https://github.com/harshaanNihal/nihalism';
 // Search engines show about this much. A longer description is cut to its first sentence.
 const DESCRIPTION_LENGTH = 160;
+
+const isPattern = new Set(PATTERNS.map(({ name }) => name));
 
 const read = (file) => readFileSync(join(root, file), 'utf8').replace(/\r\n/g, '\n');
 
@@ -43,15 +47,18 @@ function fileNamedBy(code, folder) {
   return /^(references|scripts)\/[\w./-]+$/.test(code) ? posix.join(folder, code) : undefined;
 }
 
-// Turns what only works inside the repo into links to GitHub. `folder` is where the text comes from.
-function linked(text, folder, { codeNamesFiles = false } = {}) {
+// Turns what only works inside the repo into links to GitHub. `folder` is where the text comes from. On the page of the
+// command `own`, another pattern's name leads to that pattern's page.
+function linked(text, folder, { codeNamesFiles = false, own } = {}) {
   return outsideFences(text, (line) => {
     // Odd parts are code spans.
     const parts = line.split(/(`[^`]*`)/);
     return parts.map((part, index) => {
       if (index % 2) {
         const insideLink = parts[index - 1].endsWith('[') && parts[index + 1].startsWith('](');
-        const file = codeNamesFiles && !insideLink && fileNamedBy(part.slice(1, -1), folder);
+        const code = part.slice(1, -1);
+        if (own && code !== own && isPattern.has(code) && !insideLink && !line.startsWith('#')) return `[${part}](/nihalism/commands/${code}/)`;
+        const file = codeNamesFiles && !insideLink && fileNamedBy(code, folder);
         return file ? `[${part}](${onGitHub(file)})` : part;
       }
       if (codeNamesFiles && /\$\{CLAUDE_|\$ARGUMENTS/.test(part)) throw new Error('has a placeholder outside code');
@@ -96,18 +103,21 @@ function commandPage(name) {
   const description = front.description.length <= DESCRIPTION_LENGTH
     ? front.description
     : front.description.match(/^.*?[.?!](?=\s|$)/)?.[0] ?? front.description;
+  const typed = (words) => `\`\`\`text wrap\n${words.filter(Boolean).join(' ')}\n\`\`\``;
   const parts = [
     'Type this in Claude Code:',
-    `\`\`\`text wrap\n${[`/nihalism:${name}`, front['argument-hint']].filter(Boolean).join(' ')}\n\`\`\``,
-    'This is the text Claude follows, word for word.',
-    linked(body, folder, { codeNamesFiles: true }).trim(),
+    typed([`/nihalism:${name}`, front['argument-hint']]),
+    ...(isPattern.has(name) ? ['For example:', typed([`/nihalism:${name}`, EXAMPLES[name]])] : []),
+    ...(name === 'pick' ? ['It is written to answer with the pick, the symptom that earns it, what it costs, and what would make you drop it.'] : []),
+    'This is the text Claude follows, word for word, so “you” in it means Claude.',
+    linked(body, folder, { codeNamesFiles: true, own: name }).trim(),
   ];
 
   const appNotes = `${folder}/references/your-app.md`;
   if (existsSync(join(root, appNotes))) {
     const notes = read(appNotes).replace(/^\s*# .*\n/, '');
     const lower = outsideFences(notes, (line) => line.replace(/^(#{1,5} )/, '#$1'));
-    parts.push('## In your own app', linked(lower, `${folder}/references`, { codeNamesFiles: true }).trim());
+    parts.push('## In your own app', linked(lower, `${folder}/references`, { codeNamesFiles: true, own: name }).trim());
   }
 
   page(`commands/${name}`, { source: `${folder}/SKILL.md`, title, description, body: parts.join('\n\n') });
@@ -115,12 +125,13 @@ function commandPage(name) {
 
 // What each pattern does, in the words of its own file: the description, the first paragraph, and when to use and skip it.
 function patternsPage() {
-  const isPattern = new Set(PATTERNS.map(({ name }) => name));
   const parts = [
     'An agent pattern is a way to set up work for an AI agent: in what order, with how many agents, and what gets checked. nihalism has fifteen, and each one is a command.',
     'Most jobs need none of them. [See whether yours does](/nihalism/start/do-i-need-a-pattern/), or let [`/nihalism:pick`](/nihalism/commands/pick/) choose.',
     "The lines below come from the commands themselves, so they speak to Claude. The examples show what you could type.",
   ];
+  const sheetGoesAt = parts.length;
+  const tiles = [];
   PATTERNS.forEach(({ name }, index) => {
     current = `skills/${name}/SKILL.md`;
     const { front, title, body } = skill(read(current));
@@ -131,6 +142,7 @@ function patternsPage() {
       return found.replace(/`([\w-]+)`/g, (code, other) => (isPattern.has(other) ? `[${code}](/nihalism/commands/${other}/)` : code));
     };
     if (!EXAMPLES[name]) throw new Error('has no example in site/src/office/examples.mjs');
+    tiles.push({ name, title });
     parts.push(
       `## ${title}`,
       `<div class="pattern-photo not-content" aria-hidden="true"><svg viewBox="-60 -62 120 124">${face(index)}</svg></div>`,
@@ -142,6 +154,7 @@ function patternsPage() {
       `[Every step of ${name}](/nihalism/commands/${name}/)`,
     );
   });
+  parts.splice(sheetGoesAt, 0, sheet(tiles));
   page('commands/patterns', {
     source: 'site/scripts/pages-from-skills.mjs',
     title: 'The fifteen patterns',

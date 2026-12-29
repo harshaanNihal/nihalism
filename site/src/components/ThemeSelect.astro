@@ -5,22 +5,55 @@ import { Icon } from '@astrojs/starlight/components';
 
 <theme-button>
 	<button type="button">
-		<span class="to-dark"><Icon name="moon" /><span class="sr-only">Switch to</span> Dark</span>
-		<span class="to-light"><Icon name="sun" /><span class="sr-only">Switch to</span> Light</span>
+		<span class="to-dark"><Icon name="moon" /><span class="sr-only">Switch to</span> <span class="word">Dark</span></span>
+		<span class="to-light"><Icon name="sun" /><span class="sr-only">Switch to</span> <span class="word">Light</span></span>
 	</button>
 </theme-button>
 
 <script>
+	// The theme last asked for, by the button in the bar or the one in the phone's menu.
+	let wanted: string | undefined;
+	let presses: AbortController | undefined;
+
 	class ThemeButton extends HTMLElement {
 		connectedCallback() {
-			this.querySelector('button')!.addEventListener('click', () => {
-				const root = document.documentElement;
-				const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-				root.dataset.theme = theme;
+			const root = document.documentElement;
+			const button = this.querySelector('button')!;
+			const change = () => {
+				root.dataset.theme = wanted;
+			};
+			const press = (still = false) => {
+				// Settled at the press, so that a second press before the page has changed goes back again.
+				wanted = (wanted ?? root.dataset.theme) === 'dark' ? 'light' : 'dark';
 				try {
-					localStorage.setItem('starlight-theme', theme);
+					localStorage.setItem('starlight-theme', wanted);
 				} catch {}
-			});
+				presses?.abort();
+				// A press during a wipe counts as one outside the phone's menu, which closes it: open it again.
+				const menu = button.closest<HTMLElement>('[popover]');
+				if (menu && !menu.matches(':popover-open')) setTimeout(() => menu.showPopover());
+				// The new sheet is laid over the page from the top (below), where the browser can and motion is welcome.
+				if (still || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return change();
+				const wipe = document.startViewTransition(change);
+				// A wipe that a second press cut short is not an error.
+				wipe.ready.catch(() => {});
+				// The page can't be pointed at while the sheet comes down. A press on the button ends the wipe there, so that
+				// the rest of the press finds the button. Where it lands on the page all the same, it is passed on.
+				const listening = (presses = new AbortController());
+				let aimed = false;
+				root.addEventListener(
+					'pointerdown',
+					({ target, clientX: x, clientY: y }) => {
+						const at = button.getBoundingClientRect();
+						aimed = target === root && x >= at.left && x <= at.right && y >= at.top && y <= at.bottom;
+						if (aimed) wipe.skipTransition();
+					},
+					{ signal: listening.signal },
+				);
+				root.addEventListener('click', ({ target }) => target === root && aimed && press(true), { signal: listening.signal });
+				wipe.finished.finally(() => setTimeout(() => listening.abort(), 500));
+			};
+			button.addEventListener('click', () => press());
 		}
 	}
 	customElements.define('theme-button', ThemeButton);
@@ -30,6 +63,12 @@ import { Icon } from '@astrojs/starlight/components';
 	theme-button {
 		display: flex;
 		align-items: center;
+	}
+	/* The button does nothing without JavaScript, here or in the phone's menu. */
+	@media (scripting: none) {
+		theme-button {
+			display: none;
+		}
 	}
 	button {
 		display: flex;
@@ -52,5 +91,28 @@ import { Icon } from '@astrojs/starlight/components';
 	:global([data-theme='light']) .to-light,
 	:global([data-theme='dark']) .to-dark {
 		display: none;
+	}
+</style>
+
+<style is:global>
+	/* The new sheet comes down already in its colours, with no link still fading into them. */
+	:root:active-view-transition * {
+		transition: none !important;
+	}
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation: none;
+		mix-blend-mode: normal;
+	}
+	::view-transition-new(root) {
+		animation: theme-wipe 260ms cubic-bezier(0.45, 0, 0.25, 1);
+	}
+	@keyframes theme-wipe {
+		from {
+			clip-path: inset(0 0 100% 0);
+		}
+		to {
+			clip-path: inset(0);
+		}
 	}
 </style>

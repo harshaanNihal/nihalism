@@ -1,0 +1,295 @@
+/* One sheet of office paper, let down from the bar, shows what is in the part pointed at. From one link to the next it
+   is never closed and opened again: the same sheet slides and changes size, and what it holds comes in from the side the
+   pointer went (office/nav-panel.ts sets the size, the place and --dir). Only where the links stand in the bar and there
+   is a mouse. */
+
+/* Elsewhere not even the rail is there: an empty one would still change how a phone draws the bar. */
+.nav-rail,
+.nav-panel {
+	display: none;
+}
+
+@media (min-width: 50rem) and (hover: hover) and (pointer: fine) {
+	/* The sheet's rail: as wide as the bar, no height, hung from the bar's foot. */
+	.nav-rail {
+		position: absolute;
+		inset: 100% 0 auto;
+		display: block;
+		container-type: inline-size;
+		--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	.nav-panel:not([hidden]) {
+		position: absolute;
+		top: 0;
+		left: 0;
+		display: block;
+		width: var(--w, 30rem);
+		height: var(--h, 15rem);
+		/* Not `hidden`, which focus could scroll. */
+		overflow: clip;
+		border: 2px solid var(--office-edge);
+		background: var(--office-form);
+		translate: var(--x, 0px) 0;
+		/* Let down from the bar by clip alone. */
+		clip-path: inset(0 0 100% 0);
+		visibility: hidden;
+	}
+	.nav-panel.is-open:not([hidden]) {
+		clip-path: inset(0);
+		visibility: visible;
+	}
+}
+
+.nav-pane {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: max-content;
+	max-width: calc(100cqi - 4px);
+	/* The bar is fixed, so what falls below the window could never be scrolled to. */
+	max-height: calc(100dvh - var(--sl-nav-height) - 1rem);
+	overflow: hidden auto;
+	overscroll-behavior: contain;
+	font-size: 0.9375rem;
+	font-weight: 500;
+	line-height: 1.35;
+	color: var(--office-ink);
+	opacity: 0;
+	visibility: hidden;
+}
+.nav-pane.is-on {
+	z-index: 1;
+	/* The spread covers what a smaller sheet leaves of a larger one. */
+	background: var(--office-form);
+	box-shadow: 0 0 0 100rem var(--office-form);
+	opacity: 1;
+	/* Not `visible`, which would leave it readable to a screen reader after the sheet has closed. */
+	visibility: inherit;
+}
+.nav-pane :is(p, ul, li) {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Cells and hover as on the rest of the site. */
+.nav-pane a {
+	display: block;
+	padding: 0.6rem 1rem;
+	color: var(--office-ink);
+	text-decoration: none;
+}
+.nav-pane a:hover {
+	background: var(--office-ink);
+	color: var(--office-form);
+}
+.nav-pane a:focus-visible {
+	outline-offset: -3px;
+}
+/* The page you are on is underlined as its part of the site is in the bar. */
+.nav-pane a[aria-current] {
+	box-shadow: inset 0 -4px var(--office-ink);
+}
+.nav-label {
+	font-size: 0.8125rem;
+	font-weight: 600;
+	color: var(--office-mute);
+}
+.nav-typed {
+	font-family: var(--office-typewriter);
+	font-weight: 400;
+	color: var(--office-typed);
+}
+.nav-name {
+	font-weight: 800;
+	font-stretch: 75%;
+	line-height: 1.1;
+}
+.nav-pane a:hover .nav-typed {
+	color: inherit;
+}
+.nav-pane svg {
+	display: block;
+	border: 1px solid var(--office-edge);
+	background: var(--office-photo);
+	color: var(--office-photo-ink);
+}
+
+/* Docs: a column for each group. The rows are shared, so the lines run straight across. */
+.nav-docs {
+	display: grid;
+	grid-template-columns: repeat(4, auto);
+	grid-template-rows: auto repeat(var(--rows), auto);
+}
+.nav-column,
+.nav-column ul {
+	display: grid;
+	grid-row: span calc(var(--rows) + 1);
+	grid-template-rows: subgrid;
+}
+.nav-column ul {
+	grid-row: 2 / -1;
+}
+.nav-column + .nav-column {
+	border-inline-start: 1px solid var(--office-rule);
+}
+.nav-column li {
+	display: grid;
+	border-top: 1px solid var(--office-rule);
+}
+.nav-docs .nav-label {
+	padding: 0.7rem 1rem 0.5rem;
+}
+.nav-docs a {
+	padding-block: 0.7rem;
+}
+
+/* Patterns: chosen by what went wrong. Five to a column, read downwards. */
+.nav-patterns {
+	width: min(62rem, 100cqi - 4px);
+}
+.nav-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	border-bottom: 1px solid var(--office-rule);
+}
+.nav-top a {
+	padding-block: 0.75rem;
+	border-inline-end: 1px solid var(--office-rule);
+	font-weight: 700;
+}
+.nav-top .nav-label {
+	padding-inline-end: 1rem;
+}
+.nav-patterns ul {
+	display: grid;
+	grid-auto-flow: column;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-rows: repeat(5, auto);
+	gap: 1px;
+	background: var(--office-rule);
+}
+.nav-patterns li {
+	display: grid;
+	background: var(--office-form);
+}
+.nav-patterns li a {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	align-content: center;
+	align-items: center;
+	column-gap: 0.75rem;
+	padding: 0.5rem 0.75rem;
+}
+.nav-patterns svg {
+	grid-row: span 2;
+	width: 2.75rem;
+	height: 3.125rem;
+	padding-top: 0.25rem;
+}
+.nav-patterns .nav-typed {
+	align-self: end;
+	font-size: 0.875rem;
+	line-height: 1.25;
+}
+.nav-patterns .nav-name {
+	align-self: start;
+	margin-top: 0.2rem;
+	font-size: 1.0625rem;
+}
+/* In a narrower window the photos go before the words do. */
+@media (max-width: 56rem) {
+	.nav-patterns li a {
+		grid-template-columns: 1fr;
+	}
+	.nav-patterns svg {
+		display: none;
+	}
+}
+
+/* In a short window, or with large text, the rows close up so that all fifteen stay in sight. */
+@media (max-height: 34rem) {
+	.nav-patterns li a {
+		padding-block: 0.2rem;
+	}
+}
+
+/* The crew: the two who stay, and their pages. */
+.nav-crew {
+	width: min(36rem, 100cqi - 4px);
+}
+.nav-crew > .nav-label {
+	padding: 0.7rem 1rem 0.5rem;
+	border-bottom: 1px solid var(--office-rule);
+}
+.nav-members {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+}
+.nav-members > div {
+	display: flex;
+	align-items: start;
+	gap: 0.75rem;
+	padding: 1rem;
+}
+.nav-members > div + div {
+	border-inline-start: 1px solid var(--office-rule);
+}
+.nav-members svg {
+	flex: none;
+	width: 3.5rem;
+	height: 3.875rem;
+	padding-top: 0.25rem;
+}
+.nav-members .nav-name {
+	display: block;
+	margin-bottom: 0.25rem;
+	font-size: 1.375rem;
+}
+.nav-members .nav-typed {
+	display: block;
+	font-size: 0.875rem;
+}
+.nav-crew ul {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1px;
+	border-top: 1px solid var(--office-rule);
+	background: var(--office-rule);
+}
+.nav-crew li {
+	display: grid;
+	background: var(--office-form);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.nav-panel {
+		transition: translate 0.42s var(--ease), width 0.42s var(--ease), height 0.42s var(--ease), clip-path 0.2s cubic-bezier(0.4, 0, 1, 1), visibility 0s 0.2s;
+	}
+	/* It takes its time to open and is quickly gone. */
+	.nav-panel.is-open {
+		transition: translate 0.42s var(--ease), width 0.42s var(--ease), height 0.42s var(--ease), clip-path 0.36s var(--ease), visibility 0s;
+	}
+	.nav-panel.is-jumping {
+		transition: clip-path 0.36s var(--ease), visibility 0s;
+	}
+	.nav-pane {
+		translate: calc(var(--dir, 1) * -34px) 0;
+		transition: opacity 0.12s linear 0.1s, translate 0.42s var(--ease), visibility 0s 0.22s;
+	}
+	/* The pane coming in starts on the side the pointer came from. It is laid over the old one, which stays until it is
+	   covered, so that there is always text to read. */
+	.nav-pane.is-on {
+		translate: none;
+		transition: opacity 0.14s ease-out, translate 0.42s var(--ease), visibility 0s;
+	}
+	.nav-pane.is-waiting {
+		translate: calc(var(--dir, 1) * 34px) 0;
+		transition: none;
+	}
+	.nav-panel.is-jumping .nav-pane {
+		transition: none;
+	}
+}

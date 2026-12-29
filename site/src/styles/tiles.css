@@ -1,0 +1,299 @@
+/*
+ * The sheet of fifteen tiles on the page that explains all the patterns: one printed form, ruled into cells.
+ * The drawings are made in office/drawings.mjs. Each plays once, on hover, on focus, or as it comes into view where
+ * there is no pointer. Every animation ends where the drawing rests, so nothing is left half done.
+ */
+.pattern-sheet {
+	container-type: inline-size;
+	margin-block: 2rem 0;
+}
+.pattern-sheet ul {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	/* The gap shows the colour behind, which rules the lines between cells. */
+	gap: 1px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border: 2px solid var(--office-edge);
+	background: var(--office-rule);
+}
+.pattern-sheet li {
+	display: flex;
+	margin: 0;
+	background: var(--office-form);
+}
+.pattern-sheet li.wide {
+	grid-column: span 2;
+}
+@container (min-width: 32rem) {
+	.pattern-sheet ul {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+/* Very large text on a narrow screen: one tile to a row. */
+@container (max-width: 16.25rem) {
+	.pattern-sheet ul {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.pattern-sheet li.wide {
+		grid-column: auto;
+	}
+}
+
+.pattern-sheet a {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	color: var(--office-ink);
+	text-decoration: none;
+}
+.pattern-sheet a:focus-visible {
+	outline-offset: -3px;
+}
+.pattern-sheet svg {
+	display: block;
+	width: calc(100% - 1.25rem);
+	max-width: 11rem;
+	height: auto;
+	margin: 0.875rem auto 0.25rem;
+}
+.pattern-sheet .wide svg {
+	max-width: 24rem;
+}
+.pattern-sheet span {
+	flex: 1;
+	/* The sides don't grow with large text, so that a long name keeps its line. */
+	padding: 0.45rem min(0.625rem, 4cqi) 0.6rem;
+	font-size: 1.25rem;
+	font-weight: 800;
+	font-stretch: 68%;
+	line-height: 1.05;
+	overflow-wrap: anywhere;
+}
+/* A tile that is pointed at has its label inked. The drawing stays on paper, so that its colours still read. */
+.pattern-sheet a:focus-visible span {
+	background: var(--office-ink);
+	color: var(--office-form);
+}
+@media (hover: hover) {
+	.pattern-sheet a:hover span {
+		background: var(--office-ink);
+		color: var(--office-form);
+	}
+}
+
+/* One hand for all fifteen: ink boxes, thin lines, small solid tips. */
+.pattern-sheet svg {
+	fill: var(--office-form);
+	stroke: var(--office-ink);
+	stroke-width: 1.5;
+}
+.pattern-sheet .ln {
+	fill: none;
+}
+.pattern-sheet .agent {
+	fill: var(--office-shade);
+}
+.pattern-sheet .bold {
+	stroke-width: 2;
+}
+.pattern-sheet .heavy {
+	stroke-width: 2.5;
+}
+.pattern-sheet .dash {
+	stroke-dasharray: 3.5 2.5;
+}
+.pattern-sheet .faint {
+	stroke: var(--office-rule);
+	stroke-width: 1;
+}
+/* A line of writing on the plan: thicker than the stroke that crosses one out. */
+.pattern-sheet .words {
+	stroke: var(--office-mute);
+	stroke-width: 4;
+}
+.pattern-sheet .typed {
+	stroke: var(--office-typed);
+}
+.pattern-sheet .stamp {
+	stroke: var(--office-stamp);
+}
+.pattern-sheet .paper {
+	stroke: var(--office-form);
+}
+.pattern-sheet .tip,
+.pattern-sheet .ink {
+	fill: var(--office-ink);
+	stroke: none;
+}
+.pattern-sheet .typed-fill,
+.pattern-sheet .tip.typed {
+	fill: var(--office-typed);
+	stroke: none;
+}
+.pattern-sheet .stamp-fill,
+.pattern-sheet .tip.stamp {
+	fill: var(--office-stamp);
+	stroke: none;
+}
+
+/* Parts that are only there while their tile plays. */
+.pattern-sheet :is(.a-chain, .a-again, .a-orbit, .a-pass, .a-gone, .rest) {
+	opacity: 0;
+}
+.pattern-sheet [class*='a-'] {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.pattern-sheet :is(.a-draw, .a-loop) {
+	stroke-dasharray: 1 1;
+}
+.pattern-sheet :is(.a-write, .a-fill) {
+	transform-origin: left center;
+}
+.pattern-sheet .a-orbit {
+	/* Round the middle of the loop, not of the dot. */
+	transform-box: view-box;
+	transform-origin: 33px 36px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.pattern-sheet a span {
+		transition: background-color 0.12s, color 0.12s;
+	}
+
+	/* The plain moves. --d says when a part starts. */
+	.pattern-sheet a:is(:hover, :focus-visible, .is-seen) {
+		--ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+		.a-draw { animation: tile-draw 0.3s var(--ease) var(--d, 0s) backwards; }
+		.a-write { animation: tile-write 0.3s var(--ease) var(--d, 0s) backwards; }
+		.a-show { animation: tile-show 0.2s linear var(--d, 0s) backwards; }
+		.a-pop { animation: tile-pop 0.25s var(--ease) var(--d, 0s) backwards; }
+		.a-stampdown { animation: tile-stamp 0.3s cubic-bezier(0.5, 0, 0.75, 0) var(--d, 0s) backwards; }
+		.a-gone { animation: tile-gone 0.9s linear var(--d, 0s); }
+		.a-flash { animation: tile-flash 0.5s linear var(--d, 0s); }
+
+		/* The moves that belong to one drawing. */
+		.a-chain { animation: tile-chain 1.15s ease-in-out; }
+		.a-route { animation: tile-route 1.1s ease-in-out; }
+		.a-switch { animation: tile-switch 0.55s var(--ease) var(--d, 0s); }
+		.a-orbit { animation: tile-orbit 0.7s ease-in-out; }
+		.a-split { animation: tile-split 1s ease-in-out; }
+		.a-fill { animation: tile-write 0.7s ease-in-out backwards; }
+		.a-loop { animation: tile-draw 0.55s ease-in-out backwards; }
+		.a-carry { animation: tile-carry 0.8s var(--ease) 0.1s backwards; }
+		.a-again { animation: tile-again 1.1s ease-in-out; }
+		.a-rise { animation: tile-rise 0.35s var(--ease) var(--d, 0s) backwards; }
+		.a-quote { animation: tile-quote 0.6s ease-in-out var(--d, 0s) backwards; }
+		.a-arrive { animation: tile-arrive 0.35s var(--ease) var(--d, 0s) backwards; }
+		.a-hit { animation: tile-hit 0.8s ease-in; }
+		.a-pass { animation: tile-pass 0.9s ease-in-out var(--d, 0s); }
+		.a-ask { animation: tile-ask 0.35s var(--ease) var(--d, 0s) backwards; }
+		.a-wait { animation: tile-wait 0.45s ease-in-out var(--d, 0s); }
+		.a-away { animation: tile-away 1.15s linear; }
+	}
+}
+
+@keyframes tile-draw {
+	from { stroke-dashoffset: 1; }
+}
+@keyframes tile-write {
+	from { scale: 0 1; }
+}
+@keyframes tile-show {
+	from { opacity: 0; }
+}
+@keyframes tile-pop {
+	from { opacity: 0; scale: 0.3; }
+}
+@keyframes tile-stamp {
+	from { opacity: 0; scale: 1.7; }
+}
+@keyframes tile-gone {
+	0%, 60% { opacity: 1; }
+}
+@keyframes tile-flash {
+	25%, 80% { opacity: 1; }
+}
+/* The paper stops at each gate, then goes on to the next step. */
+@keyframes tile-chain {
+	0% { opacity: 1; translate: 0; }
+	20%, 32% { translate: 56px; }
+	46% { translate: 112px; }
+	62%, 72% { translate: 168px; }
+	88% { opacity: 1; translate: 224px; }
+	100% { opacity: 0; translate: 224px; }
+}
+@keyframes tile-route {
+	25% { translate: 30px 0; }
+	45% { translate: 30px -24px; }
+	72% { opacity: 1; translate: 91px -24px; }
+	82% { opacity: 0; translate: 91px -24px; }
+	83% { opacity: 0; translate: 0 0; }
+}
+@keyframes tile-switch {
+	35%, 65% { translate: -22px; }
+}
+@keyframes tile-orbit {
+	0% { opacity: 1; rotate: 0deg; }
+	100% { opacity: 1; rotate: 360deg; }
+}
+/* Out to the workers, a moment there, and home again. */
+@keyframes tile-split {
+	35%, 50% { translate: var(--x) var(--y); }
+	90% { translate: 0 0; }
+}
+@keyframes tile-carry {
+	from { translate: -72px; }
+}
+/* To the checker, back with a cross, and there again. */
+@keyframes tile-again {
+	0% { opacity: 1; translate: 0; }
+	22%, 30% { translate: 82px 0; }
+	42% { translate: 82px 35px; }
+	54% { translate: 0 35px; }
+	64% { translate: 0 0; }
+	86% { opacity: 1; translate: 82px 0; }
+	92%, 100% { opacity: 0; translate: 82px 0; }
+}
+@keyframes tile-rise {
+	from { translate: 0 7px; }
+}
+@keyframes tile-quote {
+	from { translate: -72px; }
+}
+@keyframes tile-arrive {
+	from { opacity: 0; translate: -8px; }
+}
+@keyframes tile-hit {
+	0% { translate: -36px; }
+	45% { translate: 0; }
+	62% { translate: -7px; }
+	80% { translate: 0; }
+}
+@keyframes tile-pass {
+	0% { opacity: 1; translate: 0; }
+	85% { opacity: 1; translate: 92px; }
+	100% { opacity: 0; translate: 92px; }
+}
+@keyframes tile-ask {
+	from { opacity: 0; translate: 0 8px; }
+}
+/* It leans towards the line, and is held. */
+@keyframes tile-wait {
+	30% { translate: -5px; }
+	55% { translate: 2px; }
+	75% { translate: -2px; }
+}
+@keyframes tile-away {
+	28%, 78% { opacity: 0; }
+}
+
+/* Where colours are forced, the gap rules nothing, so each cell draws its own line. */
+@media (forced-colors: active) {
+	.pattern-sheet li {
+		outline: 1px solid CanvasText;
+	}
+}

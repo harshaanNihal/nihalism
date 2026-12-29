@@ -3,10 +3,17 @@
 import { PATTERNS } from '../office/patterns.mjs';
 import './chooser.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// The page with the questions in words has the form too, and mustn't send its reader to itself.
+const inWords = 'start/do-i-need-a-pattern';
+const here = Astro.locals.starlightRoute.id === inWords;
 ---
 
 <form-of-request class="chooser" data-patterns={JSON.stringify(PATTERNS)} data-base={base}>
-	<noscript><p>The form needs JavaScript. <a href={`${base}/start/do-i-need-a-pattern/`}>The same questions in words</a>.</p></noscript>
+	<noscript>
+		<p>
+			The form needs JavaScript. {here ? 'The same questions are written out below.' : <><a href={`${base}/${inWords}/`}>The same questions in words</a>.</>}
+		</p>
+	</noscript>
 </form-of-request>
 
 <script>
@@ -25,6 +32,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 	];
 
 	class FormOfRequest extends HTMLElement {
+		// The step on show and the ones before it, for the way back.
+		current: number | Answer = 0;
+		past: (number | Answer)[] = [];
+
 		connectedCallback() {
 			this.setAttribute('role', 'group');
 			this.setAttribute('aria-label', 'Which pattern do I need?');
@@ -42,42 +53,68 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 		button(name: string, text: string, next: number | Answer, into: HTMLElement = this) {
 			const button = this.add('button', name, text, into);
 			button.type = 'button';
-			button.addEventListener('click', () => this.show(next));
+			button.addEventListener('click', () => {
+				this.past.push(this.current);
+				this.show(next);
+			});
 			return button;
 		}
 
+		back(into: HTMLElement) {
+			const button = this.add('button', 'chooser-again', 'Back', into);
+			button.type = 'button';
+			button.addEventListener('click', () => this.show(this.past.pop()!));
+		}
+
 		show(step: number | Answer, move = true) {
+			this.current = step;
+			// The first question has nothing before it, however one gets there.
+			if (step === 0) this.past = [];
 			const patterns: { name: string; symptom: string }[] = JSON.parse(this.dataset.patterns!);
 			this.replaceChildren();
-			let heading: HTMLElement;
+			// The step's number and its words are one element, so that focus reads both.
+			const heading = this.add('p', 'chooser-ask');
+			const label = this.add('span', 'chooser-step', '', heading);
+			heading.append(' ');
+			const words = this.add('span', 'chooser-words', '', heading);
 			if (typeof step === 'number') {
-				this.add('p', 'chooser-step', `Question ${step + 1}`);
 				const question = QUESTIONS[step];
-				heading = this.add('p', 'chooser-ask', question?.ask ?? 'What went wrong?');
+				label.textContent = `Question ${step + 1}`;
+				words.textContent = question?.ask ?? 'What went wrong?';
 				if (question) {
 					const row = this.add('div', 'chooser-row');
 					this.button('chooser-box', 'Yes', question.yes, row);
 					this.button('chooser-box', 'No', question.no, row);
+					if (this.past.length) this.back(this.add('div', 'chooser-foot'));
 				} else {
 					const list = this.add('ul', 'chooser-list');
 					for (const { name, symptom } of patterns) {
 						this.button('', symptom, { title: name, text: `${symptom}.`, command: name }, this.add('li', '', '', list));
 					}
+					const foot = this.add('div', 'chooser-foot');
+					this.back(foot);
+					// The same answer as for one who has never seen it go wrong.
+					this.button('chooser-again', 'None of these', QUESTIONS[2]!.no, foot);
 				}
 			} else {
-				this.add('p', 'chooser-step', 'Decision');
-				heading = this.add('p', step.none ? 'chooser-ask chooser-none' : 'chooser-ask', step.title);
+				label.textContent = 'Decision';
+				words.textContent = step.title;
+				heading.classList.toggle('chooser-none', !!step.none);
 				this.add('p', 'chooser-text', step.text);
 				if (step.command) {
 					const line = this.add('p', 'chooser-text');
-					this.add('code', '', `/nihalism:${step.command}`, line);
-					line.append(' ');
+					this.add('code', 'chooser-cmd', '/nihalism:', line).append(document.createElement('wbr'), step.command);
 					this.add('a', '', 'What it does', line).href = `${this.dataset.base}/commands/${step.command}/`;
 				}
-				this.button('chooser-again', 'Fill in another one', 0);
+				const foot = this.add('div', 'chooser-foot');
+				this.back(foot);
+				this.button('chooser-again', 'Fill in another one', 0, foot);
 			}
 			heading.tabIndex = -1;
-			if (move) heading.focus({ preventScroll: true });
+			if (!move) return;
+			heading.focus({ preventScroll: true });
+			// A long list gives way to a few lines, which would otherwise be left above the screen.
+			this.scrollIntoView({ block: 'nearest' });
 		}
 	}
 	customElements.define('form-of-request', FormOfRequest);

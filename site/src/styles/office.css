@@ -26,6 +26,36 @@ body {
 .sl-heading-wrapper.level-h3 {
 	margin-top: 2rem !important;
 }
+/* A page that opens on a heading already has the rule under its title. */
+.sl-markdown-content > .sl-heading-wrapper.level-h2:first-child {
+	margin-top: 0 !important;
+	border-top: 0;
+	padding-top: 0;
+}
+
+/*
+ * Arriving at a heading from a link, its rule is drawn once from the left. The heading is there from the start.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	.sl-markdown-content .sl-heading-wrapper.level-h2:has(> :target):not(:first-child) {
+		position: relative;
+		border-top-color: transparent;
+	}
+	.sl-markdown-content .sl-heading-wrapper.level-h2:has(> :target):not(:first-child)::before {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		top: -2px;
+		border-top: 2px solid var(--office-edge);
+		transform-origin: left;
+		animation: rule-draw 300ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+	}
+}
+@keyframes rule-draw {
+	from {
+		scale: 0 1;
+	}
+}
 
 .sl-markdown-content a:not(.not-content *) {
 	color: var(--office-typed);
@@ -44,6 +74,11 @@ body {
 	border-radius: 0;
 }
 
+/* Running text stops at a length that reads well. Code, tables, drawings and tiles keep the whole column. */
+.sl-markdown-content :is(p, li:not(:has(.expressive-code, table))):not(.not-content *) {
+	max-width: 36rem;
+}
+
 /* On the page that explains all fifteen, each pattern has its photo beside the words. */
 .pattern-photo {
 	float: inline-end;
@@ -59,7 +94,66 @@ body {
 	color: var(--office-photo-ink);
 }
 
+/*
+ * Copying is acknowledged: the icon turns into a tick and the "Copied!" slip comes down like a stamp. The button and
+ * the slip are square, and the slip is ink on paper instead of the library's green. The library puts it into the
+ * button's box, and takes it away once it has faded out. (Set here: a change to the code theme's settings leaves
+ * cached pages pointing at a stylesheet that is gone.)
+ */
+.sl-markdown-content .expressive-code .copy :is(.feedback, button, button div) {
+	border-radius: 0;
+}
+.sl-markdown-content .expressive-code .copy .feedback {
+	--tooltip-bg: var(--office-ink);
+	color: var(--office-form);
+	transform: none;
+	transition-property: opacity;
+}
+.sl-markdown-content .expressive-code .copy .feedback.show {
+	transition: none;
+}
+.sl-markdown-content .expressive-code .copy:has(.feedback) button {
+	opacity: 1;
+}
+.sl-markdown-content .expressive-code .copy:has(.feedback) button::after {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5'%3E%3Cpath d='M3 12.5l6 6L21 6'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5'%3E%3Cpath d='M3 12.5l6 6L21 6'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: no-preference) {
+	.sl-markdown-content .expressive-code .copy .feedback.show {
+		animation: copy-stamp 140ms cubic-bezier(0.5, 0, 0.75, 0);
+	}
+	.sl-markdown-content .expressive-code .copy:has(.feedback) button::after {
+		animation: copy-tick 140ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+}
+@keyframes copy-stamp {
+	from {
+		opacity: 0;
+		scale: 1.4;
+	}
+}
+@keyframes copy-tick {
+	from {
+		scale: 0.4;
+	}
+}
+/* On a touch screen the button is larger and reaches into the second line, so both stop short of it. */
+@media (hover: none) {
+	.sl-markdown-content .expressive-code :nth-child(-n + 2 of .ec-line) .code {
+		padding-inline-end: calc(2.5rem + var(--ec-codePadInl));
+	}
+}
+
 /* Tables are ruled like the forms. */
+/* A path in a cell breaks only where it may (Header.astro marks the places), never inside a word. */
+.sl-markdown-content td code:not(.not-content *) {
+	overflow-wrap: break-word;
+}
+/* There is more to the right. */
+.sl-markdown-content table[data-more]:not(.not-content *) {
+	border-inline-end: 4px dashed var(--office-edge);
+}
 .sl-markdown-content table:not(.not-content *) {
 	width: fit-content;
 	max-width: 100%;
@@ -144,6 +238,19 @@ body {
 	color: var(--office-form);
 }
 
+/* Previous and Next: the arrow steps its own way when you point at the link or reach it with the keyboard. */
+@media (prefers-reduced-motion: no-preference) {
+	.pagination-links svg {
+		transition: translate 0.12s ease-out;
+	}
+	.pagination-links a[rel='prev']:is(:hover, :focus-visible) svg {
+		translate: -3px;
+	}
+	.pagination-links a[rel='next']:is(:hover, :focus-visible) svg {
+		translate: 3px;
+	}
+}
+
 site-search dialog,
 #starlight__search {
 	border-radius: 0;
@@ -152,6 +259,35 @@ site-search dialog,
 site-search dialog {
 	border: 2px solid var(--office-edge) !important;
 	background: var(--office-form) !important;
+}
+/* The page behind it is dimmed and stays sharp. */
+site-search dialog::backdrop {
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+/* Search comes out from under the bar. It closes at once. */
+@media (prefers-reduced-motion: no-preference) {
+	site-search dialog[open] {
+		animation: search-open 140ms ease-out;
+	}
+	site-search dialog[open]::backdrop {
+		animation: backdrop-in 140ms ease-out;
+	}
+}
+@keyframes backdrop-in {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes search-open {
+	/* The room outside the edges is for the shadow. */
+	from {
+		clip-path: inset(0 -5rem 100% -5rem);
+	}
+	to {
+		clip-path: inset(0 -5rem -5rem -5rem);
+	}
 }
 
 /* The mobile menu button is part of the bar, not a floating disc. */
@@ -162,7 +298,6 @@ site-search dialog {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.pagination-links a,
 	.sidebar-content a {
 		transition: background-color 0.12s, color 0.12s;
 	}
@@ -190,12 +325,38 @@ mobile-starlight-toc .toggle {
 	background: none !important;
 }
 
-/* A long path may break on a phone, so that the next column stays in sight. */
+/* On a phone the cells close up, so that the next column stays in sight. */
 @media (max-width: 40rem) {
-	.sl-markdown-content td code:not(.not-content *) {
-		overflow-wrap: anywhere;
-	}
 	.sl-markdown-content :is(th, td):not(.not-content *) {
 		padding: 0.5rem 0.6rem !important;
+	}
+	.sl-markdown-content td:not(.not-content *) {
+		font-size: 0.9375rem;
+	}
+}
+
+/* Code is night blue while the page says dark. Without a script, and on paper, it is printed in day colours. */
+@media print, (scripting: none) {
+	:root[data-theme='dark'] .expressive-code pre {
+		background: var(--office-shade) !important;
+		color: var(--office-typed) !important;
+	}
+	:root[data-theme='dark'] .expressive-code .ec-line span[style^='--'] {
+		color: var(--1, inherit) !important;
+	}
+}
+
+/* On paper a heading stays with what follows it, and a table or a drawing is not cut in two. */
+@media print {
+	.sl-heading-wrapper {
+		break-after: avoid;
+	}
+	.sl-markdown-content :is(table, .expressive-code, .starlight-aside),
+	.sl-markdown-content :is(.route, .desks, .shapes),
+	.sl-markdown-content .pattern-sheet li {
+		break-inside: avoid;
+	}
+	.expressive-code .copy {
+		display: none !important;
 	}
 }

@@ -1,6 +1,7 @@
 /* The question form. Its parts are made by its script, so its styles can't be scoped to a component. */
 .chooser {
 	display: block;
+	container-type: inline-size;
 	min-height: 17rem;
 	line-height: 1.45;
 }
@@ -8,13 +9,17 @@
 	margin: 0;
 }
 .chooser-step {
+	display: block;
+	margin-bottom: 0.6rem;
+	font-family: var(--office-font);
 	font-size: 0.8125rem;
 	font-weight: 600;
+	line-height: 1.45;
 	color: var(--office-mute);
 }
 .chooser-ask {
 	max-width: 26ch;
-	margin: 0.6rem 0 1.5rem !important;
+	margin: 0 0 1.5rem !important;
 	font-family: var(--office-typewriter);
 	font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
 	line-height: 1.2;
@@ -33,13 +38,18 @@
 .chooser-text + .chooser-text {
 	margin-top: 0.75rem;
 }
-.chooser-text code {
-	margin-inline-end: 0.75rem;
+.chooser-cmd {
+	display: block;
+	width: fit-content;
+	margin-bottom: 0.25rem;
 	font-family: var(--office-typewriter);
+	/* The longest command is 30 characters. This keeps it on one line on a 320px phone. */
+	font-size: min(1em, max(0.8125rem, 5.3cqi));
 	font-weight: 700;
 	color: var(--office-typed);
 }
-.chooser-text a {
+/* Also the link in the note for a browser without JavaScript. */
+.chooser a {
 	color: var(--office-ink);
 	text-underline-offset: 0.2em;
 }
@@ -52,7 +62,8 @@
 }
 .chooser-row {
 	display: flex;
-	gap: 2.25rem;
+	flex-wrap: wrap;
+	gap: 0 2.25rem;
 }
 .chooser-box {
 	display: inline-flex;
@@ -71,6 +82,12 @@
 }
 .chooser-box:is(:hover, :focus-visible)::before {
 	background-size: 1.25rem 1.25rem;
+}
+/* The ink spreads from the middle of the box. */
+@media (prefers-reduced-motion: no-preference) {
+	.chooser-box:is(:hover, :focus-visible)::before {
+		transition: background-size 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+	}
 }
 .chooser-again {
 	margin-top: 1.5rem;
@@ -99,9 +116,31 @@
 	color: var(--office-form);
 	box-shadow: -0.5rem 0 var(--office-ink), 0.5rem 0 var(--office-ink);
 }
+/* "Back" and the button beside it share a line. */
+.chooser-foot {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 2rem;
+	margin-top: 1.5rem;
+}
+.chooser-foot .chooser-again {
+	margin-top: 0;
+}
 @media (max-width: 48rem) {
 	.chooser-list {
 		columns: 1;
+	}
+}
+/* A narrow phone with large text: a long word breaks before the page slides sideways. */
+@media (max-width: 19rem) {
+	.chooser {
+		overflow-wrap: anywhere;
+	}
+}
+/* Without JavaScript there is one line to show, not a form to keep room for. */
+@media (scripting: none) {
+	.chooser {
+		min-height: 0;
 	}
 }
 .request-form {
