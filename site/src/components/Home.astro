@@ -35,8 +35,12 @@ const files = PATTERNS.map((pattern, index) => {
 			<p class="typed">Fifteen agent patterns as fifteen commands, and a guide that will usually tell you that you need none of them.</p>
 		</div>
 		<div class="cell">
-			<p class="field">To install, in your terminal</p>
+			<div class="install">
+				<p class="field">To install, in your terminal</p>
+				<button type="button" class="copy" hidden>Copy</button>
+			</div>
 			<code class="typed command"><span>claude plugin marketplace add harshaanNihal/nihalism</span><span>claude plugin install nihalism@nihalism</span></code>
+			<p class="copy-note sr-only" role="status"></p>
 		</div>
 		<div class="cell">
 			<p class="field">Please tick one</p>
@@ -184,6 +188,31 @@ const files = PATTERNS.map((pattern, index) => {
 	}
 </script>
 
+<script>
+	// "Copy" takes both commands. The button is there only when this script is.
+	const copy = document.querySelector<HTMLButtonElement>('.home .copy')!;
+	const note = document.querySelector<HTMLElement>('.home .copy-note')!;
+	const commands = document.querySelector<HTMLElement>('.home .command')!;
+	let timer = 0;
+	copy.hidden = false;
+	copy.addEventListener('click', async () => {
+		clearTimeout(timer);
+		note.textContent = '';
+		let done = true;
+		try {
+			await navigator.clipboard.writeText([...commands.children].map((line) => line.textContent).join('\n'));
+		} catch {
+			done = false;
+			getSelection()?.selectAllChildren(commands);
+		}
+		copy.textContent = done ? 'Copied' : 'Not copied';
+		// A success is told by the button; a refusal also says what to do, where everyone can see it.
+		note.classList.toggle('sr-only', done);
+		note.textContent = done ? 'Copied' : 'The browser refused to copy. Both lines are selected: copy them by hand.';
+		timer = window.setTimeout(() => (copy.textContent = 'Copy'), 2000);
+	});
+</script>
+
 <style>
 	.home {
 		--line: 1px solid var(--office-rule);
@@ -257,6 +286,38 @@ const files = PATTERNS.map((pattern, index) => {
 		font-size: 0.9375rem;
 		line-height: 1.7;
 		overflow-wrap: anywhere;
+	}
+	.install {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		column-gap: 1rem;
+	}
+	/* A small printed box at the end of the label's line. No display here: it would undo "hidden". */
+	.copy {
+		margin-block: -0.25rem 0.4rem;
+		min-width: 6rem;
+		padding: 0.15rem 0.6rem;
+		border: 2px solid var(--office-ink);
+		background: none;
+		font: inherit;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		color: var(--office-ink);
+		cursor: pointer;
+	}
+	.copy:is(:hover, :active) {
+		background: var(--office-ink);
+		color: var(--office-form);
+	}
+	.copy-note {
+		margin-top: 0.6rem;
+		font-size: 0.875rem;
+	}
+	@media print {
+		.copy {
+			visibility: hidden;
+		}
 	}
 	/* Each command is a block, and what wraps hangs under it, so two never read as three. */
 	.command span {
@@ -700,6 +761,9 @@ const files = PATTERNS.map((pattern, index) => {
 		}
 	}
 	@media (max-width: 19rem) {
+		.install {
+			flex-wrap: wrap;
+		}
 		.cell,
 		.hero .cell,
 		.hero .title,
