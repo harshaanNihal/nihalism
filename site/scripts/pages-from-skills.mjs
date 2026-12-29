@@ -103,10 +103,13 @@ function commandPage(name) {
   const description = front.description.length <= DESCRIPTION_LENGTH
     ? front.description
     : front.description.match(/^.*?[.?!](?=\s|$)/)?.[0] ?? front.description;
+  const typed = (words) => `\`\`\`text wrap\n${words.filter(Boolean).join(' ')}\n\`\`\``;
   const parts = [
     'Type this in Claude Code:',
-    `\`\`\`text wrap\n${[`/nihalism:${name}`, front['argument-hint']].filter(Boolean).join(' ')}\n\`\`\``,
-    'This is the text Claude follows, word for word.',
+    typed([`/nihalism:${name}`, front['argument-hint']]),
+    ...(isPattern.has(name) ? ['For example:', typed([`/nihalism:${name}`, EXAMPLES[name]])] : []),
+    ...(name === 'pick' ? ['It is written to answer with the pick, the symptom that earns it, what it costs, and what would make you drop it.'] : []),
+    'This is the text Claude follows, word for word, so “you” in it means Claude.',
     linked(body, folder, { codeNamesFiles: true, own: name }).trim(),
   ];
 
