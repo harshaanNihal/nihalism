@@ -171,6 +171,12 @@ const LINKS = [
 			display: none;
 		}
 	}
+	/* Only the name is any use on paper. */
+	@media print {
+		.bar > :is(nav, .search, .hub, .theme) {
+			display: none;
+		}
+	}
 	/* 19rem is a phone's width only with large text. There the cells close up. */
 	@media (max-width: 19rem) {
 		nav a {

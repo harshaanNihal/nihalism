@@ -218,3 +218,29 @@ mobile-starlight-toc .toggle {
 		font-size: 0.9375rem;
 	}
 }
+
+/* Code is night blue while the page says dark. Without a script, and on paper, it is printed in day colours. */
+@media print, (scripting: none) {
+	:root[data-theme='dark'] .expressive-code pre {
+		background: var(--office-shade) !important;
+		color: var(--office-typed) !important;
+	}
+	:root[data-theme='dark'] .expressive-code .ec-line span[style^='--'] {
+		color: var(--1, inherit) !important;
+	}
+}
+
+/* On paper a heading stays with what follows it, and a table or a drawing is not cut in two. */
+@media print {
+	.sl-heading-wrapper {
+		break-after: avoid;
+	}
+	.sl-markdown-content :is(table, .expressive-code, .starlight-aside),
+	.sl-markdown-content :is(.route, .desks, .shapes),
+	.sl-markdown-content .pattern-sheet li {
+		break-inside: avoid;
+	}
+	.expressive-code .copy {
+		display: none !important;
+	}
+}
