@@ -766,4 +766,66 @@ const files = PATTERNS.map((pattern, index) => {
 			}
 		}
 	}
+	/* On paper nothing can be lifted or scrolled: the files lie in a grid, all stamped. */
+	@media print {
+		.drawer,
+		.drawer.row {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 0.75rem;
+			height: auto;
+			margin: 0 0 3.5rem;
+			padding: 0;
+			overflow: visible;
+		}
+		.drawer .file,
+		.drawer.row .file {
+			position: static;
+			display: flex;
+			flex-direction: column;
+			width: auto;
+			height: auto;
+			min-height: 0;
+			margin: 0;
+			transform: none;
+			transition: none;
+		}
+		.drawer .file h2,
+		.drawer.row .file h2 {
+			max-width: none;
+			font-size: 1.25rem;
+		}
+		.drawer .file p,
+		.drawer.row .file p {
+			margin-bottom: 1rem;
+		}
+		.drawer .stamp,
+		.drawer.row .stamp {
+			position: static;
+			align-self: flex-start;
+			margin: auto 0 0.2em 0.1em;
+			font-size: 1.25rem;
+			opacity: 1;
+			animation: none;
+		}
+		/* Side by side again, so that each of these sheets fits on a page. */
+		.staff {
+			grid-template-columns: 1fr 1fr;
+		}
+		.figures {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.member + .member,
+		.figures > li + li {
+			border-inline-start: var(--line);
+		}
+		/* The table's sheet is longer than a page, so only its rows stay whole. */
+		.sheet:not(:has(table)),
+		.file,
+		.member,
+		.figures > li,
+		tr {
+			break-inside: avoid;
+		}
+	}
 </style>
