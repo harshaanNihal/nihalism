@@ -1,0 +1,88 @@
+---
+// Files as a terminal lists them: each folder with what is in it set in below, and beside a file what it is. `list` has
+// one a line, two spaces for each level, and at least two spaces before the words.
+// Give it as an `export const`: written into the tag itself, MDX takes away the first two spaces of every line.
+interface Props {
+	list: string;
+}
+const above: string[] = [];
+const files = Astro.props.list
+	.trim()
+	.split('\n')
+	.map((line) => {
+		const [, space, name, words] = /^( *)(\S+)(?: {2,}(.+))?$/.exec(line)!;
+		const depth = space!.length / 2;
+		above.length = depth;
+		const folder = above.join('');
+		above.push(name!);
+		return { depth, folder, parts: name!.split(/(?<=.\/)(?=.)/), words };
+	});
+---
+
+<div class="files not-content">
+	<ul role="list">
+		{
+			files.map(({ depth, folder, parts, words }) => (
+				<li style={`--depth: ${depth}`}>
+					<span class="name">
+						{folder && <span class="sr-only">{folder}</span>}
+						{parts.map((part, at) => <Fragment>{at > 0 && <wbr />}{part}</Fragment>)}
+					</span>
+					{words && <span class="words">{words}</span>}
+				</li>
+			))
+		}
+	</ul>
+</div>
+
+<style>
+	/* The look of the code blocks. Narrow or wide goes by its own width, not the window's. */
+	.files {
+		container-type: inline-size;
+		margin-block: 1rem;
+		border: 1px solid var(--office-rule);
+		background: var(--office-shade);
+		font-family: var(--office-typewriter);
+		line-height: 1.5;
+		color: var(--office-typed);
+	}
+	ul {
+		display: grid;
+		grid-template-columns: max-content minmax(0, 1fr);
+		column-gap: 2ch;
+		margin: 0;
+		padding: 0.75rem 0.9rem;
+		list-style: none;
+	}
+	li {
+		display: grid;
+		grid-column: 1 / -1;
+		grid-template-columns: subgrid;
+	}
+	.name {
+		padding-inline-start: calc(var(--depth) * 2ch);
+	}
+	/* No room for two columns: the words go under the name, a step further in, and lighter. */
+	@container (max-width: 34rem) {
+		ul {
+			display: block;
+		}
+		li {
+			display: block;
+			overflow-wrap: anywhere;
+		}
+		li + li {
+			margin-top: 0.35rem;
+		}
+		.words {
+			display: block;
+			padding-inline-start: calc(var(--depth) * 2ch + 2ch);
+			color: var(--office-mute);
+		}
+	}
+	@media print {
+		.files {
+			break-inside: avoid;
+		}
+	}
+</style>

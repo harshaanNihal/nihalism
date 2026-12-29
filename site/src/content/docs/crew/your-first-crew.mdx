@@ -3,6 +3,8 @@ title: Your first crew
 description: Start a builder and a checker for your project, give them a task, and see what they wrote down.
 ---
 
+import Files from '../../../components/Files.astro';
+
 A crew is two agents that belong to one project: a **builder** and a **checker**. They keep notes, so the second task doesn't start from nothing. This page starts one and uses it once.
 
 You need the [plugin installed](/nihalism/start/install/) and a project with some code and a git history. A task that one agent finishes in one go needs no crew.
@@ -25,11 +27,13 @@ You need the [plugin installed](/nihalism/start/install/) and a project with som
 
 Your project now has three new files:
 
-| Path | What it is |
-| --- | --- |
-| `CREW.md` | Who is here, what all must know |
-| `.claude/agents/builder.md` | The builder |
-| `.claude/agents/checker.md` | The checker |
+export const newFiles = `
+CREW.md                      who is here, what all must know
+.claude/agents/builder.md    the builder
+.claude/agents/checker.md    the checker
+`;
+
+<Files list={newFiles} />
 
 ## Give it a task
 
