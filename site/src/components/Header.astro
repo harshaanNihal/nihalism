@@ -62,7 +62,17 @@ const LINKS = [
 		font-stretch: 125%;
 		font-weight: 800;
 		font-size: 1.125rem;
-		margin-inline-end: auto;
+		/* Room beside the word for the focus ring. */
+		margin-inline: -0.5rem auto;
+		padding-inline: 0.5rem;
+	}
+	/* The links touch the top of the window, so their ring is drawn inside them. */
+	.bar a:focus-visible {
+		outline-offset: -3px;
+	}
+	/* On an inked tab, a line of paper keeps the red ring off the ink. */
+	nav a[data-open]:focus-visible {
+		box-shadow: inset 0 0 0 5px var(--office-form);
 	}
 	nav a,
 	.hub,
@@ -87,6 +97,7 @@ const LINKS = [
 	.search :global(button[data-open-modal]) {
 		border: 0;
 		background: none;
+		border-radius: 0;
 		padding: 0;
 		width: auto;
 		gap: 0.5rem;
@@ -106,11 +117,22 @@ const LINKS = [
 		.bar nav a + a {
 			display: none;
 		}
+		/* The search button is the whole cell, not only its icon. In px, so large text doesn't widen it. */
 		.search {
-			padding-inline-end: 0;
+			padding-inline: 0;
 		}
-		.has-menu .search {
+		.search :global(button[data-open-modal]) {
+			align-self: stretch;
+			justify-content: center;
+			height: auto;
+			min-width: 44px;
+			padding-inline-start: 1.125rem;
+		}
+		.has-menu .search :global(button[data-open-modal]) {
 			padding-inline-end: 0.75rem;
+		}
+		.search :global(button[data-open-modal]:focus-visible) {
+			outline-offset: -3px;
 		}
 	}
 </style>
