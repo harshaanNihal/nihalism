@@ -76,6 +76,26 @@ const files = PATTERNS.map((pattern, index) => {
 			<p class="typed">Use none of them. One model call, with the whole policy in the system prompt.</p>
 		</div>
 	</section>
+	<script>
+		// The plans are crossed out as the sentence is first seen. Where that moment has gone by, or without this
+		// script, they are crossed out already.
+		const memo = document.querySelector<HTMLElement>('.home .memo')!;
+		const plans = memo.querySelectorAll<HTMLElement>('s');
+		if (!matchMedia('(prefers-reduced-motion: reduce)').matches && memo.getBoundingClientRect().top > innerHeight) {
+			plans.forEach((plan, index) => plan.style.setProperty('--wait', `${index * 130}ms`));
+			memo.classList.add('unstruck');
+			const seen = new IntersectionObserver(
+				([entry]) => {
+					if (!entry!.isIntersecting) return;
+					memo.classList.add('struck');
+					seen.disconnect();
+				},
+				// All that is above the window counts as seen, so a jump past the sentence crosses them out too.
+				{ rootMargin: '100000px 0px -15% 0px', threshold: 0.6 },
+			);
+			seen.observe(plans[0]!.parentElement!);
+		}
+	</script>
 
 	<section class="sheet split" id="request">
 		<div class="cell">
@@ -482,6 +502,18 @@ const files = PATTERNS.map((pattern, index) => {
 	}
 	.memo s {
 		text-decoration: line-through 3px var(--office-stamp);
+	}
+	/* While the pen is at work the line is a background instead, which can grow and runs on over a line break.
+	   On paper and in forced colours, where a background may be dropped, the plans are simply crossed out. */
+	@media screen and (forced-colors: none) {
+		.memo.unstruck s {
+			text-decoration-color: transparent;
+			background: linear-gradient(var(--office-stamp), var(--office-stamp)) no-repeat 0 44% / 0 3px;
+		}
+		.memo.struck s {
+			background-size: 100% 3px;
+			transition: background-size 0.22s linear var(--wait);
+		}
 	}
 
 	table {
