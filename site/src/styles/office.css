@@ -70,6 +70,57 @@ body {
 	color: var(--office-photo-ink);
 }
 
+/*
+ * Copying is acknowledged: the icon turns into a tick and the "Copied!" slip comes down like a stamp. The button and
+ * the slip are square, and the slip is ink on paper instead of the library's green. The library puts it into the
+ * button's box, and takes it away once it has faded out. (Set here: a change to the code theme's settings leaves
+ * cached pages pointing at a stylesheet that is gone.)
+ */
+.sl-markdown-content .expressive-code .copy :is(.feedback, button, button div) {
+	border-radius: 0;
+}
+.sl-markdown-content .expressive-code .copy .feedback {
+	--tooltip-bg: var(--office-ink);
+	color: var(--office-form);
+	transform: none;
+	transition-property: opacity;
+}
+.sl-markdown-content .expressive-code .copy .feedback.show {
+	transition: none;
+}
+.sl-markdown-content .expressive-code .copy:has(.feedback) button {
+	opacity: 1;
+}
+.sl-markdown-content .expressive-code .copy:has(.feedback) button::after {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5'%3E%3Cpath d='M3 12.5l6 6L21 6'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5'%3E%3Cpath d='M3 12.5l6 6L21 6'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: no-preference) {
+	.sl-markdown-content .expressive-code .copy .feedback.show {
+		animation: copy-stamp 140ms cubic-bezier(0.5, 0, 0.75, 0);
+	}
+	.sl-markdown-content .expressive-code .copy:has(.feedback) button::after {
+		animation: copy-tick 140ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+}
+@keyframes copy-stamp {
+	from {
+		opacity: 0;
+		scale: 1.4;
+	}
+}
+@keyframes copy-tick {
+	from {
+		scale: 0.4;
+	}
+}
+/* On a touch screen the button is larger and reaches into the second line, so both stop short of it. */
+@media (hover: none) {
+	.sl-markdown-content .expressive-code :nth-child(-n + 2 of .ec-line) .code {
+		padding-inline-end: calc(2.5rem + var(--ec-codePadInl));
+	}
+}
+
 /* Tables are ruled like the forms. */
 /* A path in a cell breaks only where it may (Header.astro marks the places), never inside a word. */
 .sl-markdown-content td code:not(.not-content *) {
