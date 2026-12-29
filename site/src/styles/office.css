@@ -26,6 +26,12 @@ body {
 .sl-heading-wrapper.level-h3 {
 	margin-top: 2rem !important;
 }
+/* A page that opens on a heading already has the rule under its title. */
+.sl-markdown-content > .sl-heading-wrapper.level-h2:first-child {
+	margin-top: 0 !important;
+	border-top: 0;
+	padding-top: 0;
+}
 
 .sl-markdown-content a:not(.not-content *) {
 	color: var(--office-typed);
