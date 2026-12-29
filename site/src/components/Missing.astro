@@ -46,6 +46,22 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 		color: var(--office-stamp);
 		transform: rotate(-9deg);
 	}
+	/* It comes down once, as the stamps on the front page do. */
+	@media (prefers-reduced-motion: no-preference) {
+		/* On its way down the stamp is wider than a narrow screen, and must not make the page slide sideways. */
+		.photo {
+			contain: layout;
+		}
+		.stamp {
+			animation: hit 0.22s cubic-bezier(0.3, 0, 0.2, 1);
+		}
+		@keyframes hit {
+			from {
+				opacity: 0;
+				transform: rotate(-9deg) scale(2.1);
+			}
+		}
+	}
 	p {
 		margin: 0 0 0.75rem;
 		max-width: 30ch;
