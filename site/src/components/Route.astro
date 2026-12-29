@@ -12,7 +12,7 @@ const { steps } = Astro.props;
 		steps.map(({ step, exits = [], on, enter }) => (
 			<li>
 				<div class="row">
-					<span class="step">{step}</span>
+					<span class="step"><span>{step.split(/(?<=:)/).map((part, at) => <>{at > 0 && <wbr />}{part}</>)}</span></span>
 					{enter && <span class="enter">{enter}</span>}
 					{exits.length > 0 && (
 						<ul>
@@ -39,32 +39,41 @@ const { steps } = Astro.props;
 		list-style: none;
 	}
 	.route {
+		/* Where the line down stands. The spaces here are capped, so that large text keeps room for words. */
+		--spine: min(1.5rem, 24px);
 		/* Narrow or wide goes by the drawing's own width, not the window's: the index takes its share of that. */
 		container-type: inline-size;
 		margin-block: 1.75rem;
 		border: 2px solid var(--office-edge);
-		padding: 1.25rem;
+		padding: min(1.25rem, 6.25vw);
 		font-size: 0.9375rem;
 		line-height: 1.35;
+		/* Only where a word can't fit its box at all. */
+		overflow-wrap: anywhere;
 	}
 	.route > li + li {
+		--drop: 2rem;
 		position: relative;
-		padding-top: 2rem;
+		padding-top: var(--drop);
+	}
+	/* The words on the way down have their own room, however many lines they take, so less is left after them. */
+	.route > li:has(> .on) + li {
+		--drop: 0.75rem;
 	}
 	/* The arrow from the step above. */
 	.route > li + li::before,
 	.route > li + li::after {
 		content: '';
 		position: absolute;
-		left: 1.5rem;
+		left: var(--spine);
 	}
 	.route > li + li::before {
 		top: 0;
-		height: 2rem;
+		height: var(--drop);
 		border-left: 2px solid var(--office-edge);
 	}
 	.route > li + li::after {
-		top: calc(2rem - 7px);
+		top: calc(var(--drop) - 7px);
 		margin-left: -4px;
 		border: 5px solid transparent;
 		border-top: 7px solid var(--office-edge);
@@ -79,14 +88,13 @@ const { steps } = Astro.props;
 		align-self: stretch;
 		display: flex;
 		align-items: center;
-		padding: 0.6rem 0.8rem;
+		padding: 0.6rem min(0.8rem, 13px);
 		border: 2px solid var(--office-edge);
 		background: var(--office-shade);
 		font-weight: 600;
-		overflow-wrap: anywhere;
 	}
 	.exit {
-		padding: 0.45rem 0.7rem;
+		padding: 0.45rem min(0.7rem, 12px);
 		border: 1px solid var(--office-edge);
 	}
 	ul {
@@ -124,26 +132,56 @@ const { steps } = Astro.props;
 		padding-left: 0.9rem;
 	}
 	.on {
+		display: block;
+		position: relative;
+		padding: 0.3rem 0 0 calc(var(--spine) + 0.75rem);
+	}
+	.on::before {
+		content: '';
 		position: absolute;
-		margin: 0.3rem 0 0 2.25rem;
+		inset-block: 0;
+		left: var(--spine);
+		border-left: 2px solid var(--office-edge);
 	}
 	.route > li {
 		position: relative;
 	}
 	@container (max-width: 40rem) {
 		.row {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 		}
 		.enter {
-			padding: 0.4rem 0 0 0.8rem;
+			padding: 0.4rem 0 0 min(0.8rem, 13px);
 		}
+		/* The line goes on down from the step, and a branch with its own tip turns off to each exit. */
 		ul {
-			margin: 0.75rem 0 0 1.5rem;
+			margin-left: var(--spine);
+			padding-top: 0.75rem;
 			border-left: 2px solid var(--office-edge);
 		}
 		ul li {
 			grid-template-columns: 1fr;
-			padding-left: 0.8rem;
+			padding-left: min(1.25rem, 20px);
+		}
+		ul .exit {
+			position: relative;
+		}
+		ul .exit::before,
+		ul .exit::after {
+			content: '';
+			position: absolute;
+			right: calc(100% + 1px);
+		}
+		ul .exit::before {
+			top: calc(50% - 1px);
+			width: min(1.25rem, 20px);
+			border-top: 2px solid var(--office-edge);
+		}
+		ul .exit::after {
+			top: calc(50% - 5px);
+			border: 5px solid transparent;
+			border-left: 7px solid var(--office-edge);
+			border-right: 0;
 		}
 		ul .when {
 			border: 0;
