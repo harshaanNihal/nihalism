@@ -1,9 +1,10 @@
 // Makes the pages whose source is elsewhere in the repo, before `dev` and `build`: one for each skill, one that
-// explains all fifteen patterns, and the changelog and contributing pages when those files exist. The pages are git-ignored.
+// explains all fifteen patterns, under a sheet of drawings of them, and the changelog and contributing pages when those files exist. The pages are git-ignored.
 // Usage: node scripts/pages-from-skills.mjs. Exits 1 on anything it can't read.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sheet } from '../src/office/drawings.mjs';
 import { EXAMPLES } from '../src/office/examples.mjs';
 import { face } from '../src/office/face.mjs';
 import { PATTERNS } from '../src/office/patterns.mjs';
@@ -121,6 +122,8 @@ function patternsPage() {
     'Most jobs need none of them. [See whether yours does](/nihalism/start/do-i-need-a-pattern/), or let [`/nihalism:pick`](/nihalism/commands/pick/) choose.',
     "The lines below come from the commands themselves, so they speak to Claude. The examples show what you could type.",
   ];
+  const sheetGoesAt = parts.length;
+  const tiles = [];
   PATTERNS.forEach(({ name }, index) => {
     current = `skills/${name}/SKILL.md`;
     const { front, title, body } = skill(read(current));
@@ -131,6 +134,7 @@ function patternsPage() {
       return found.replace(/`([\w-]+)`/g, (code, other) => (isPattern.has(other) ? `[${code}](/nihalism/commands/${other}/)` : code));
     };
     if (!EXAMPLES[name]) throw new Error('has no example in site/src/office/examples.mjs');
+    tiles.push({ name, title });
     parts.push(
       `## ${title}`,
       `<div class="pattern-photo not-content" aria-hidden="true"><svg viewBox="-60 -62 120 124">${face(index)}</svg></div>`,
@@ -142,6 +146,7 @@ function patternsPage() {
       `[Every step of ${name}](/nihalism/commands/${name}/)`,
     );
   });
+  parts.splice(sheetGoesAt, 0, sheet(tiles));
   page('commands/patterns', {
     source: 'site/scripts/pages-from-skills.mjs',
     title: 'The fifteen patterns',

@@ -32,7 +32,7 @@ export default defineConfig({
       ],
       // Starlight adds the page's path inside site/ to this.
       editLink: { baseUrl: `${REPO}/edit/main/site/` },
-      customCss: ['./src/styles/tokens.css', './src/styles/office.css'],
+      customCss: ['./src/styles/tokens.css', './src/styles/office.css', './src/styles/tiles.css'],
       components: {
         Header: './src/components/Header.astro',
         PageTitle: './src/components/PageTitle.astro',
