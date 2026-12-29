@@ -261,6 +261,22 @@ site-search dialog {
 	background: var(--office-form) !important;
 }
 
+/* Search comes out from under the bar. It closes at once. */
+@media (prefers-reduced-motion: no-preference) {
+	site-search dialog[open] {
+		animation: search-open 140ms ease-out;
+	}
+}
+@keyframes search-open {
+	/* The room outside the edges is for the shadow. */
+	from {
+		clip-path: inset(0 -5rem 100% -5rem);
+	}
+	to {
+		clip-path: inset(0 -5rem -5rem -5rem);
+	}
+}
+
 /* The mobile menu button is part of the bar, not a floating disc. */
 .sl-menu-button {
 	border-radius: 0 !important;
