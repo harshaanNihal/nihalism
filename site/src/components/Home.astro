@@ -28,7 +28,7 @@ const files = PATTERNS.map((pattern, index) => {
 <div class="home not-content">
 	<section class="sheet hero" aria-labelledby="_top">
 		<div class="head"><span>Notice to all staff</span><span>For Claude Code</span></div>
-		<div class="cell title"><h1 id="_top">Fifteen applied. None were needed.</h1></div>
+		<div class="cell title"><h1 id="_top"><span>Fifteen applied.</span> <span>None were needed.</span></h1></div>
 		<div class="cell">
 			<p class="field">What this is</p>
 			<p class="typed">Fifteen agent patterns as fifteen commands, and a guide that will usually tell you that you need none of them.</p>
@@ -248,6 +248,10 @@ const files = PATTERNS.map((pattern, index) => {
 	h1 {
 		font-size: clamp(3.5rem, 8.4vw, 8rem);
 		line-height: 0.86;
+	}
+	/* One sentence a line. */
+	h1 span {
+		display: block;
 	}
 	.tick {
 		display: flex;
@@ -525,6 +529,15 @@ const files = PATTERNS.map((pattern, index) => {
 		}
 		.file:hover {
 			transform: none;
+		}
+	}
+	/* From here each sentence fits on one line, sized by the cell it is in. */
+	@media (min-width: 36rem) {
+		.hero .title {
+			container-type: inline-size;
+		}
+		.hero h1 {
+			font-size: min(8rem, 19vw, 15.9cqi);
 		}
 	}
 	@media (max-width: 36rem) {
