@@ -454,6 +454,19 @@ const files = PATTERNS.map((pattern, index) => {
 		background: var(--office-photo);
 		color: var(--office-photo-ink);
 	}
+	/* The face blinks once when its file is lifted. The eyes are the last path of the drawing. */
+	@media (prefers-reduced-motion: no-preference) and (min-width: 56.01rem) {
+		.drawer:not(.row) .file:hover svg :global(g > path:last-child) {
+			transform-box: fill-box;
+			transform-origin: center;
+			animation: blink 0.18s 0.3s;
+		}
+		@keyframes blink {
+			50% {
+				transform: scaleY(0.1);
+			}
+		}
+	}
 	.file h2 {
 		margin: 10px 0 6px;
 		font-size: 1.4375rem;
