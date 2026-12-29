@@ -58,6 +58,7 @@
 	visibility: hidden;
 }
 .nav-pane.is-on {
+	z-index: 1;
 	opacity: 1;
 	/* Not `visible`, which would leave it readable to a screen reader after the sheet has closed. */
 	visibility: inherit;
@@ -272,12 +273,13 @@
 	}
 	.nav-pane {
 		translate: calc(var(--dir, 1) * -34px) 0;
-		transition: opacity 0.16s ease-out, translate 0.42s var(--ease), visibility 0s 0.2s;
+		transition: opacity 0.12s linear 0.1s, translate 0.42s var(--ease), visibility 0s 0.22s;
 	}
-	/* The pane coming in starts on the side the pointer came from, a little after the sheet has begun to move. */
+	/* The pane coming in starts on the side the pointer came from. It is laid over the old one, which stays until it is
+	   covered, so that there is always text to read. */
 	.nav-pane.is-on {
 		translate: none;
-		transition: opacity 0.28s ease-out 0.07s, translate 0.42s var(--ease), visibility 0s;
+		transition: opacity 0.14s ease-out, translate 0.42s var(--ease), visibility 0s;
 	}
 	.nav-pane.is-waiting {
 		translate: calc(var(--dir, 1) * 34px) 0;
