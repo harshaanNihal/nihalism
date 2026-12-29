@@ -1,5 +1,6 @@
 // Makes the pages whose source is elsewhere in the repo, before `dev` and `build`: one for each skill, one that
-// explains all fifteen patterns, under a sheet of drawings of them, and the changelog and contributing pages when those files exist. The pages are git-ignored.
+// explains all fifteen patterns under a sheet of drawings of them, and the changelog and contributing pages when
+// those files exist. The pages are git-ignored.
 // Usage: node scripts/pages-from-skills.mjs. Exits 1 on anything it can't read.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
