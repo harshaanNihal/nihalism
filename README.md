@@ -83,4 +83,6 @@ Only the description of `pick` is loaded in every session. There are no hooks, n
 
 Several of the patterns come from Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). The idea of a team that lives in the repository comes from [Squad](https://github.com/github/squad) by Brady Gaster and contributors. The site's fonts, Archivo and Courier Prime, come with the [SIL Open Font License](site/src/fonts/OFL.txt). The words, the drawings and the tests are our own, and this is not an official project of any of them.
 
+nihalism is free. If it helps you, you can [donate through GitHub Sponsors](https://github.com/sponsors/harshaanNihal).
+
 [MIT license](LICENSE).
