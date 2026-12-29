@@ -114,22 +114,22 @@ const files = PATTERNS.map((pattern, index) => {
 			<svg viewBox="-60 -62 120 124" aria-hidden="true" set:html={face(17)} />
 			<div><h3>checker</h3><p class="typed">Gets your request and the result, and not the builder's opinion of it.</p></div>
 		</div>
-		<dl class="figures remembered">
-			<div><dt>of 10 crews still knew in the next session what they had been told in passing</dt><dd>10</dd></div>
-			<div><dt>of 10 teams set up by plain Claude</dt><dd>1</dd></div>
-			<div><dt>of 10 single sessions, for a fifth of the cost</dt><dd>0</dd></div>
-		</dl>
+		<ul class="figures remembered">
+			<li><strong>10</strong> <span>of 10 crews still knew in the next session what they had been told in passing</span></li>
+			<li><strong>1</strong> <span>of 10 teams set up by plain Claude</span></li>
+			<li><strong>0</strong> <span>of 10 single sessions, for a fifth of the cost</span></li>
+		</ul>
 		<p class="caveat">One small project, one model, and a test written together with the command. <a href={`${base}/proof/smaller-tests/`}>How it was tested</a></p>
 		<a class="more" href={`${base}/crew/your-first-crew/`}>Start a crew</a>
 	</section>
 
 	<section class="sheet">
 		<div class="cell"><h2>Does it help? Not measurably.</h2></div>
-		<dl class="figures">
-			<div><dt>of 80 jobs right without the plugin</dt><dd>77</dd></div>
-			<div><dt>of 80 right with it. A difference this small can be chance</dt><dd>80</dd></div>
-			<div><dt>more cost for each job</dt><dd>21%</dd></div>
-		</dl>
+		<ul class="figures">
+			<li><strong>77</strong> <span>of 80 jobs right without the plugin</span></li>
+			<li><strong>80</strong> <span>of 80 right with it. A difference this small can be chance</span></li>
+			<li><strong>21%</strong> <span>more cost for each job</span></li>
+		</ul>
 		<a class="more" href={`${base}/proof/exam/`}>Read the exam</a>
 	</section>
 
@@ -180,7 +180,7 @@ const files = PATTERNS.map((pattern, index) => {
 		line-height: 1.45;
 		color: var(--office-ink);
 	}
-	:is(h1, h2, h3, p, dl, dd) {
+	:is(h1, h2, h3, p, ul) {
 		margin: 0;
 	}
 	:is(h1, h2) {
@@ -354,10 +354,11 @@ const files = PATTERNS.map((pattern, index) => {
 		white-space: nowrap;
 		color: var(--office-stamp);
 		transform: rotate(-9deg);
-		visibility: hidden;
+		/* Not yet stamped is only unseen: a screen reader reads it from the start. */
+		opacity: 0;
 	}
 	.no .stamp {
-		visibility: visible;
+		opacity: 1;
 	}
 
 	.split {
@@ -453,21 +454,22 @@ const files = PATTERNS.map((pattern, index) => {
 	.figures {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
+		padding: 0;
+		list-style: none;
 	}
-	.figures > div {
-		display: flex;
-		flex-direction: column-reverse;
-		justify-content: flex-end;
+	.figures > li {
 		padding: 1.25rem;
 		border-top: var(--line);
 	}
-	.figures > div + div {
+	.figures > li + li {
 		border-inline-start: var(--line);
 	}
-	.figures dt {
+	.figures span {
+		display: block;
 		max-width: 26ch;
 	}
-	.figures dd {
+	.figures strong {
+		display: block;
 		font-size: clamp(4.5rem, 9vw, 7rem);
 		font-weight: 800;
 		font-stretch: 62%;
@@ -564,7 +566,7 @@ const files = PATTERNS.map((pattern, index) => {
 		.hero .cell + .cell,
 		.split > * + *,
 		.member + .member,
-		.figures > div + div {
+		.figures > li + li {
 			border-inline-start: 0;
 		}
 		.split > * + * {
@@ -688,7 +690,7 @@ const files = PATTERNS.map((pattern, index) => {
 		.head,
 		:is(th, td),
 		.member,
-		.figures > div,
+		.figures > li,
 		.caveat,
 		.more {
 			padding-inline: 0.75rem;
@@ -719,7 +721,7 @@ const files = PATTERNS.map((pattern, index) => {
 		.member {
 			flex-wrap: wrap;
 		}
-		.figures dd {
+		.figures strong {
 			font-size: min(4.5rem, 28vw);
 		}
 		.command span {
