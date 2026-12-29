@@ -11,17 +11,17 @@ import { face } from '../office/face.mjs';
 			<span class="file">keeps its own notes in<br /><code>.claude/agent-memory/builder/</code></span>
 		</div>
 		<ul class="talk">
-			<li class="to-left">your request, word for word</li>
-			<li class="to-right">what changed</li>
-			<li class="to-left">the faults, at most twice</li>
+			<li class="to-left"><span class="sr-only">Your session to the builder: </span>your request, word for word</li>
+			<li class="to-right"><span class="sr-only">The builder to your session: </span>what changed</li>
+			<li class="to-left"><span class="sr-only">Your session to the builder: </span>the faults, at most twice</li>
 		</ul>
 		<div class="desk session">
 			<b>your session</b>
 			<span class="file">does small tasks itself and starts nobody</span>
 		</div>
 		<ul class="talk">
-			<li class="to-right">your request and the changed files</li>
-			<li class="to-left">the faults it found</li>
+			<li class="to-right"><span class="sr-only">Your session to the checker: </span>your request and the changed files</li>
+			<li class="to-left"><span class="sr-only">The checker to your session: </span>the faults it found</li>
 		</ul>
 		<div class="desk checker">
 			<svg viewBox="-60 -62 120 124" aria-hidden="true" set:html={face(17)} />
@@ -145,9 +145,11 @@ import { face } from '../office/face.mjs';
 		.builder + .talk .to-left::before,
 		.session + .talk .to-left::before {
 			content: '↑';
+			content: '↑' / '';
 		}
 		.to-right::before {
 			content: '↓';
+			content: '↓' / '';
 		}
 	}
 </style>
