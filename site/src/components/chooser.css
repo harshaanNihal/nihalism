@@ -52,7 +52,8 @@
 }
 .chooser-row {
 	display: flex;
-	gap: 2.25rem;
+	flex-wrap: wrap;
+	gap: 0 2.25rem;
 }
 .chooser-box {
 	display: inline-flex;
@@ -102,6 +103,12 @@
 @media (max-width: 48rem) {
 	.chooser-list {
 		columns: 1;
+	}
+}
+/* A narrow phone with large text: a long word breaks before the page slides sideways. */
+@media (max-width: 19rem) {
+	.chooser {
+		overflow-wrap: anywhere;
 	}
 }
 .request-form {

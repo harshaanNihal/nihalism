@@ -549,7 +549,8 @@ const files = PATTERNS.map((pattern, index) => {
 		.split,
 		.staff,
 		.figures {
-			grid-template-columns: 1fr;
+			/* minmax, so that a long word can't widen the column past the sheet. */
+			grid-template-columns: minmax(0, 1fr);
 		}
 		.hero .title {
 			grid-row: auto;
@@ -676,6 +677,46 @@ const files = PATTERNS.map((pattern, index) => {
 		}
 	}
 	@media (max-width: 19rem) {
+		.cell,
+		.hero .cell,
+		.hero .title,
+		.head,
+		:is(th, td),
+		.member,
+		.figures > div,
+		.caveat,
+		.more {
+			padding-inline: 0.75rem;
+		}
+		h2 {
+			font-size: min(2.5rem, 12vw);
+			overflow-wrap: anywhere;
+		}
+		/* Two columns would be a few letters wide each, so a row is one above the other. */
+		:is(table, tbody, tr, th, td) {
+			display: block;
+		}
+		thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+		:is(th, td) {
+			overflow-wrap: anywhere;
+		}
+		td + td {
+			border-top: 0;
+			border-inline-start: 0;
+			padding-top: 0;
+		}
+		.member {
+			flex-wrap: wrap;
+		}
+		.figures dd {
+			font-size: min(4.5rem, 28vw);
+		}
 		.command span {
 			padding-inline-start: 0;
 			text-indent: 0;
