@@ -59,6 +59,9 @@
 }
 .nav-pane.is-on {
 	z-index: 1;
+	/* The spread covers what a smaller sheet leaves of a larger one. */
+	background: var(--office-form);
+	box-shadow: 0 0 0 100rem var(--office-form);
 	opacity: 1;
 	/* Not `visible`, which would leave it readable to a screen reader after the sheet has closed. */
 	visibility: inherit;
