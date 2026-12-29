@@ -260,11 +260,24 @@ site-search dialog {
 	border: 2px solid var(--office-edge) !important;
 	background: var(--office-form) !important;
 }
+/* The page behind it is dimmed and stays sharp. */
+site-search dialog::backdrop {
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
 
 /* Search comes out from under the bar. It closes at once. */
 @media (prefers-reduced-motion: no-preference) {
 	site-search dialog[open] {
 		animation: search-open 140ms ease-out;
+	}
+	site-search dialog[open]::backdrop {
+		animation: backdrop-in 140ms ease-out;
+	}
+}
+@keyframes backdrop-in {
+	from {
+		opacity: 0;
 	}
 }
 @keyframes search-open {
