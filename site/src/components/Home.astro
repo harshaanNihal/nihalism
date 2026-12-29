@@ -16,7 +16,8 @@ const files = PATTERNS.map((pattern, index) => {
 	return {
 		...pattern,
 		style: {
-			left: `${(lower ? 60 + place * 158 : place * 143.5) / 12.4}%`,
+			// Spread over the drawer's own width, so that the last file of a row never leaves it.
+			left: lower ? `calc(60px + (100% - 296px) * ${place} / 6)` : `calc((100% - 236px) * ${place} / 7)`,
 			top: `${(lower ? 318 : 0) + DROP[place]}px`,
 			'--tilt': `${TILT[(index * 3) % 8]}deg`,
 		},
@@ -489,6 +490,41 @@ const files = PATTERNS.map((pattern, index) => {
 		color: inherit;
 	}
 
+	/* In the drawer the files overlap, so a name wraps inside the strip that shows and the stamp sits at the foot. */
+	@media (min-width: 56.01rem) {
+		.drawer {
+			container-type: inline-size;
+			height: 664px;
+		}
+		.file {
+			height: 320px;
+		}
+		.file:nth-child(n + 9) {
+			margin-top: 22px;
+		}
+		.file:not(:nth-child(8), :nth-child(15)) h2 {
+			/* The strip that shows, less the padding. */
+			max-width: calc((100cqi - 236px) / 7 - 16px);
+			font-size: min(1.4375rem, 1.85cqi);
+			/* A long word loses a letter under the next file; it never breaks in two. */
+			overflow-wrap: normal;
+		}
+		/* The stamp shrinks with the strip that shows. */
+		.stamp {
+			top: auto;
+			bottom: 10px;
+			left: 5px;
+			padding: 0.28em 0.32em 0.2em;
+			border-width: max(2px, 0.14em);
+			font-size: min(1.5625rem, 2cqi);
+		}
+		/* In a narrow drawer the names are set tighter. */
+		@container (max-width: 68rem) {
+			.file h2 {
+				font-stretch: 62%;
+			}
+		}
+	}
 	@media (max-width: 56rem) {
 		.hero,
 		.split,
