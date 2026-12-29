@@ -48,7 +48,8 @@
 	font-weight: 700;
 	color: var(--office-typed);
 }
-.chooser-text a {
+/* Also the link in the note for a browser without JavaScript. */
+.chooser a {
 	color: var(--office-ink);
 	text-underline-offset: 0.2em;
 }
@@ -118,6 +119,12 @@
 @media (max-width: 19rem) {
 	.chooser {
 		overflow-wrap: anywhere;
+	}
+}
+/* Without JavaScript there is one line to show, not a form to keep room for. */
+@media (scripting: none) {
+	.chooser {
+		min-height: 0;
 	}
 }
 .request-form {

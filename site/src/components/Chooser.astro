@@ -3,10 +3,17 @@
 import { PATTERNS } from '../office/patterns.mjs';
 import './chooser.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// The page with the questions in words has the form too, and mustn't send its reader to itself.
+const inWords = 'start/do-i-need-a-pattern';
+const here = Astro.locals.starlightRoute.id === inWords;
 ---
 
 <form-of-request class="chooser" data-patterns={JSON.stringify(PATTERNS)} data-base={base}>
-	<noscript><p>The form needs JavaScript. <a href={`${base}/start/do-i-need-a-pattern/`}>The same questions in words</a>.</p></noscript>
+	<noscript>
+		<p>
+			The form needs JavaScript. {here ? 'The same questions are written out below.' : <><a href={`${base}/${inWords}/`}>The same questions in words</a>.</>}
+		</p>
+	</noscript>
 </form-of-request>
 
 <script>
