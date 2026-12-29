@@ -77,7 +77,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 				this.button('chooser-again', 'Fill in another one', 0);
 			}
 			heading.tabIndex = -1;
-			if (move) heading.focus({ preventScroll: true });
+			if (!move) return;
+			heading.focus({ preventScroll: true });
+			// A long list gives way to a few lines, which would otherwise be left above the screen.
+			this.scrollIntoView({ block: 'nearest' });
 		}
 	}
 	customElements.define('form-of-request', FormOfRequest);
