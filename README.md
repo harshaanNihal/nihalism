@@ -6,6 +6,8 @@
 
 Fifteen AI agent patterns as commands for Claude Code, a guide that will usually tell you that you need none of them, and a crew of two for when you do.
 
+An agent pattern is a way to set up an AI agent's work, such as keeping notes or having another agent check it.
+
 **[Read the docs](https://harshaannihal.github.io/nihalism/)** · [Which pattern do I need?](https://harshaannihal.github.io/nihalism/start/do-i-need-a-pattern/) · [The exam](https://harshaannihal.github.io/nihalism/proof/exam/) · [Changelog](CHANGELOG.md)
 
 <img src="docs/images/pick.gif" alt="A Claude Code session. Somebody asks /nihalism:pick how to set up four agents for a bot that answers questions about a two-page returns policy. The answer: set up none of the four, use one model call with the whole policy in the system prompt.">

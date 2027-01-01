@@ -48,7 +48,9 @@ The brackets give the range the true figure is likely in (a 95% interval). The e
 
 On the normal tasks, the subagent runs used about twice the tokens and took longer, 27.8 minutes against 17.5 on average. On the longest tasks they solved more.
 
-This compared one product's way of using many agents. It did not test a builder and a checker.
+Other products did not all lose by it. On the same 100 normal tasks, Codex solved 71 either way, and Kimi Code solved 59 with several agents against 77 with one.
+
+The table shows one product's way of using many agents. The study did not test a builder and a checker.
 
 ## The crew
 
