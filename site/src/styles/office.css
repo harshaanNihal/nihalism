@@ -346,6 +346,11 @@ mobile-starlight-toc .toggle {
 	}
 }
 
+/* The link to edit a page is big enough for a thumb. */
+footer .meta a {
+	min-height: 1.75rem;
+}
+
 /* On paper a heading stays with what follows it, and a table or a drawing is not cut in two. */
 @media print {
 	.sl-heading-wrapper {
