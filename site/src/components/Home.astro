@@ -32,7 +32,11 @@ const files = PATTERNS.map((pattern, index) => {
 		<div class="cell title"><h1 id="_top"><span>Fifteen applied.</span> <span>None were needed.</span></h1></div>
 		<div class="cell">
 			<p class="field">What this is</p>
-			<p class="typed">Fifteen agent patterns as fifteen commands, and a guide that will usually tell you that you need none of them.</p>
+			<p class="typed">Fifteen AI agent patterns as commands: ways to set up an agent's work, such as keeping notes or having it checked. A guide says whether your job needs one. Usually it doesn't.</p>
+		</div>
+		<div class="cell why">
+			<p class="field">Why ask first</p>
+			<p class="typed">In <a href="https://arxiv.org/abs/2610.10263">one study</a>, one agent solved 83 of 100 short coding tasks. Several at once solved 59, for twice the tokens. On long tasks the results were mixed.</p>
 		</div>
 		<div class="cell">
 			<div class="install">
@@ -318,8 +322,21 @@ const files = PATTERNS.map((pattern, index) => {
 		border-bottom: 0;
 	}
 	.hero .title {
-		grid-row: 2 / span 3;
+		grid-row: 2 / span 2;
 		padding: 1.75rem 1.25rem 2rem;
+	}
+	/* Under the headline, beside the boxes to tick. */
+	.hero .cell + .why {
+		grid-area: 4 / 1;
+		border-inline-start: 0;
+		border-top: var(--line);
+		border-bottom: 0;
+	}
+	.hero .why p {
+		max-width: 46ch;
+	}
+	.hero .why a {
+		color: inherit;
 	}
 	.hero .typed {
 		font-size: 1.125rem;
@@ -742,6 +759,11 @@ const files = PATTERNS.map((pattern, index) => {
 		}
 		.hero .title {
 			grid-row: auto;
+			border-bottom: var(--line);
+		}
+		.hero .cell + .why {
+			grid-area: auto;
+			border-top: 0;
 			border-bottom: var(--line);
 		}
 		.hero .cell + .cell,
