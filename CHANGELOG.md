@@ -37,7 +37,7 @@ All notable changes to nihalism are in this file. The format follows [Keep a Cha
 - `guardrails` lets through everything its rule does not cover, so it no longer blocks normal work.
 - `parallelization` no longer covers voting, where several agents answer one question.
 - `react-loop` names its steps Guess, Test and Result, and its proof is every turn's guess, test and result.
-- `pick` cites a study of parallel agents, which solved 59 of 100 coding tasks against 83 for one agent.
+- `pick` cites a study of parallel agents, in which Claude Code solved 59 of 100 coding tasks with them and 83 with one agent.
 
 ## [1.0.2] - 2026-12-26
 
