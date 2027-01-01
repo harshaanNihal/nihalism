@@ -2,6 +2,12 @@
 
 All notable changes to nihalism are in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+
+- `pick` no longer opens a pattern's file when you only want advice. It wasn't always allowed to, and then said so in its answer.
+
 ## [1.2.0] - 2026-12-28
 
 ### Added
