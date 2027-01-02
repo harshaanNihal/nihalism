@@ -79,7 +79,7 @@ body {
 	max-width: 36rem;
 }
 
-/* On the page that explains all fifteen, each pattern has its photo beside the words. */
+/* On the page that explains all the patterns, each pattern has its photo beside the words. */
 .pattern-photo {
 	float: inline-end;
 	margin: 0 0 1rem 1.5rem;
@@ -207,7 +207,7 @@ body {
 	background: var(--office-ink);
 	color: var(--office-form);
 }
-/* The page that explains all fifteen lies on top of the index, as a sheet of paper. */
+/* The page that explains all the patterns lies on top of the index, as a sheet of paper. */
 .sidebar-content a[data-overview]:not([aria-current='page']) {
 	box-shadow: inset 0 0 0 2px var(--office-edge);
 	background: var(--office-form);

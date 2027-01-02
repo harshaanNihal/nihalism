@@ -22,11 +22,11 @@ const page = ({ width, height, share }) => `<!doctype html><meta charset="utf-8"
 .words{display:grid;grid-template-columns:${share ? '1fr' : '1fr 400px'}${share ? ';align-content:start' : ''}}.words>*{padding:${share ? '26px' : '20px'} 22px}
 h1{font-weight:800;font-stretch:62%;font-size:${share ? 140 : 92}px;line-height:.86;letter-spacing:-.01em}
 p{${share ? 'padding-top:4px !important' : 'height:100%;border-left:1px solid var(--office-rule)'};font:400 ${share ? 29 : 23}px/1.35 Courier Prime;color:var(--office-typed)}p span{display:block;margin-bottom:6px;font:600 15px Archivo;color:var(--office-mute)}
-.row{position:relative;display:grid;grid-template-columns:repeat(15,1fr);border-top:3px solid;background:var(--office-desk)}.row svg{width:100%;height:${share ? 92 : 94}px;padding-top:9px;border-left:1px solid var(--office-ink)}.row svg:first-child{border:0}
+.row{position:relative;display:grid;grid-template-columns:repeat(17,1fr);border-top:3px solid;background:var(--office-desk)}.row svg{width:100%;height:${share ? 92 : 94}px;padding-top:9px;border-left:1px solid var(--office-ink)}.row svg:first-child{border:0}
 i{position:absolute;right:${share ? 34 : 60}px;top:${share ? -48 : -34}px;padding:11px 14px 7px;border:6px solid var(--office-stamp);background:var(--office-form);color:var(--office-stamp);font:800 ${share ? 62 : 50}px/1 Archivo;font-stretch:62%;transform:rotate(-7deg)}
 </style><div class="sheet"><div class="head"><b>nihalism</b><span>For Claude Code</span></div>
-<div class="words"><h1>Fifteen applied.<br>None were needed.</h1><p>${share ? '' : '<span>What this is</span>'}Fifteen agent patterns as commands, a guide that usually says none, and a crew of two who remember.</p></div>
-<div class="row">${Array.from({ length: 15 }, (_, number) => `<svg viewBox="-60 -62 120 124">${face(number, 'var(--office-ink)', 'var(--office-form)')}</svg>`).join('')}<i>Not needed</i></div></div>`;
+<div class="words"><h1>Seventeen applied.<br>None were needed.</h1><p>${share ? '' : '<span>What this is</span>'}Seventeen agent patterns as commands, and a guide that usually says you need none of them.</p></div>
+<div class="row">${Array.from({ length: 17 }, (_, number) => `<svg viewBox="-60 -62 120 124">${face(number, 'var(--office-ink)', 'var(--office-form)')}</svg>`).join('')}<i>Not needed</i></div></div>`;
 
 const work = mkdtempSync(join(tmpdir(), 'nihalism-pictures-'));
 for (const [file, size] of [

@@ -17,7 +17,7 @@ Your copy may be older than the crew. [Update the plugin](/nihalism/start/instal
 
 ### Claude never starts a pattern on its own
 
-That is intended: only `pick` can be opened by Claude, and the other sixteen commands run when you type them. You can also ask in plain words, such as "use best of N on this", and the guide opens the right file.
+That is intended: only `pick` can be opened by Claude, and the other seventeen commands run when you type them. You can also ask in plain words, such as "use best of N on this", and the guide opens the right file.
 
 ### The guide keeps saying none
 
@@ -35,7 +35,7 @@ Not measurably, in an [exam of 80 jobs](/nihalism/proof/exam/) on five of the pa
 
 ### A new member can't be found
 
-Start a new session, which is what `crew` asks for after saving members. If it is still missing, check that its file is in `.claude/agents/`, starts with `---` on the first line and has a `name` and a `description`. [`claude plugin validate .claude/agents`](https://code.claude.com/docs/en/sub-agents) finds front matter that can't be read.
+Claude Code [picks up a new agent file](https://code.claude.com/docs/en/sub-agents) within seconds. If it is still missing, check that its file is in `.claude/agents/`, starts with `---` on the first line and has a `name` and a `description`. If the file is right, start a new session. [`claude plugin validate .claude/agents`](https://code.claude.com/docs/en/sub-agents) finds front matter that can't be read.
 
 ### A member forgot everything
 
@@ -49,9 +49,9 @@ The task was small enough for one agent, and a test or a look could settle it. T
 
 Run `/nihalism:crew hire` with the problem and where you saw it. The first time it is written into an existing member's notes; a new member comes when it happens again, or when neither can do the work.
 
-### Do I need a crew to use the patterns?
+### Do I need a crew to use the other patterns?
 
-No. They are separate commands.
+No. Each pattern is its own command, and `crew` is one of them.
 
 ## Your code and your data
 

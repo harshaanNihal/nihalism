@@ -16,7 +16,7 @@ If you only use the plugin, you don't write or commit any of these. They arrive 
 | `skills/crew/SKILL.md` | The crew command |
 | `skills/crew/references/members.md` | Templates for the builder, the checker and `CREW.md` |
 | `skills/crew/scripts/timesheet.mjs` | Counts who worked, for `crew review` |
-| `skills/<pattern>/SKILL.md` | One command, in each of 15 folders |
+| `skills/<pattern>/SKILL.md` | One command, in each of 16 folders |
 | `skills/<pattern>/references/your-app.md` | Notes for building that pattern into your app |
 
 ## The rest of the repository

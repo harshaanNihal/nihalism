@@ -15,7 +15,7 @@ A new line in a skill needs a test that fails without it. Show the test failing 
 
 ## The 400-word limit
 
-The body of each pattern and of the crew, everything after the front matter, has at most 400 words. `node tools/check-repo.mjs` counts it. The guide, `pick`, is not counted.
+The body of each pattern, everything after the front matter, has at most 400 words. `node tools/check-repo.mjs` counts it. The guide, `pick`, is not counted.
 
 ## Checks
 
@@ -37,7 +37,7 @@ The crew has its own test, `tests/crew/remember.mjs`. It starts real Claude Code
 
 ## Changes to the patterns and the guide
 
-The exam's 80 cases are in [nihalism-exam](https://github.com/harshaanNihal/nihalism-exam), so they are no longer new. A change to one of the fifteen patterns or to `pick` needs new cases that the exam did not use.
+The exam's 80 cases are in [nihalism-exam](https://github.com/harshaanNihal/nihalism-exam), so they are no longer new. A change to a pattern or to `pick` needs new cases that the exam did not use.
 
 ## Pull requests
 

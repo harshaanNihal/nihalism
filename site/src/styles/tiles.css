@@ -1,5 +1,5 @@
 /*
- * The sheet of fifteen tiles on the page that explains all the patterns: one printed form, ruled into cells.
+ * The sheet of tiles on the page that explains all the patterns: one printed form, ruled into cells.
  * The drawings are made in office/drawings.mjs. Each plays once, on hover, on focus, or as it comes into view where
  * there is no pointer. Every animation ends where the drawing rests, so nothing is left half done.
  */
@@ -83,7 +83,7 @@
 	}
 }
 
-/* One hand for all fifteen: ink boxes, thin lines, small solid tips. */
+/* One hand for all of them: ink boxes, thin lines, small solid tips. */
 .pattern-sheet svg {
 	fill: var(--office-form);
 	stroke: var(--office-ink);

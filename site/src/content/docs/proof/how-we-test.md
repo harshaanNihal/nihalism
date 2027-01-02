@@ -7,7 +7,7 @@ A command is a page of instructions. Reading it tells you little about whether i
 
 ## A case
 
-A case is a folder in [`evals/`](https://github.com/harshaanNihal/nihalism/blob/main/evals). There are 35.
+A case is a folder in [`evals/`](https://github.com/harshaanNihal/nihalism/blob/main/evals). There are 41.
 
 | File | What it holds |
 | --- | --- |
@@ -40,7 +40,7 @@ Text in a command costs tokens each time it runs. So the order is: a case fails,
 - A [study of skills](https://arxiv.org/abs/2612.12725) found that they helped when they supplied something the model lacked, such as which file to fix. Where the request already said that, there was no measurable effect.
 - For four of the five commands in the exam, version 1.0.2 passed every practice case. Nothing was added to them.
 - The fifth failed. With 1.0.2, the block that `guardrails` wrote also stopped `git status`, in 3 of 3 runs. The text was changed, and the same task then passed 6 of 6, three of them with the final wording.
-- A pattern command or `crew` may hold at most 400 words. The check script counts them.
+- A pattern command may hold at most 400 words. The check script counts them.
 
 ## Run one case
 

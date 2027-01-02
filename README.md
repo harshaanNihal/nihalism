@@ -1,10 +1,10 @@
 <a href="https://harshaannihal.github.io/nihalism/">
-<img src="docs/images/banner.png" alt="nihalism for Claude Code. Fifteen applied. None were needed. Fifteen drawn passport photos with a red stamp: Not needed.">
+<img src="docs/images/banner.png" alt="nihalism for Claude Code. Seventeen applied. None were needed. Seventeen drawn passport photos with a red stamp: Not needed.">
 </a>
 
 # nihalism
 
-Fifteen AI agent patterns as commands for Claude Code, a guide that will usually tell you that you need none of them, and a crew of two for when you do.
+Seventeen AI agent patterns as commands for Claude Code, and a guide that will usually tell you that you need none of them.
 
 An agent pattern is a way to set up an AI agent's work, such as keeping notes or having another agent check it.
 
@@ -31,29 +31,31 @@ Then start a new session and describe your problem to the guide:
 
 `/nihalism:pick` looks at the task, at what done means and at which symptom has really been seen. It answers with one pattern or with none.
 
-## The fifteen
+## The seventeen
 
 | Type this | When you see this |
 |---|---|
+| `/nihalism:interview` | It builds the wrong thing, and builds it well |
 | `/nihalism:prompt-chaining` | The steps are known, but one prompt skips or blends them |
 | `/nihalism:routing` | Different kinds of request get the same treatment |
 | `/nihalism:parallelization` | Independent checks wait for each other |
 | `/nihalism:tool-use` | The agent states things it could have looked up |
 | `/nihalism:react-loop` | Nobody knows the cause, and each step depends on what the last one showed |
 | `/nihalism:plan-and-execute` | It loses track on a long job |
-| `/nihalism:orchestrator-workers` | The job is too big for one context, and the parts aren't known yet |
+| `/nihalism:orchestrator-workers` | Many parts, not known until you look, and none waits for another |
 | `/nihalism:handoff` | Someone better placed must take over the conversation |
 | `/nihalism:evaluator-optimizer` | "Fixed" keeps turning out not to be fixed |
 | `/nihalism:best-of-n` | The first answer that passes isn't good enough |
 | `/nihalism:rag` | It uses an API that is old or doesn't exist |
 | `/nihalism:memory` | It makes the same mistake again next session |
+| `/nihalism:crew` | Session after session, this project's rules are forgotten and faults slip through |
 | `/nihalism:guardrails` | Something must never happen |
 | `/nihalism:human-in-the-loop` | The next step can't be undone |
 | `/nihalism:retry-and-recovery` | A step fails now and then, for a reason outside your code |
 
-Every one says when to use it, when to skip it, which steps to take, when to stop and what proof to show you. [What each of the fifteen does](https://harshaannihal.github.io/nihalism/commands/patterns/), on one page.
+Every one says which steps to take, when to stop and what proof to show you. All but `crew` also say when to use it and when to skip it. [What each of the seventeen does](https://harshaannihal.github.io/nihalism/commands/patterns/), on one page.
 
-## The crew
+## What the crew remembered
 
 `/nihalism:crew` gives a project a builder and a checker, a shared file for what everybody must know, and notes for each of them. A small task starts nobody. A third member comes only when a problem returns after it was written down, or when the work needs something neither can do.
 
@@ -77,7 +79,7 @@ Only the description of `pick` is loaded in every session. There are no hooks, n
 
 ## Change it
 
-[CONTRIBUTING.md](CONTRIBUTING.md) has the one rule: a new line in a skill needs a test that fails without it. `node tools/check-repo.mjs` checks the shape of all seventeen skills.
+[CONTRIBUTING.md](CONTRIBUTING.md) has the one rule: a new line in a skill needs a test that fails without it. `node tools/check-repo.mjs` checks the shape of all eighteen skills.
 
 ## Credits
 

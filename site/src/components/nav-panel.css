@@ -144,9 +144,9 @@
 	padding-block: 0.7rem;
 }
 
-/* Patterns: chosen by what went wrong. Five to a column, read downwards. */
+/* Patterns: chosen by what went wrong. Three columns, read downwards. */
 .nav-patterns {
-	width: min(62rem, 100cqi - 4px);
+	width: min(76rem, 100cqi - 4px);
 }
 .nav-top {
 	display: flex;
@@ -167,13 +167,13 @@
 	display: grid;
 	grid-auto-flow: column;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	grid-template-rows: repeat(5, auto);
+	grid-template-rows: repeat(var(--down), auto);
 	gap: 1px;
-	background: var(--office-rule);
 }
+/* Each cell rules its own lines, so that a column that ends early leaves plain paper. */
 .nav-patterns li {
 	display: grid;
-	background: var(--office-form);
+	box-shadow: 0 0 0 1px var(--office-rule);
 }
 .nav-patterns li a {
 	display: grid;
@@ -199,8 +199,8 @@
 	margin-top: 0.2rem;
 	font-size: 1.0625rem;
 }
-/* In a narrower window the photos go before the words do. */
-@media (max-width: 56rem) {
+/* In a narrower or very low window the photos go before the words do. */
+@media (max-width: 56rem), (max-height: 30rem) {
 	.nav-patterns li a {
 		grid-template-columns: 1fr;
 	}
@@ -209,59 +209,26 @@
 	}
 }
 
-/* In a short window, or with large text, the rows close up so that all fifteen stay in sight. */
-@media (max-height: 34rem) {
+/* In a short window, or with large text, the rows close up so that they all stay in sight. */
+@media (max-height: 40rem) {
+	.nav-top a {
+		padding-block: 0.4rem;
+	}
 	.nav-patterns li a {
 		padding-block: 0.2rem;
 	}
-}
-
-/* The crew: the two who stay, and their pages. */
-.nav-crew {
-	width: min(36rem, 100cqi - 4px);
-}
-.nav-crew > .nav-label {
-	padding: 0.7rem 1rem 0.5rem;
-	border-bottom: 1px solid var(--office-rule);
-}
-.nav-members {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-}
-.nav-members > div {
-	display: flex;
-	align-items: start;
-	gap: 0.75rem;
-	padding: 1rem;
-}
-.nav-members > div + div {
-	border-inline-start: 1px solid var(--office-rule);
-}
-.nav-members svg {
-	flex: none;
-	width: 3.5rem;
-	height: 3.875rem;
-	padding-top: 0.25rem;
-}
-.nav-members .nav-name {
-	display: block;
-	margin-bottom: 0.25rem;
-	font-size: 1.375rem;
-}
-.nav-members .nav-typed {
-	display: block;
-	font-size: 0.875rem;
-}
-.nav-crew ul {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 1px;
-	border-top: 1px solid var(--office-rule);
-	background: var(--office-rule);
-}
-.nav-crew li {
-	display: grid;
-	background: var(--office-form);
+	.nav-patterns svg {
+		width: 2.25rem;
+		height: 2.5rem;
+	}
+	.nav-patterns .nav-typed {
+		font-size: 0.8125rem;
+		line-height: 1.2;
+	}
+	.nav-patterns .nav-name {
+		margin-top: 0;
+		font-size: 1rem;
+	}
 }
 
 @media (prefers-reduced-motion: no-preference) {

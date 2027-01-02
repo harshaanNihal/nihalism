@@ -7,7 +7,7 @@ Tokens are what you pay for, in money or against your plan's limits.
 
 ## When you use nothing
 
-Only the description of `pick` is [loaded in every session](https://code.claude.com/docs/en/skills). The other sixteen run when you type them. The plugin has no hooks, no background processes and no network calls.
+Only the description of `pick` is [loaded in every session](https://code.claude.com/docs/en/skills). The other seventeen run when you type them. The plugin has no hooks, no background processes and no network calls.
 
 These are estimates from `claude plugin details nihalism`, on Claude Code 2.1.358, 27 December 2026:
 
@@ -17,7 +17,7 @@ These are estimates from `claude plugin details nihalism`, on Claude Code 2.1.35
 | A typed command, when you run it | 380 to 570 |
 | `pick`, when it is opened | 760 |
 
-The same report gives an "Always-on" total of about 638. It counts all 17 descriptions, although 16 of them are not loaded.
+The same report gives an "Always-on" total of about 638. It counts all 17 descriptions, although 16 of them are not loaded. `interview` was added after that date.
 
 Those figures are the instructions. The work that follows them costs more.
 

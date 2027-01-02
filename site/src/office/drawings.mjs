@@ -1,4 +1,4 @@
-// The sheet of fifteen tiles at the top of the page that explains all the patterns: one drawing for each, of what
+// The sheet of tiles at the top of the page that explains all the patterns: one drawing for each, of what
 // the pattern does. styles/tiles.css colours them and plays each one once. A drawing is complete at rest.
 
 // Every drawing is 72 high, so that the lines are as thick on a wide tile as on a single one.
@@ -37,6 +37,22 @@ const QUARTERS = [
 ];
 
 const DRAWINGS = {
+	// A request that could be read two ways, a few questions each with its choice, and the spec that comes of them.
+	interview: {
+		wide: true,
+		art: () => [
+			rect(2, 12, 44, 48, 'dash'),
+			line('M17.500 29c0-4 2.500-7 6.500-7s6.500 3 6.500 6c0 5-6.500 5.500-6.500 11', 'bold'), circle(24, 48, 2, 'ink'),
+			line('M52 36h15'), tip(74, 36),
+			...[14, 36, 58].map((y, index) => line(`M84 ${y}${['h38', 'h30', 'h34'][index]}`, 'words')
+				+ [134, 152].map((x) => rect(x, y - 6, 12, 12)).join('')
+				+ tick([140, 158, 140][index], y, 'typed', 'draw', index * 0.3)),
+			line('M174 36h15'), tip(196, 36),
+			rect(206, 6, 70, 60, 'agent'),
+			...[20, 36, 52].map((y, index) => line(`M216 ${y}h32`, 'typed bold', 'write', 0.7 + index * 0.1)
+				+ tick(264, y, 'typed', 'draw', 0.9 + index * 0.1)),
+		],
+	},
 	// Steps in a row, a gate between each two, and each step's saved output one line longer than the last.
 	'prompt-chaining': {
 		wide: true,
@@ -202,6 +218,19 @@ const DRAWINGS = {
 			], 'arrive', 0.5),
 		],
 	},
+	// A builder and a checker, each with its own notes, and between them the page that both read.
+	crew: {
+		wide: true,
+		art: () => [
+			person(18, 'agent'), person(262, 'agent'),
+			...[40, 218].map((x) => rect(x, 32, 22, 26)
+				+ [40, 47].map((y) => line(`M${x + 5} ${y}h12`, 'typed', 'write', 0.5)).join('')),
+			line('M62 45h37'), tip(106, 45), line('M218 45h-37'), tip(174, 45, 180),
+			rect(108, 6, 64, 60), line('M108 20h64'), line('M118 13h20', 'bold'),
+			...['h44', 'h44', 'h30'].map((length, index) => line(`M118 ${31 + index * 11}${length}`, 'typed bold', 'write', index * 0.2)),
+			group([circle(272, 14, 8, 'typed-fill'), tick(272, 13.500, 'paper')], 'pop', 0.9),
+		],
+	},
 	// A wall in the way: the forbidden thing stops at it, and everyday work goes through.
 	guardrails: {
 		art: () => [
@@ -272,7 +301,7 @@ export function sheet(patterns) {
 	});
 	return [
 		'<div class="pattern-sheet not-content" data-pagefind-ignore>',
-		`<ul role="list" aria-label="The fifteen patterns">${tiles.join('')}</ul>`,
+		`<ul role="list" aria-label="The seventeen patterns">${tiles.join('')}</ul>`,
 		PLAY_IN_VIEW,
 		'</div>',
 	].join('\n');

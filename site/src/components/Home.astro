@@ -1,5 +1,5 @@
 ---
-// The front page: fifteen applicants, one request form, two permanent staff.
+// The front page: seventeen applicants, one request form, two permanent staff.
 import { face } from '../office/face.mjs';
 import { PATTERNS } from '../office/patterns.mjs';
 import Chooser from './Chooser.astro';
@@ -7,17 +7,23 @@ import Chooser from './Chooser.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Where each file lies in the drawer: a tilt and a drop, from a short list so that it looks thrown in.
 const TILT = [-2.2, 1.4, -0.8, 2.6, -1.6, 0.9, -2.9, 1.8];
-const DROP = [0, 14, -6, 10, 3, -9, 12, -2];
+const DROP = [0, 14, -6, 10, 3, -9, 12, -2, 6];
 // The order in which the stamp comes down.
-const STAMPED = [4, 11, 1, 8, 14, 6, 0, 10, 3, 13, 7, 2, 12, 5, 9];
+const STAMPED = [4, 11, 1, 8, 14, 6, 16, 0, 10, 3, 13, 7, 2, 15, 12, 5, 9];
+// Two rows, the upper one longer by a file when the number is odd.
+const UPPER = Math.ceil(PATTERNS.length / 2);
 const files = PATTERNS.map((pattern, index) => {
-	const lower = index > 7;
-	const place = lower ? index - 8 : index;
+	const lower = index >= UPPER;
+	const place = lower ? index - UPPER : index;
+	const count = lower ? PATTERNS.length - UPPER : UPPER;
 	return {
 		...pattern,
+		lower,
+		// The last file of a row lies on nothing, so its name has the file's whole width.
+		last: place === count - 1,
 		style: {
 			// Spread over the drawer's own width, so that the last file of a row never leaves it.
-			left: lower ? `calc(60px + (100% - 296px) * ${place} / 6)` : `calc((100% - 236px) * ${place} / 7)`,
+			left: lower ? `calc(60px + (100% - 296px) * ${place} / ${count - 1})` : `calc((100% - 236px) * ${place} / ${count - 1})`,
 			top: `${(lower ? 318 : 0) + DROP[place]}px`,
 			'--tilt': `${TILT[(index * 3) % 8]}deg`,
 		},
@@ -29,10 +35,10 @@ const files = PATTERNS.map((pattern, index) => {
 <div class="home not-content">
 	<section class="sheet hero" aria-labelledby="_top">
 		<div class="head"><span>Notice to all staff</span><span>For Claude Code</span></div>
-		<div class="cell title"><h1 id="_top"><span>Fifteen applied.</span> <span>None were needed.</span></h1></div>
+		<div class="cell title"><h1 id="_top"><span>Seventeen applied.</span> <span>None were needed.</span></h1></div>
 		<div class="cell">
 			<p class="field">What this is</p>
-			<p class="typed">Fifteen AI agent patterns as commands: ways to set up an agent's work, such as keeping notes or having it checked. A guide says whether your job needs one. Usually it doesn't.</p>
+			<p class="typed">Seventeen AI agent patterns as commands: ways to set up an agent's work, such as keeping notes or having it checked. A guide says whether your job needs one. Usually it doesn't.</p>
 		</div>
 		<div class="cell why">
 			<p class="field">Why ask first</p>
@@ -53,12 +59,12 @@ const files = PATTERNS.map((pattern, index) => {
 		</div>
 	</section>
 
-	<applicant-drawer class="drawer" role="group" aria-label="The fifteen applicants" tabindex="0">
+	<applicant-drawer class="drawer" role="group" aria-label="The seventeen applicants" tabindex="0" style={{ '--gaps': UPPER - 1 }}>
 		{
-			files.map(({ name, symptom, style, turn }, index) => (
-				<article class="file no" style={style} data-turn={turn}>
+			files.map(({ name, symptom, style, turn, lower, last }, index) => (
+				<article class:list={['file', 'no', { lower, last }]} style={style} data-turn={turn}>
 					<svg viewBox="-60 -62 120 124" aria-hidden="true" set:html={face(index)} />
-					{/* Not a Tab stop: the table below has all fifteen for the keyboard. */}
+					{/* Not a Tab stop: the table below has them all for the keyboard. */}
 					<h2><a href={`${base}/commands/${name}/`} tabindex="-1">{name.replaceAll('-', ' ')}</a></h2>
 					<p class="typed">{symptom}</p>
 					<span class="stamp">Not needed</span>
@@ -112,7 +118,7 @@ const files = PATTERNS.map((pattern, index) => {
 	<section class="sheet">
 		<div class="cell">
 			<h2>If something really goes wrong</h2>
-			<p class="note">One command for each thing you have seen happen. Every one says when to skip it, when to stop and what to show you.</p>
+			<p class="note">One command for each thing you have seen happen. Every one says when to stop and what to show you, and all but the crew say when to skip it.</p>
 		</div>
 		<table>
 			<thead><tr><th>Reason for the request</th><th>Name</th></tr></thead>
@@ -127,7 +133,7 @@ const files = PATTERNS.map((pattern, index) => {
 				}
 			</tbody>
 		</table>
-		<a class="more" href={`${base}/commands/patterns/`}>What each of the fifteen does</a>
+		<a class="more" href={`${base}/commands/patterns/`}>What each of the seventeen does</a>
 	</section>
 
 	<section class="sheet staff">
@@ -211,7 +217,7 @@ const files = PATTERNS.map((pattern, index) => {
 				if (row()) return;
 				const { top, height } = this.getBoundingClientRect();
 				const seen = (innerHeight * 0.86 - top) / (height * 0.95);
-				for (const file of files) file.classList.toggle('no', seen * 16 > Number(file.dataset.turn) + 1);
+				for (const file of files) file.classList.toggle('no', seen * (files.length + 1) > Number(file.dataset.turn) + 1);
 			};
 			const later = () => {
 				if (!waiting) requestAnimationFrame(stamp);
@@ -718,13 +724,14 @@ const files = PATTERNS.map((pattern, index) => {
 		.file {
 			height: 320px;
 		}
-		.file:nth-child(n + 9) {
+		.file.lower {
 			margin-top: 22px;
 		}
-		.file:not(:nth-child(8), :nth-child(15)) h2 {
+		.file:not(.last) h2 {
 			/* The strip that shows, less the padding. */
-			max-width: calc((100cqi - 236px) / 7 - 16px);
-			font-size: min(1.4375rem, 1.85cqi);
+			max-width: calc((100cqi - 236px) / var(--gaps) - 16px);
+			font-stretch: 62%;
+			font-size: min(1.375rem, 1.55cqi);
 			/* A long word loses a letter under the next file; it never breaks in two. */
 			overflow-wrap: normal;
 		}
@@ -741,9 +748,9 @@ const files = PATTERNS.map((pattern, index) => {
 			left: 5px;
 			padding: 0.28em 0.32em 0.2em;
 			border-width: max(2px, 0.14em);
-			font-size: min(1.5625rem, 2cqi);
+			font-size: min(1.5625rem, 1.6cqi);
 		}
-		/* In a narrow drawer the names are set tighter. */
+		/* In a narrow drawer the last name of a row is set as tight as the others. */
 		@container (max-width: 68rem) {
 			.file h2 {
 				font-stretch: 62%;

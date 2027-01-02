@@ -13,7 +13,7 @@ const section = sidebar.find(holds)?.label;
 const command = id.match(/^commands\/([\w-]+)$/)?.[1];
 const pattern = PATTERNS.findIndex(({ name }) => name === command);
 // The guide sits at the desk; the crew are the two who stay.
-const photos = pattern >= 0 ? [pattern] : ({ pick: [21], crew: [15, 17] }[command] ?? []);
+const photos = { pick: [21], crew: [15, 17] }[command] ?? (pattern >= 0 ? [pattern] : []);
 const purpose = pattern >= 0 ? `${PATTERNS[pattern].symptom}.` : description;
 ---
 

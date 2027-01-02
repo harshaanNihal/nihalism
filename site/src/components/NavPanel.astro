@@ -16,20 +16,14 @@ const group = (label: string) => {
 const docs = ['Get started', 'How it works', 'Guides', 'Proof'].map(group);
 const rows = Math.max(...docs.map(({ links }) => links.length));
 
-// The page that explains all fifteen comes first in its group; each pattern's title is found by its address.
-const [all, ...pages] = group('The fifteen patterns').links;
+// The page that explains them all comes first in its group; each pattern's title is found by its address.
+const [all, ...pages] = group('The seventeen patterns').links;
 const patterns = PATTERNS.map(({ name, symptom }, index) => {
 	const page = pages.find(({ href }) => href.endsWith(`/commands/${name}/`));
 	if (!page) throw new Error(`NavPanel: the sidebar has no page for "${name}"`);
 	return { ...page, symptom, index };
 });
 
-const crew = group('The crew').links;
-// The front page's words for the two (Home.astro).
-const members = [
-	{ name: 'builder', photo: 15, does: 'Does the work that is too big for one go. Reads the notes first.' },
-	{ name: 'checker', photo: 17, does: 'Gets your request and the result, and not the builder\'s opinion of it.' },
-];
 const here = (current: boolean) => (current ? 'page' : undefined);
 ---
 
@@ -52,7 +46,7 @@ const here = (current: boolean) => (current ? 'page' : undefined);
 			}
 		</div>
 
-		<div class="nav-pane nav-patterns" data-pane="patterns">
+		<div class="nav-pane nav-patterns" data-pane="patterns" style={`--down:${Math.ceil(patterns.length / 3)}`}>
 			<div class="nav-top">
 				<a href={all!.href} tabindex="-1" aria-current={here(all!.isCurrent)}>{all!.label}</a>
 				<p class="nav-label">Reason for the request</p>
@@ -66,29 +60,6 @@ const here = (current: boolean) => (current ? 'page' : undefined);
 								<span class="nav-typed">{symptom}</span>
 								<span class="nav-name">{label}</span>
 							</a>
-						</li>
-					))
-				}
-			</ul>
-		</div>
-
-		<div class="nav-pane nav-crew" data-pane="crew">
-			<p class="nav-label">Permanent staff: two</p>
-			<div class="nav-members">
-				{
-					members.map(({ name, photo, does }) => (
-						<div>
-							<svg viewBox="-60 -62 120 124" aria-hidden="true" set:html={face(photo)} />
-							<p><b class="nav-name">{name}</b> <span class="nav-typed">{does}</span></p>
-						</div>
-					))
-				}
-			</div>
-			<ul>
-				{
-					crew.map((link) => (
-						<li>
-							<a href={link.href} tabindex="-1" aria-current={here(link.isCurrent)}>{link.label}</a>
 						</li>
 					))
 				}

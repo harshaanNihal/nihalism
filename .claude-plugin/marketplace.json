@@ -3,12 +3,12 @@
   "owner": {
     "name": "Harshaan Nihal Khan"
   },
-  "description": "Fifteen agent patterns as commands, a guide that usually says you need none of them, and a crew of two who remember.",
+  "description": "Seventeen agent patterns as commands, and a guide that usually says you need none of them.",
   "plugins": [
     {
       "name": "nihalism",
       "source": "./",
-      "description": "Fifteen agent patterns as commands, a guide that usually says you need none of them, and a crew of two who remember."
+      "description": "Seventeen agent patterns as commands, and a guide that usually says you need none of them."
     }
   ]
 }
