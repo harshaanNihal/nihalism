@@ -18,10 +18,11 @@ if (!(days > 0) || !folder || !existsSync(folder)) {
 const project = realpathSync(resolve(folder));
 const since = Date.now() - days * 24 * 60 * 60 * 1000;
 
-// The project can have agents that don't belong to the crew. CREW.md says who does.
+// The project can have agents that don't belong to the crew. CREW.md lists who does, one to a line, under "Who is here".
 const page = join(project, 'CREW.md');
 const crew = existsSync(page) ? readFileSync(page, 'utf8') : '';
-const onCrew = (name) => crew.split(/[^\p{L}\p{N}_-]+/u).includes(name);
+const here = crew.split(/^## /m).find((part) => /^who is here/i.test(part)) ?? crew;
+const onCrew = (name) => [...here.matchAll(/^[-*]\s+[*`]*([\p{L}\p{N}_-]+)/gmu)].some(([, listed]) => listed === name);
 
 const agentsDir = join(project, '.claude', 'agents');
 const members = existsSync(agentsDir)
@@ -30,7 +31,7 @@ const members = existsSync(agentsDir)
     .filter((name) => name && onCrew(name)).sort()
   : [];
 if (!members.length) {
-  console.log('Nobody is on this crew: no agent in .claude/agents/ is named in CREW.md.');
+  console.log('Nobody is on this crew: no agent in .claude/agents/ is listed in CREW.md.');
   process.exit(0);
 }
 

@@ -7,7 +7,7 @@ A command is a page of instructions. Reading it tells you little about whether i
 
 ## A case
 
-A case is a folder in [`evals/`](https://github.com/harshaanNihal/nihalism/blob/main/evals). There are 41.
+A case is a folder in [`evals/`](https://github.com/harshaanNihal/nihalism/blob/main/evals). There are 43.
 
 | File | What it holds |
 | --- | --- |
@@ -64,4 +64,4 @@ To check only that the skill files and manifests are in shape, with no model at 
 node tools/check-repo.mjs
 ```
 
-The crew is tested by a script of its own, because `claude plugin eval` doesn't load a project's agents. What it found is in [smaller tests](/nihalism/proof/smaller-tests/).
+The crew is tested by a script of its own, because `claude plugin eval` doesn't load a project's agents. So is the guide when it may not open a pattern's file, because there Claude can always read the plugin. What they found is in [smaller tests](/nihalism/proof/smaller-tests/).

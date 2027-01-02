@@ -11,7 +11,7 @@ One agent splits the work, others each do a part in a small context, and the fir
 
 **Use it when** there are many parts, you can't list them until you have looked, and none has to wait for another.
 
-**Skip it when** you can already list the parts (`parallelization`), each part builds on the one before (`plan-and-execute`), or one agent can get through them (do it yourself). That is most coding jobs, and always a change to one file.
+**Skip it when** you can already list the parts (`parallelization`), or one agent can get through them (do it yourself). That is most coding jobs, and always a change to one file.
 
 If a skip line fits, ask before you start any agent or change anything, even though the request names this pattern: one question, with the reason, and the plain version as your advice. If the session says nobody can answer, do the plain version and start the final answer with one sentence saying you left the pattern out and why.
 

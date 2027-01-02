@@ -26,6 +26,7 @@ If you only use the plugin, you don't write or commit any of these. They arrive 
 | `evals/` | The test cases. Results of your runs go to `evals/results/`, which git ignores |
 | `examples/double-charge/` | The small shop with the bug |
 | `tools/check-repo.mjs` | Checks the shape of the manifests and skills |
+| `tests/pick-refused.mjs` | What the guide says when it may not open a pattern's file |
 | `tests/crew/` | The crew's tests: does it remember, and does it keep its own rules |
 | `docs/exam-2026-12-26.md` | The exam report |
 | `docs/images/` | The README's banner, drawn by `site/scripts/pictures.mjs`, and its recording |

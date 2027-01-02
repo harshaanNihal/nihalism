@@ -27,7 +27,7 @@ Every pattern command carries two lines: a **stop rule** with a number in it, an
 [`retry-and-recovery`](/nihalism/commands/retry-and-recovery/) finds out what happened before it repeats anything.
 
 - **Stop rule:** "3 tries. Then report what is done, not done and unknown."
-- **Proof:** "a count from the place it writes to, showing that each step happened exactly once."
+- **Proof:** "a count from the place it writes to, showing that each step marked done happened exactly once."
 
 A log only says what was tried, so the count comes from the receiving end.
 

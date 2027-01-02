@@ -42,6 +42,8 @@ Five situations, three runs each, in a project that already has a crew.
 | The same problem, after it was written down | One member is hired | 3 of 3 |
 | A review with one member that never worked | It is named, and nothing is deleted | 3 of 3 |
 
+On 2 January 2027 we added a sixth: a small task typed in a project that has no crew yet. The crew should be made and the task done, without asking for a new session. That passed 3 of 3.
+
 This is not a comparison. It only shows that the command does what it says.
 
 ## Does asking first help?
@@ -63,6 +65,7 @@ In one of the four unclear jobs it skipped the questions both times, because the
 | --- | --- | --- |
 | A long job whose steps build on each other: recommends a plan and not workers (3 cases, 3 runs each) | 0 of 9 | 9 of 9 |
 | A project that needs a lasting team: suggests the crew (6 cases, 8 runs) | didn't know it | 8 of 8 |
+| Claude may not open the pattern's file: names the command that works without it (2 cases, 3 runs each) | 0 of 6 | 5 of 6 |
 | Looks like a job for the crew or an interview, and isn't: suggests neither (8 cases) | didn't know them | 8 of 8 |
 
 Plain Claude also got the case in the first row that we ran without the plugin right, 3 of 3. So there the old guide made things worse. We wrote those three cases ourselves, with the change in mind. Gemini wrote most of the others.
@@ -89,6 +92,7 @@ git clone https://github.com/harshaanNihal/nihalism
 cd nihalism
 node tests/crew/remember.mjs --out /tmp/crew-runs --runs 1
 node tests/crew/checks.mjs --out /tmp/crew-checks
+node tests/pick-refused.mjs --out /tmp/pick-refused
 ```
 
-The first test makes one run of each of the three sides. The second makes one run of each situation.
+The first test makes one run of each of the three sides. The second makes one run of each situation, and the third one run of each of its two requests.

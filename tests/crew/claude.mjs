@@ -22,9 +22,10 @@ export function newFolder(path) {
 export const recordsOf = (folder) => join(process.env.CLAUDE_CONFIG_DIR ?? join(homedir(), '.claude'), 'projects', folder.replace(/[^a-zA-Z0-9]/g, '-'));
 
 // Only the folder's own settings are loaded, so your personal rules and plugins don't take part.
-export function session(folder, name, prompt, { model = 'sonnet', plugin = false } = {}) {
+export function session(folder, name, prompt, { model = 'sonnet', plugin = false, allowed = ['Bash', 'Read', 'Write', 'Edit', 'Glob', 'Grep', 'Agent'] } = {}) {
   const args = ['-p', prompt, '--model', model, '--setting-sources', 'project', '--permission-mode', 'acceptEdits',
-    '--allowedTools', 'Bash', 'Read', 'Write', 'Edit', 'Glob', 'Grep', 'Agent', '--output-format', 'stream-json', '--verbose'];
+    '--output-format', 'stream-json', '--verbose'];
+  if (allowed.length) args.push('--allowedTools', ...allowed);
   if (plugin) args.push('--plugin-dir', PLUGIN);
   return new Promise((done) => {
     const log = `${folder}.${name}.jsonl`;

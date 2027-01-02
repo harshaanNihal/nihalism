@@ -33,7 +33,7 @@ Then run one test case. It uses your Claude account, and runs the case with the 
 claude plugin eval . --scaffold --trust-plugin --no-publish --model sonnet --allow-tools Bash Write Edit --case routing
 ```
 
-The crew has its own test, `tests/crew/remember.mjs`. It starts real Claude Code sessions on your own plan.
+The crew has its own test, `tests/crew/remember.mjs`, and so has the guide when it may not open a file, `tests/pick-refused.mjs`. They start real Claude Code sessions on your own plan.
 
 ## Changes to the patterns and the guide
 
