@@ -27,6 +27,6 @@ If a skip line fits, do the plain version, even though the request names this pa
 
 **Stop rule:** 3 tries. Then report what is done, not done and unknown.
 
-**Proof:** a count from the place it writes to, showing that each step happened exactly once.
+**Proof:** a count from the place it writes to, showing that each step marked done happened exactly once.
 
 **Building this into an app's code?** Read `references/your-app.md` too.

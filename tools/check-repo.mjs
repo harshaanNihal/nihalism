@@ -1,10 +1,10 @@
 // Fails when a fact this set depends on stops being true: the manifests, the guide, the crew, the
 // fifteen patterns and their shape, the guide's table, and the links between them.
-// Usage: node tools/check-repo.mjs [repo-root]. Prints one problem per line, exits 1 if there is any.
+// Usage: node tools/check-repo.mjs [repo-root], from any folder. Prints one problem per line, exits 1 if there is any.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-const root = process.argv[2] ?? '.';
+const root = process.argv[2] ?? join(import.meta.dirname, '..');
 const GUIDE = 'pick';
 const CREW = 'crew';
 const PATTERNS = [
@@ -39,6 +39,8 @@ function frontMatter(source) {
   if (!block) return undefined;
   return Object.fromEntries(block[1].split('\n').map((line) => {
     const pair = line.match(/^([\w-]+): (.+)$/);
+    // Strict readers, such as GitHub's, stop at a colon or a comment sign inside text without quotes.
+    if (pair && !/^["'[{]/.test(pair[2]) && /: | #/.test(pair[2])) return [`${pair[1]} (needs quotes)`, pair[2]];
     return pair ? [pair[1], pair[2].replace(/^"(.*)"$/, '$1')] : [line, undefined];
   }));
 }
@@ -54,6 +56,8 @@ else {
   if (entry.version) bad('marketplace.json: the version belongs in plugin.json only');
 }
 
+if (plugin.version && !(read('CHANGELOG.md') ?? '').includes(`## [${plugin.version}]`)) bad(`CHANGELOG.md: has nothing about version ${plugin.version}`);
+
 const expected = [GUIDE, CREW, ...PATTERNS].sort();
 const found = existsSync(at('skills'))
   ? readdirSync(at('skills'), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort()
@@ -64,12 +68,14 @@ for (const name of found) if (!expected.includes(name)) bad(`skills/${name}: not
 for (const name of found) {
   const file = `skills/${name}/SKILL.md`;
   const source = read(file);
-  if (!source) continue;
+  if (source === undefined) continue;
   const front = frontMatter(source);
   if (!front) { bad(`${file}: no front matter`); continue; }
   for (const key of Object.keys(front)) if (!KEYS.includes(key)) bad(`${file}: unexpected front matter "${key}"`);
   if (front.name !== name) bad(`${file}: name is "${front.name}"`);
   if (!front.description) bad(`${file}: no description`);
+
+  const body = source.slice(source.indexOf('\n---\n') + 5);
 
   // Only the guide may take room in every session, so only the guide can be started by the model.
   const typedOnly = front['disable-model-invocation'] === 'true';
@@ -78,10 +84,13 @@ for (const name of found) {
 
   for (const [, target] of source.matchAll(/(?:`|\$\{CLAUDE_SKILL_DIR\}\/)((?:references|scripts)\/[\w./-]+)/g)) {
     if (!existsSync(at(dirname(file), target))) bad(`${file}: points at ${target}, which does not exist`);
+    else if (!readFileSync(at(dirname(file), target), 'utf8').trim()) bad(`${file}: points at ${target}, which is empty`);
   }
 
-  if (name === GUIDE) continue;
-  const body = source.slice(source.indexOf('\n---\n') + 5);
+  if (name === GUIDE) {
+    if (!body.includes('`${CLAUDE_SKILL_DIR}/../<command>/SKILL.md`')) bad(`${file}: doesn't say where the patterns' files are`);
+    continue;
+  }
   for (const part of name === CREW ? CREW_PARTS : PARTS) if (!body.includes(part)) bad(`${file}: has no "${part}"`);
   const stop = body.match(/\*\*Stop rule:\*\*(.*)/)?.[1] ?? '';
   if (!/\d/.test(stop)) bad(`${file}: the stop rule has no number`);

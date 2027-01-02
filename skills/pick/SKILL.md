@@ -1,6 +1,6 @@
 ---
 name: pick
-description: How to work in an agent pattern, and which one a task needs, if any. Read this first, before any other step, whenever the user asks to work with an agent pattern by name, even one you know well: prompt chaining, routing, parallelization, tool use, ReAct, plan and execute, orchestrator and workers, handoff, evaluator-optimizer, reflection, best of N, RAG, memory, guardrails, human in the loop, retry. Also for how to set up an agent or a multi-agent job, and whether more agents would help. Not for ordinary code that shares a word with one, such as an app's routes, a memory leak or a retry in a function.
+description: "How to work in an agent pattern, and which one a task needs, if any. Read this first, before any other step, whenever the user asks to work with an agent pattern by name, even one you know well: prompt chaining, routing, parallelization, tool use, ReAct, plan and execute, orchestrator and workers, handoff, evaluator-optimizer, reflection, best of N, RAG, memory, guardrails, human in the loop, retry. Also for how to set up an agent or a multi-agent job, and whether more agents would help. Not for ordinary code that shares a word with one, such as an app's routes, a memory leak or a retry in a function."
 argument-hint: "[the task, or a pattern's name]"
 ---
 

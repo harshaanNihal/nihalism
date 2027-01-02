@@ -1,14 +1,11 @@
 // Five smaller checks of the crew, each in a project that already has one. Not a comparison: they only show that it keeps its own rules.
 // Usage: node tests/crew/checks.mjs --out <new folder> [--only tiny,hire-anyone,hire-first,hire-again,review] [--runs 1] [--parallel 3] [--model sonnet]
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
+import { appendFileSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { inParallel, option, recordsOf, session } from './claude.mjs';
+import { count, inParallel, newFolder, option, recordsOf, session } from './claude.mjs';
 import { git, makeShelf, write } from './shelf.mjs';
 
-const out = option('out');
-if (!out) { console.error('Say where to put the runs: --out <new folder>'); process.exit(1); }
-mkdirSync(out, { recursive: true });
-const home = realpathSync(out);
+const home = newFolder(option('out'));
 const HERE = 'Nobody is here to answer, so yes to what you propose. Save new or changed member files in staff/, I move them to .claude/ myself.';
 
 const member = (name, does) => `---\nname: ${name}\ndescription: ${does}\nmemory: project\n---\n\n${does} Read \`CREW.md\` and your notes before you start. Test with \`node --test\`.\n`;
@@ -70,13 +67,16 @@ const CHECKS = {
 };
 
 const names = option('only', Object.keys(CHECKS).join(',')).split(',');
-const jobs = Array.from({ length: Number(option('runs', '1')) }, (_, index) => names.map((name) => async () => {
+const unknown = names.filter((name) => !CHECKS[name]);
+if (unknown.length) { console.error(`There is no check called ${unknown.join(', ')}. There are: ${Object.keys(CHECKS).join(', ')}`); process.exit(1); }
+const jobs = Array.from({ length: count('runs', '1') }, (_, index) => names.map((name) => async () => {
   const folder = join(home, `${name}-${index + 1}`);
   CHECKS[name].make(folder);
   const run = await session(folder, 'run', `/nihalism:crew ${CHECKS[name].say}`, { model: option('model', 'sonnet'), plugin: true });
-  const checks = CHECKS[name].good(folder, run);
+  const checks = { 'Claude ran': run.ran, ...CHECKS[name].good(folder, run) };
   const pass = Object.values(checks).every(Boolean);
+  if (!pass) process.exitCode = 1;
   appendFileSync(join(home, 'results.jsonl'), `${JSON.stringify({ name, number: index + 1, pass, checks, ...run })}\n`);
   console.log(`${pass ? 'pass' : 'FAIL'}  ${name}-${index + 1}  ${JSON.stringify(checks)}  agents [${run.agents}]  $${run.cost.toFixed(3)}  ${run.seconds}s`);
 })).flat();
-await inParallel(jobs, Number(option('parallel', '3')));
+await inParallel(jobs, count('parallel', '3'));

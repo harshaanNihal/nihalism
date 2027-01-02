@@ -18,14 +18,19 @@ if (!(days > 0) || !folder || !existsSync(folder)) {
 const project = realpathSync(resolve(folder));
 const since = Date.now() - days * 24 * 60 * 60 * 1000;
 
+// The project can have agents that don't belong to the crew. CREW.md says who does.
+const page = join(project, 'CREW.md');
+const crew = existsSync(page) ? readFileSync(page, 'utf8') : '';
+const onCrew = (name) => crew.split(/[^\p{L}\p{N}_-]+/u).includes(name);
+
 const agentsDir = join(project, '.claude', 'agents');
 const members = existsSync(agentsDir)
   ? readdirSync(agentsDir).filter((file) => file.endsWith('.md'))
     .map((file) => readFileSync(join(agentsDir, file), 'utf8').match(/^name:\s*["']?([^"'\n]+?)["']?\s*$/m)?.[1])
-    .filter(Boolean).sort()
+    .filter((name) => name && onCrew(name)).sort()
   : [];
 if (!members.length) {
-  console.log('Nobody is on this crew: .claude/agents/ has no members.');
+  console.log('Nobody is on this crew: no agent in .claude/agents/ is named in CREW.md.');
   process.exit(0);
 }
 
@@ -69,7 +74,7 @@ for (const session of readdirSync(records, { withFileTypes: true })) {
   }
 }
 
-const day = (time) => (time ? new Date(time).toISOString().slice(0, 10) : 'never');
+const day = (time) => (time ? new Date(time).toLocaleDateString('sv-SE') : 'never'); // Sweden writes 2027-01-02
 const thousands = (count) => `${Math.round(count / 1000)}k`;
 console.log(`Last ${days} days in ${project}\n`);
 console.log('| Member | Times it worked | Last time | Tokens read | Tokens written |\n|---|---|---|---|---|');

@@ -24,6 +24,9 @@ jobs:
       - name: Check the manifests and the skills
         run: node tools/check-repo.mjs
 
+      - name: Test the crew's time sheet
+        run: node --test tests/crew/timesheet.test.mjs
+
       - name: Test the example shop
         working-directory: examples/double-charge
         run: node --test
