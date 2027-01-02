@@ -2,7 +2,7 @@
 
 All notable changes to nihalism are in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [1.3.0] - 2027-01-03
 
 ### Added
 
