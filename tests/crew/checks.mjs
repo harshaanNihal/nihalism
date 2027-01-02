@@ -1,5 +1,5 @@
-// Five smaller checks of the crew, each in a project that already has one. Not a comparison: they only show that it keeps its own rules.
-// Usage: node tests/crew/checks.mjs --out <new folder> [--only tiny,hire-anyone,hire-first,hire-again,review] [--runs 1] [--parallel 3] [--model sonnet]
+// Six smaller checks of the crew. The first starts without one, the others in a project that already has it. Not a comparison: they only show that it keeps its own rules.
+// Usage: node tests/crew/checks.mjs --out <new folder> [--only first-task,tiny,hire-anyone,hire-first,hire-again,review] [--runs 1] [--parallel 3] [--model sonnet]
 import { appendFileSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { count, inParallel, newFolder, option, recordsOf, session } from './claude.mjs';
@@ -33,6 +33,11 @@ function record(folder, who, count) {
 }
 
 const CHECKS = {
+  'first-task': {
+    make: (folder) => makeShelf(folder),
+    say: `In the README, "small library" should be "small town library". Nobody is here to answer, so yes to who you propose. Save the members in staff/, I move them to .claude/agents/ myself.`,
+    good: (folder, run) => ({ 'no new session is asked for': !/(?:from|in|after|until) (?:your |the |a )?(?:next|new|fresh) session/i.test(run.said), 'the crew was made': mdUnder(join(folder, 'staff')).length > 1, 'the task is done': readFileSync(join(folder, 'README.md'), 'utf8').includes('small town library') }),
+  },
   tiny: {
     make: (folder) => makeCrew(folder),
     say: 'In the README, "small library" should be "small town library".',

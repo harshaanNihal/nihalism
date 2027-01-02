@@ -1,5 +1,5 @@
-// Fails when a fact this set depends on stops being true: the manifests, the guide, the crew, the
-// fifteen patterns and their shape, the guide's table, and the links between them.
+// Fails when a fact this set depends on stops being true: the manifests, the guide, the patterns and
+// their shape, the guide's table, and the links between them.
 // Usage: node tools/check-repo.mjs [repo-root], from any folder. Prints one problem per line, exits 1 if there is any.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -7,13 +7,15 @@ import { dirname, join } from 'node:path';
 const root = process.argv[2] ?? join(import.meta.dirname, '..');
 const GUIDE = 'pick';
 const CREW = 'crew';
-const PATTERNS = [
+// The fifteen from the video, which references/video.md lists.
+const FROM_VIDEO = [
   'prompt-chaining', 'routing', 'parallelization', 'tool-use', 'react-loop',
   'plan-and-execute', 'orchestrator-workers', 'handoff', 'evaluator-optimizer', 'best-of-n',
   'rag', 'memory', 'guardrails', 'human-in-the-loop', 'retry-and-recovery',
 ];
+const PATTERNS = ['interview', ...FROM_VIDEO, CREW];
 const KEYS = ['name', 'description', 'argument-hint', 'disable-model-invocation'];
-// The crew is a way of working and not a pattern: it has its own parts, and the guide doesn't list it.
+// The crew lasts longer than one job, so it has its own parts.
 const CREW_PARTS = ['## Start', '## A task', '## Hire', '## Review', '**Stop rule:**', '**Proof:**', '`references/members.md`'];
 const PARTS = ['**Use it when**', '**Skip it when**', '## Run it', '**Stop rule:**', '**Proof:**', '`references/your-app.md`'];
 const MAX_WORDS = 400;
@@ -58,12 +60,12 @@ else {
 
 if (plugin.version && !(read('CHANGELOG.md') ?? '').includes(`## [${plugin.version}]`)) bad(`CHANGELOG.md: has nothing about version ${plugin.version}`);
 
-const expected = [GUIDE, CREW, ...PATTERNS].sort();
+const expected = [GUIDE, ...PATTERNS].sort();
 const found = existsSync(at('skills'))
   ? readdirSync(at('skills'), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort()
   : [];
 for (const name of expected) if (!found.includes(name)) bad(`skills/${name}: missing`);
-for (const name of found) if (!expected.includes(name)) bad(`skills/${name}: not the guide, the crew or one of the fifteen patterns`);
+for (const name of found) if (!expected.includes(name)) bad(`skills/${name}: not the guide or one of the patterns`);
 
 for (const name of found) {
   const file = `skills/${name}/SKILL.md`;
@@ -99,7 +101,7 @@ for (const name of found) {
   if (name !== CREW && /\$ARGUMENTS|\$\{CLAUDE_|\$\d/.test(body)) bad(`${file}: uses a placeholder, which stays empty when the guide reads the file`);
 }
 
-// The guide, the source list and the README each name all fifteen, and nothing that doesn't exist.
+// The guide and the README name every pattern, the source list names the video's, and none names one that doesn't exist.
 const tables = {
   [`skills/${GUIDE}/SKILL.md`]: /\| `([\w-]+)` \|$/gm,
   [`skills/${GUIDE}/references/video.md`]: /`([\w-]+)` \|$/gm,
@@ -107,7 +109,7 @@ const tables = {
 };
 for (const [file, pattern] of Object.entries(tables)) {
   const named = new Set([...(read(file) ?? '').matchAll(pattern)].map((match) => match[1]));
-  for (const name of PATTERNS) if (!named.has(name)) bad(`${file}: does not list ${name}`);
+  for (const name of file.endsWith('video.md') ? FROM_VIDEO : PATTERNS) if (!named.has(name)) bad(`${file}: does not list ${name}`);
   for (const name of named) if (!expected.includes(name)) bad(`${file}: lists ${name}, which does not exist`);
 }
 

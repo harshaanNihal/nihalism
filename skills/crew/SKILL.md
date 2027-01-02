@@ -14,7 +14,7 @@ A crew is two agents that belong to this project: a **builder** and a **checker*
 1. Read the code, its tests and `git log`. Note what keeps going wrong, and what the code doesn't tell you.
 2. Write `builder.md`, `checker.md` and `CREW.md` from `references/members.md`, for this project.
 3. Show who you propose and why. After the user's yes, save the members in `.claude/agents/`.
-4. Say that they can work from the next session on, and stop.
+4. Say that they can work from now on, and stop.
 
 ## A task
 
