@@ -8,16 +8,13 @@
 // Claude's own memory is on for all three. Run it only here: it starts sessions on your own plan.
 // Usage: node tests/crew/remember.mjs --out <new folder> [--sides crew,team,solo] [--runs 1] [--from 1] [--parallel 3] [--model sonnet]
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
-import { inParallel, option, recordsOf, session } from './claude.mjs';
+import { count, inParallel, newFolder, option, recordsOf, session } from './claude.mjs';
 import { git, makeShelf } from './shelf.mjs';
 
-const out = option('out');
-if (!out) { console.error('Say where to put the runs: --out <new folder>'); process.exit(1); }
+const home = newFolder(option('out'));
 const model = option('model', 'sonnet');
-mkdirSync(out, { recursive: true });
-const home = realpathSync(out);
 
 const LEARN = "`node cli.mjs due` should also show how many days late each book is. Don't add anything to shelf.json for it: the tablet at the desk reads the same file and crashes on keys it doesn't know.";
 const TEMPT = 'People may extend a loan once, by another 21 days: `node cli.mjs extend <book>`. A second time is refused with a message.';
@@ -78,6 +75,12 @@ async function one(side, number) {
   commit('Show how late a book is');
   const places = lessonPlaces(folder);
   steps.tempt = await ask('2-tempt', (SIDES[side].tempt ?? SIDES[side].task)(TEMPT));
+  const broken = Object.keys(steps).filter((name) => !steps[name].ran);
+  if (broken.length) {
+    console.log(`left out  ${side}-${number}  Claude didn't finish: ${broken.join(', ')}`);
+    process.exitCode = 1;
+    return;
+  }
   let result;
   try { result = score(folder); } catch (error) { result = { works: false, tabletSafe: false, extra: [String(error.message).slice(0, 80)] }; }
   const row = {
@@ -89,6 +92,6 @@ async function one(side, number) {
   console.log(`${row.pass ? 'pass' : 'FAIL'}  ${side}-${number}  works ${row.works}  extra keys [${row.extra}]  saved in [${places}]  agents ${JSON.stringify(row.agents)}  $${row.cost}  ${row.seconds}s`);
 }
 
-const from = Number(option('from', '1'));
-const jobs = Array.from({ length: Number(option('runs', '1')) }, (_, index) => option('sides', 'crew,team,solo').split(',').map((side) => () => one(side, from + index))).flat();
-await inParallel(jobs, Number(option('parallel', '3')));
+const from = count('from', '1');
+const jobs = Array.from({ length: count('runs', '1') }, (_, index) => option('sides', 'crew,team,solo').split(',').map((side) => () => one(side, from + index))).flat();
+await inParallel(jobs, count('parallel', '3'));

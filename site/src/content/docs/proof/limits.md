@@ -17,7 +17,7 @@ In the [exam](/nihalism/proof/exam/), the plugin showed no measurable gain in ri
 
 ## What has not been tested
 
-- **Ten of the fifteen patterns** were not in the exam.
+- **Twelve of the seventeen patterns** were not in the exam.
 - **The crew on real work.** It remembered a lesson in 10 of 10 [test runs](/nihalism/proof/smaller-tests/), in one small project with one model. Whether it builds better software was not measured.
 - **Whether the guide picks well** was not part of the exam. Each job named its pattern. The repository has a few cases for the guide.
 - **Long work over several sessions.** Each exam job was one request in a small folder.

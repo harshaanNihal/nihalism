@@ -2,6 +2,26 @@
 
 All notable changes to nihalism are in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.3.0] - 2027-01-03
+
+### Added
+
+- Interview first, `/nihalism:interview`: Claude asks the few questions whose answers change what gets built, before it builds. On four unclear jobs, run twice each, the first finished version had 19 of 24 wanted details right, against 7 of 24 for plain Claude, at about three times the cost. On two clear jobs it asked nothing.
+
+### Changed
+
+- The crew is one of the patterns now, and `pick` can suggest it. `/nihalism:crew` works as before, and so does a crew you already have.
+- `orchestrator-workers` is for many parts that don't wait for each other. It used to say "too big for one context", which Claude Code's docs now call old advice.
+- The crew no longer asks for a new session before its members can work.
+
+### Fixed
+
+- `pick` recommended workers for long jobs whose steps build on each other. It now recommends a plan.
+- When `pick` isn't allowed to open a pattern's file, it says so and names the command that works without it.
+- `crew review` listed the project's other agents as members of the crew.
+- The description of `pick` was not valid YAML, so GitHub showed an error above the file.
+- Several test checks passed wrong answers, and `check-repo.mjs` said `ok` for an empty skill.
+
 ## [1.2.1] - 2027-01-02
 
 ### Fixed

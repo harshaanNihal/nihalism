@@ -1,5 +1,5 @@
 // Makes the pages whose source is elsewhere in the repo, before `dev` and `build`: one for each skill, one that
-// explains all fifteen patterns under a sheet of drawings of them, and the changelog and contributing pages when
+// explains all the patterns under a sheet of drawings of them, and the changelog and contributing pages when
 // those files exist. The pages are git-ignored.
 // Usage: node scripts/pages-from-skills.mjs. Exits 1 on anything it can't read.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -126,7 +126,7 @@ function commandPage(name) {
 // What each pattern does, in the words of its own file: the description, the first paragraph, and when to use and skip it.
 function patternsPage() {
   const parts = [
-    'An agent pattern is a way to set up work for an AI agent: in what order, with how many agents, and what gets checked. nihalism has fifteen, and each one is a command.',
+    'An agent pattern is a way to set up work for an AI agent: in what order, with how many agents, and what gets checked. nihalism has seventeen, and each one is a command.',
     'Most jobs need none of them. [See whether yours does](/nihalism/start/do-i-need-a-pattern/), or let [`/nihalism:pick`](/nihalism/commands/pick/) choose.',
     "The lines below come from the commands themselves, so they speak to Claude. The examples show what you could type.",
   ];
@@ -148,8 +148,8 @@ function patternsPage() {
       `<div class="pattern-photo not-content" aria-hidden="true"><svg viewBox="-60 -62 120 124">${face(index)}</svg></div>`,
       `**${front.description}**`,
       body.trim().split('\n\n')[0],
-      line('**Use it when**'),
-      line('**Skip it when**'),
+      // crew has neither line: it is shown by its description and first paragraph alone.
+      ...(name === 'crew' ? [] : [line('**Use it when**'), line('**Skip it when**')]),
       `\`\`\`text wrap\n/nihalism:${name} ${EXAMPLES[name]}\n\`\`\``,
       `[Every step of ${name}](/nihalism/commands/${name}/)`,
     );
@@ -157,8 +157,8 @@ function patternsPage() {
   parts.splice(sheetGoesAt, 0, sheet(tiles));
   page('commands/patterns', {
     source: 'site/scripts/pages-from-skills.mjs',
-    title: 'The fifteen patterns',
-    description: 'What each of the fifteen agent patterns does, when to use it, when to skip it, and something you could type.',
+    title: 'The seventeen patterns',
+    description: 'What each of the seventeen agent patterns does, when to use it, when to skip it, and something you could type.',
     body: parts.join('\n\n'),
   });
 }
@@ -194,7 +194,7 @@ try {
     page(slug, { source, title, description, body });
   }
 
-  console.log(`pages-from-skills: ${names.length} command pages, and one for the fifteen patterns`);
+  console.log(`pages-from-skills: ${names.length} command pages, and one for the ${PATTERNS.length} patterns`);
 } catch (error) {
   console.error(`pages-from-skills: ${current}: ${error.message}`);
   process.exitCode = 1;

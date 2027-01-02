@@ -18,7 +18,7 @@ If a skip line fits, do the plain version, even though the request names this pa
 ## Run it
 
 1. **Look before you plan,** just enough to know the parts.
-2. **Write the plan where it survives:** the task list, or a file for long work. 3 to 9 steps, each with its result and the check that will show it, such as a command and the output that means it passed.
+2. **Write the plan where it survives:** the task list, or a file for long work. 4 to 9 steps, each with its result and the check that will show it, such as a command and the output that means it passed.
 3. **Put first the step most likely to sink the plan.** Finding out early is cheap.
 4. **Do one step, run its check, and write the evidence beside it.** A step is done only when the evidence is there.
 5. **Before each next step, read the rest of the plan** and ask whether it still holds. When it doesn't, cross the old line out, write the new one under it and say why. The old line stays readable.

@@ -1,5 +1,6 @@
-// Something a person could type after each pattern's command, for the page that explains all fifteen.
+// Something a person could type after each pattern's command, for the page that explains them all.
 export const EXAMPLES = {
+  interview: 'add tags to my notes app',
   'prompt-chaining': 'turn these interview notes into a summary, then a blog post, then a title of 60 characters at most',
   routing: "sort this week's support emails: refunds, bug reports, questions",
   parallelization: 'check this release for security, for speed and for accessibility',
@@ -12,6 +13,7 @@ export const EXAMPLES = {
   'best-of-n': 'write the date parser so that it survives the odd inputs in dates.txt',
   rag: 'how do I set a cookie in the version of Next.js we have installed?',
   memory: 'the staging database is a copy from last night, never live. Keep that for next time',
+  crew: 'people may extend a loan once, by another 21 days',
   guardrails: 'no agent may ever delete anything in the production database',
   'human-in-the-loop': 'email our 400 customers about the new prices',
   'retry-and-recovery': 'the import timed out at row 3,000. Finish it without adding anything twice',

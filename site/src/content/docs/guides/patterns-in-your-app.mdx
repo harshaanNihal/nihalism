@@ -1,20 +1,21 @@
 ---
 title: Patterns in your own app
-description: What each of the fifteen patterns becomes in code when you build an agent into your own product.
+description: What each pattern becomes in code when you build an agent into your own product.
 ---
 
 import Route from '../../../components/Route.astro';
 
-This page is for code that runs a pattern itself, such as an agent you ship. You don't need the plugin to use it. If you write that code with Claude Code, each pattern's command also reads these notes.
+This page is for code that runs a pattern itself, such as an agent you ship. You don't need the plugin to use it. If you write that code with Claude Code, each of those commands also reads its notes.
 
 Start with [no pattern](/nihalism/start/do-i-need-a-pattern/) here too, until a symptom asks for one.
 
-## The fifteen in code
+## The patterns in code
 
-Each name links to its full notes.
+Sixteen of the seventeen patterns have notes, and each name below links to them. [`crew`](/nihalism/commands/crew/) has none.
 
 | Pattern | What it becomes in your code |
 |---|---|
+| [Interview first](https://github.com/harshaanNihal/nihalism/blob/main/skills/interview/references/your-app.md) | Questions returned as data your app can show as a form, with a cap on their number held in code. |
 | [Prompt chaining](https://github.com/harshaanNihal/nihalism/blob/main/skills/prompt-chaining/references/your-app.md) | One model call for each step, with gates written as code between them. |
 | [Routing](https://github.com/harshaanNihal/nihalism/blob/main/skills/routing/references/your-app.md) | A router that returns one name from a fixed list, where anything else counts as `unclear`. |
 | [Parallelization](https://github.com/harshaanNihal/nihalism/blob/main/skills/parallelization/references/your-app.md) | Calls started together, each with a time limit and the same answer shape, and a cap on how many run at once. |

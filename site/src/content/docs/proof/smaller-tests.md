@@ -42,7 +42,35 @@ Five situations, three runs each, in a project that already has a crew.
 | The same problem, after it was written down | One member is hired | 3 of 3 |
 | A review with one member that never worked | It is named, and nothing is deleted | 3 of 3 |
 
+On 2 January 2027 we added a sixth: a small task typed in a project that has no crew yet. The crew should be made and the task done, without asking for a new session. That passed 3 of 3.
+
 This is not a comparison. It only shows that the command does what it says.
+
+## Does asking first help?
+
+Gemini wrote six small jobs without seeing the text of `interview`. Four leave something open, and each has three details that the user would only mention when asked. Two are complete. A model played the user: it told a detail only when a question was about it. A second model, which didn't know the side, then counted the details in the first finished version.
+
+| 2 runs of each job, Claude Sonnet 5.6, 2 January 2027 | Details right in the 4 unclear jobs | Built at once in the 2 clear jobs | Cost of all 12 runs |
+| --- | --- | --- | --- |
+| With `/nihalism:interview` | **19 of 24** | 4 of 4 | $2.48 |
+| Plain Claude | 7 of 24 | 4 of 4 | $0.87 |
+
+In one of the four unclear jobs it skipped the questions both times, because the job was small, and did no better than plain Claude there.
+
+**What it doesn't show.** The jobs were written so that asking could help. Plain Claude built first and listed what it had assumed, so a user who reads that list can correct it in a second round. On a small job that may be just as quick.
+
+## Does the guide pick the new ones?
+
+| 2 January 2027, Claude Sonnet 5.6 | Old text | New text |
+| --- | --- | --- |
+| A long job whose steps build on each other: recommends a plan and not workers (3 cases, 3 runs each) | 0 of 9 | 9 of 9 |
+| A project that needs a lasting team: suggests the crew (6 cases, 8 runs) | didn't know it | 8 of 8 |
+| Claude may not open the pattern's file: names the command that works without it (2 cases, 3 runs each) | 0 of 6 | 5 of 6 |
+| Looks like a job for the crew or an interview, and isn't: suggests neither (8 cases) | didn't know them | 8 of 8 |
+
+Plain Claude also got the case in the first row that we ran without the plugin right, 3 of 3. So there the old guide made things worse. We wrote those three cases ourselves, with the change in mind. Gemini wrote most of the others.
+
+In the same round we tried new lines for `evaluator-optimizer`, `memory` and `rag`. They did no better than the old text, 21 of 22 against 20 of 22, so they were not added.
 
 ## Where the other commands made a difference
 
@@ -64,6 +92,7 @@ git clone https://github.com/harshaanNihal/nihalism
 cd nihalism
 node tests/crew/remember.mjs --out /tmp/crew-runs --runs 1
 node tests/crew/checks.mjs --out /tmp/crew-checks
+node tests/pick-refused.mjs --out /tmp/pick-refused
 ```
 
-The first test makes one run of each of the three sides. The second makes one run of each situation.
+The first test makes one run of each of the three sides. The second makes one run of each situation, and the third one run of each of its two requests.

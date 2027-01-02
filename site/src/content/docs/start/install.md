@@ -3,7 +3,7 @@ title: Install nihalism
 description: Install the plugin, check that it worked, update it and remove it, with Claude Code alone.
 ---
 
-An agent pattern is a way to set up work for an AI agent: in what order, with how many agents, and what gets checked. nihalism has fifteen, and each one is a command.
+An agent pattern is a way to set up work for an AI agent: in what order, with how many agents, and what gets checked. nihalism has seventeen, and each one is a command.
 
 You need Claude Code. It downloads the plugin from GitHub with the git on your computer. One command needs something else later: `/nihalism:crew review` runs a small script with Node.
 
@@ -33,14 +33,14 @@ In a session, type a slash and the plugin's name:
 /nihalism:
 ```
 
-The menu shows the plugin's commands: `pick`, `crew` and the fifteen patterns. If it doesn't, ask your terminal what is installed:
+The menu shows the plugin's commands: `pick` and the seventeen patterns. If it doesn't, ask your terminal what is installed:
 
 ```sh
 claude plugin list
 claude plugin details nihalism
 ```
 
-The first should list `nihalism@nihalism` with a `Version`, a `Scope` and a `Status` line. The status should say enabled. The second lists what the plugin contains, and you should see 17 skills. A skill is what you run when you type one of these commands.
+The first should list `nihalism@nihalism` with a `Version`, a `Scope` and a `Status` line. The status should say enabled. The second lists what the plugin contains, and you should see 18 skills. A skill is what you run when you type one of these commands.
 
 [Questions](/nihalism/reference/questions/) has the usual causes.
 

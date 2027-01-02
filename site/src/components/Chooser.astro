@@ -21,8 +21,9 @@ const here = Astro.locals.starlightRoute.id === inWords;
 	type Question = { ask: string; yes: number | Answer; no: number | Answer };
 
 	const none = (title: string, text: string): Answer => ({ title, text, none: true });
+	const SETTLE: Answer = { title: 'Settle that first.', text: "No pattern repairs a task without a finish line. If you know it and haven't said it, let Claude ask you.", command: 'interview' };
 	const QUESTIONS: Question[] = [
-		{ ask: 'Can you say what done looks like?', yes: 1, no: none('Settle that first.', 'No pattern repairs a task without a finish line.') },
+		{ ask: 'Can you say what done looks like?', yes: 1, no: SETTLE },
 		{ ask: 'Are the steps known, with no judgement in them?', yes: none('None. Write plain code.', "It doesn't need a model at all."), no: 2 },
 		{
 			ask: 'Have you seen one agent with tools and a test get it wrong, or is it certain to?',

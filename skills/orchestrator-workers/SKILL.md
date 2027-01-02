@@ -9,9 +9,9 @@ disable-model-invocation: true
 
 One agent splits the work, others each do a part in a small context, and the first puts it together. That costs tokens: Anthropic measured about 15 times a chat for multi-agent systems, against about 4 for one agent.
 
-**Use it when** the job is too big for one context, and you can't list the parts until you have looked.
+**Use it when** there are many parts, you can't list them until you have looked, and none has to wait for another.
 
-**Skip it when** you can already list the parts (`parallelization`), or it all fits in one context (do it yourself). That is most coding jobs, and always a change to one file.
+**Skip it when** you can already list the parts (`parallelization`), or one agent can get through them (do it yourself). That is most coding jobs, and always a change to one file.
 
 If a skip line fits, ask before you start any agent or change anything, even though the request names this pattern: one question, with the reason, and the plain version as your advice. If the session says nobody can answer, do the plain version and start the final answer with one sentence saying you left the pattern out and why.
 

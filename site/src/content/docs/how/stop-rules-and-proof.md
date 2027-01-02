@@ -3,7 +3,7 @@ title: Stop rules and proof
 description: Why each command has a number at which it stops, and something it has to show you.
 ---
 
-Every pattern command, and `crew`, carries two lines: a **stop rule** with a number in it, and the **proof** it has to show. The repository's check script fails if a stop rule has no number. [`pick`](/nihalism/commands/pick/) has neither line. It chooses, and the command it chooses brings its own.
+Every pattern command carries two lines: a **stop rule** with a number in it, and the **proof** it has to show. The repository's check script fails if a stop rule has no number. [`pick`](/nihalism/commands/pick/) has neither line. It chooses, and the command it chooses brings its own.
 
 ## Why a number
 
@@ -27,7 +27,7 @@ Every pattern command, and `crew`, carries two lines: a **stop rule** with a num
 [`retry-and-recovery`](/nihalism/commands/retry-and-recovery/) finds out what happened before it repeats anything.
 
 - **Stop rule:** "3 tries. Then report what is done, not done and unknown."
-- **Proof:** "a count from the place it writes to, showing that each step happened exactly once."
+- **Proof:** "a count from the place it writes to, showing that each step marked done happened exactly once."
 
 A log only says what was tried, so the count comes from the receiving end.
 
@@ -42,6 +42,7 @@ A log only says what was tried, so the count comes from the receiving end.
 
 | Command | Stops at |
 | --- | --- |
+| `interview` | 2 rounds of questions |
 | `prompt-chaining` | 5 steps, and 1 redo for each check |
 | `routing` | 3 or more items, and more than 1 in 5, unclear: redraw once, then ask |
 | `parallelization` | 1 round, 5 agents |
@@ -54,10 +55,10 @@ A log only says what was tried, so the count comes from the receiving end.
 | `best-of-n` | 3 attempts, 5 at most, one round |
 | `rag` | 3 searches for each question |
 | `memory` | 3 notes for each task |
+| `crew` | 2 rounds of building and checking |
 | `guardrails` | 3 guardrails |
 | `human-in-the-loop` | 1 question for each decision |
 | `retry-and-recovery` | 3 tries |
-| `crew` | 2 rounds of building and checking |
 
 :::caution
 These numbers are instructions that Claude reads. Nothing in the plugin enforces them. If something must be enforced, you need a check in code, which is what [`guardrails`](/nihalism/commands/guardrails/) sets up.

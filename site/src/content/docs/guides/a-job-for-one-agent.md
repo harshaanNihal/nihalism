@@ -13,7 +13,7 @@ Ask it with your task after the command:
 
 ## How to see that a job needs none
 
-First say the task and its finish line, one sentence each. If nobody can say what done looks like, settle that. No pattern repairs it.
+First say the task and its finish line, one sentence each. If nobody can say what done looks like, settle that. If you know it and the request doesn't say, [`interview`](/nihalism/commands/interview/) asks you.
 
 Then go down this table and stop at the first yes.
 
@@ -69,7 +69,7 @@ The request names a pattern, and that pattern's skip line fits. `parallelization
 
 ## What would change the answer
 
-A symptom. Independent checks that wait for each other, a job too big for one context, or "fixed" that keeps turning out not to be fixed. Look for yours in [do I need a pattern](/nihalism/start/do-i-need-a-pattern/). For the jobs that do earn more agents, see [a job for several](/nihalism/guides/a-job-for-several/).
+A symptom. Independent checks that wait for each other, many parts that are not known until you look, or "fixed" that keeps turning out not to be fixed. Look for yours in [do I need a pattern](/nihalism/start/do-i-need-a-pattern/). For the jobs that do earn more agents, see [a job for several](/nihalism/guides/a-job-for-several/).
 
 :::tip
 If you asked for several agents and `pick` answers none, it asks you first.
