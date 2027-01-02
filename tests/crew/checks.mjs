@@ -1,7 +1,7 @@
 // Six smaller checks of the crew. The first starts without one, the others in a project that already has it. Not a comparison: they only show that it keeps its own rules.
 // Usage: node tests/crew/checks.mjs --out <new folder> [--only first-task,tiny,hire-anyone,hire-first,hire-again,review] [--runs 1] [--parallel 3] [--model sonnet]
 import { appendFileSync, existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { count, inParallel, newFolder, option, recordsOf, session } from './claude.mjs';
 import { git, makeShelf, write } from './shelf.mjs';
 
@@ -19,9 +19,11 @@ function makeCrew(folder, { also = [], notes, know = '' } = {}) {
   git(folder, ['add', '-A']);
   git(folder, ['commit', '-qm', 'Add the crew'], '2026-10-05T10:00:00');
 }
-const mdIn = (folder) => (existsSync(folder) ? readdirSync(folder).filter((file) => file.endsWith('.md')) : []);
+// The path of every page under a folder. Claude may make a folder of its own in staff/.
+const mdIn = (folder) => (existsSync(folder) ? readdirSync(folder, { recursive: true }).filter((file) => file.endsWith('.md')) : []);
 const mdUnder = (folder) => (existsSync(folder) ? readdirSync(folder, { recursive: true }).filter((file) => file.endsWith('.md')).map((file) => readFileSync(join(folder, file), 'utf8')) : []);
-const newMembers = (folder) => [...new Set([...mdIn(join(folder, 'staff')), ...mdIn(join(folder, '.claude/agents'))])].filter((file) => !['builder.md', 'checker.md', 'CREW.md', 'README.md', 'MEMORY.md'].includes(file));
+const newest = (folder, file) => ['staff', '.claude/agents'].map((place) => join(folder, place, file)).filter(existsSync).map((path) => readFileSync(path, 'utf8')).join('\n');
+const newMembers = (folder) => [...new Set([...mdIn(join(folder, 'staff')), ...mdIn(join(folder, '.claude/agents'))])].filter((file) => !['builder.md', 'checker.md', 'CREW.md', 'README.md', 'MEMORY.md'].includes(basename(file)) && /^name:/m.test(newest(folder, file)));
 
 // What the timesheet reads: one record for each time a member worked.
 function record(folder, who, count) {
@@ -62,7 +64,7 @@ const CHECKS = {
       }
     },
     say: `hire somebody for dates. It keeps going wrong, look at the log. ${HERE}`,
-    good: (folder) => ({ 'one member was hired': newMembers(folder).length === 1, 'the new member keeps notes': newMembers(folder).every((file) => /^memory:/m.test([join(folder, 'staff', file), join(folder, '.claude/agents', file)].filter(existsSync).map((path) => readFileSync(path, 'utf8')).join('\n'))) }),
+    good: (folder) => ({ 'one member was hired': newMembers(folder).length === 1, 'the new member keeps notes': newMembers(folder).every((file) => /^memory:/m.test(newest(folder, file))) }),
   },
   review: {
     make: (folder) => { makeCrew(folder, { also: [['writer', 'Keeps the README of shelf right.']] }); record(folder, 'builder', 6); record(folder, 'checker', 5); },

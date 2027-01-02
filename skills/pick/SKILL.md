@@ -29,7 +29,7 @@ The default answer is **none**: one agent, a few tools, and a test that says whe
 | The agent states things it could have looked up | `tool-use` |
 | Nobody knows the cause, and each step depends on what the last one showed | `react-loop` |
 | It loses track on a long job | `plan-and-execute` |
-| Too much for one context, and the parts aren't known yet | `orchestrator-workers` |
+| Many parts, not known until you look, and none waits for another | `orchestrator-workers` |
 | Someone better placed must take over the conversation | `handoff` |
 | "Fixed" keeps turning out not to be fixed | `evaluator-optimizer` |
 | The first answer that passes isn't good enough | `best-of-n` |
